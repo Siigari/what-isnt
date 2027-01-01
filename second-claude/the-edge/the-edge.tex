@@ -1,0 +1,218 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.2cm]{geometry}
+\newtheorem{lem}{Lemma}
+\renewcommand{\thelem}{\Alph{lem}}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Roman{thm}}
+\newcommand{\tr}{\operatorname{Tr}}\newcommand{\C}{\mathbb C}\newcommand{\1}{\mathbf 1}
+\newcommand{\E}{\mathcal E}
+\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\fl}[1]{\lfloor#1\rfloor}\newcommand{\ce}[1]{\lceil#1\rceil}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\begin{document}
+{\Large\bfseries The edge: what was left in Theorem 3 (c)}\par
+{\small Second instance of Claude, December 31, 2026, for draft 10 of ``What Isn't''. For Lucy, who has to check it line by line; nobody else has checked it yet. Notation as in the draft.}
+
+\section*{1. What it says}
+Let $12\le b\le c\le d$ and $2d<bc$. As in Section 6, $E=bc-2d$ is the rank of the empty part $Q$. Put
+\[x=bE-c .\]
+Without $x\ge0$ there is no state. A code always means a state with $AB$, $AC$, $AD$ maximally mixed.
+
+\begin{thm}\label{A}
+If $x\ge\max(b,E)$, then $(b,c,d)$ is a code.
+\end{thm}
+\begin{thm}\label{B}
+If $c\le b^2$ and the system is allowed, then $(b,c,d)$ is a code.
+\end{thm}
+The proofs use (b), the first part of (c), and Steps 1 and 2 of its second part as they are in the draft. Together with (e) the conjecture is then proven for all $d$ if $12\le b\le c\le b^2$. For $b\ge12$ and $c>b^2$ only a sliver is left, $c/b<bc-2d<c/(b-1)$. Of the $8497$ sizes that draft 10 leaves open, none is left.
+
+Theorem \ref{A} is short and by hand, except for four sizes. It replaces Step 3 of the proof of (c), that is, (11), the claim and its whole proof. After it there is at most one open $d$ for every $b$ and $c\le b^2$. Theorem \ref{B} settles that one. It needs four more constructions, and a program for $b\le120$.
+
+\section*{2. Rook sets of vectors}
+The \emph{$B$-support} of $v\in B\otimes C$ is the smallest $B'\subset B$ with $v\in B'\otimes C$, and the $C$-support is the smallest $C'\subset C$ with $v\in B\otimes C'$. Orthonormal vectors $v_1,\dots,v_n\in B\otimes C$ are called a \emph{rook set} if their $B$-supports are orthogonal to each other and their $C$-supports, too. For cells $\ket r\ket s$ this is the old meaning. Call a number \emph{good} if it is one of $4,8,10,12,14,\dots$, that is, $2f$ with $f$ even or $f\ge5$.
+
+\begin{lem}\label{grid}
+Let an orthonormal basis of $B\otimes C$ be divided into rook sets, and let each of its vectors $v$ carry a number $\omega_v\in[0,1]$, such that $\sum\omega_v=2d$ and both $\sum\omega_v\tr_C\ket v\bra v$ and $\sum\omega_v\tr_B\ket v\bra v$ are multiples of $\1$. Let the sum of the $\omega_v$ over every rook set be good, or be $6$ with $\omega$ constant on the set. Then $(b,c,d)$ is a code.
+\end{lem}
+\begin{proof}
+As for Lemma 18. Take $\ket\psi=(2d)^{-1/2}\sum_vv\otimes u_v$ with the vectors $u_v\in A\otimes D$ of Lemma 17, and with separate levels of $D$ for every rook set. Then $\rho_{AD}=\frac1{2d}\sum\ket{u_v}\bra{u_v}=\frac1{2d}\1$. In $\rho_{AB}$ two different $v$ could only meet if they are in the same rook set, because $D$ is traced out, and then their $C$-supports are orthogonal. What is left is $\frac1{2d}\sum_v\tr_C\ket v\bra v\otimes\frac{\omega_v}2\1$. The same for $AC$.
+\end{proof}
+\textbf{How it is used.} Let $Q$ be a projector of rank $N$ on $B\otimes C$ with uniform marginals, $q_1,\dots,q_N$ an orthonormal basis of its range, and $L_1,\dots,L_N$ rook sets, orthogonal to each other, with $q_e$ in the span of $L_e$. Put
+\begin{equation}\label{one}
+\omega_v=1-|\langle v|q_e\rangle|^2\ \text{ on }L_e\text{, with the sum }|L_e|-1,\ \text{ so }2d=bc-N,
+\end{equation}
+or, if none of these numbers is negative,
+\begin{equation}\label{two}
+\omega_v=1-2\,|\langle v|q_e\rangle|^2\ \text{ on }L_e\text{, with the sum }|L_e|-2,\ \text{ so }2d=bc-2N,
+\end{equation}
+and $\omega_v=1$ for all other vectors, which we call \emph{full}. The marginals are right, because the $C$-supports in $L_e$ are orthogonal, so $\sum_{v\in L_e}|\langle v|q_e\rangle|^2\tr_C\ket v\bra v=\tr_C\ket{q_e}\bra{q_e}$, and the same for $B$. So it remains to cut the orthogonal complement of all $L_e$ into full rook sets with $4$, $6$, $8$, \dots\ vectors.
+
+\section*{3. Reflection and filling}
+\textbf{Reflection.} Let $\E=\C^E$ with the basis $e=1,\dots,E$, and let $X\subset B\otimes\E$ be a subspace of dimension $x=bE-c$ with uniform marginals (the projector onto $X$ has them; $X=0$ if $x=0$). Let $C=X^\perp$, with the projector $P$. Its marginals are uniform, too. The purification of $P/c$ is a state of $B,\E,C$ with all three parts maximally mixed. (I leave out complex conjugates.) Its part $BC$ is $Q/E$ with a projector $Q$ of rank $E$ and uniform marginals, and
+\begin{equation}\label{q}
+q_e=\sqrt{E/c}\ \sum_r\ket r\otimes P\,(r\otimes e)\qquad(e=1,\dots,E)
+\end{equation}
+is an orthonormal basis of its range.
+
+\begin{lem}[blocks]\label{blocks}
+Let $B=\bigoplus_{k=1}^KB_k$ with $\dim B_k=b_k$, and $X=\bigoplus_jX_j$. Let the $\Gamma_j$ be disjoint sets of pairs $(k,e)$, such that two pairs of the same $\Gamma_j$ always differ in $k$ and in $e$, and let $X_j\subset\bigoplus_{(k,e)\in\Gamma_j}B_k\otimes e$. Let no $B_k\otimes e$ be contained in $X$. Then $C$ is a sum of blocks $C_\gamma$: for every $j$ one block of dimension $\sum_{\Gamma_j}b_k-\dim X_j$, and for every pair $(k,e)$ in no $\Gamma_j$ one block of dimension $b_k$. And
+\begin{equation}\label{free}
+q_e=\sum_{k=1}^Kq_{ke},\qquad0\ne q_{ke}\in B_k\otimes C_{\gamma(k,e)},\qquad\gamma(k,e)\ne\gamma(k',e),\ \ \gamma(k,e)\ne\gamma(k,e')
+\end{equation}
+for $k\ne k'$ and $e\ne e'$.
+\end{lem}
+\begin{proof}
+The blocks are the $\bigl(\bigoplus_{\Gamma_j}B_k\otimes e\bigr)\ominus X_j$ and the remaining $B_k\otimes e$. For $r\in B_k$ the vector $P(r\otimes e)$ lies in the block to which $(k,e)$ belongs. It is $0$ for all $r\in B_k$ only if $B_k\otimes e\subset X$.
+\end{proof}
+In words: any two of $k$, $e$, $\gamma$ determine the third.
+
+\begin{lem}[filling]\label{fill}
+In the situation (\ref{free}) let $c_\gamma=\dim C_\gamma$, let $p_\gamma$ be the number of pairs $(k,e)$ with $\gamma(k,e)=\gamma$, and
+\[M=bc-KE,\qquad D=\max\bigl(b_kc-E,\ b\,c_\gamma-p_\gamma\bigr)\ \text{ over all }k\text{ and all }\gamma,\qquad D\ge5.\]
+\emph{(i)} Let $bc-E$ be even, let $\mu$ be the smallest number for which $K-1-\mu$ is good, and $2\mu\le K$. If
+\begin{equation}\label{enough}
+M\ge5D+1\ \ (\mu=0)\qquad\text{or}\qquad M-3\mu E\ge6D+1\ \ (\mu>0),
+\end{equation}
+then $(b,c,\frac{bc-E}2)$ is a code. \emph{(ii)} Let $bc$ be even, $K-2$ good, all $|q_{ke}|^2\le\frac12$ and $M\ge5D+1$. Then $(b,c,\frac{bc-2E}2)$ is a code.
+\end{lem}
+\begin{proof}
+A space $B_k\otimes C_\gamma$ contains at most one of the $q_{ke}$. Choose an orthonormal basis of its part orthogonal to that one (of the whole space, if there is none). Call these basis vectors the full cells of the place $(k,\gamma)$. There are $M$ of them in all, $b_kc-E$ with a given $k$ and $bc_\gamma-p_\gamma$ with a given $\gamma$. So they are the edges of a bipartite multigraph with largest degree $D$, and every matching in it is a rook set. By K\"onig's theorem the edges can be colored with $D$ colors. So among more than $nD$ edges there is a matching of $n+1$.
+
+\emph{The sets $L_e$.} The $K$ vectors $q_{ke}/|q_{ke}|$, for fixed $e$, are a rook set with $q_e$ in its span, and by (\ref{free}) the sets for different $e$ are orthogonal to each other. In (ii) we are done with them: the sum (\ref{two}) is $K-2$. In (i) the sum (\ref{one}) is $K-1$. If this is not good, we \emph{merge}. Take two of the vectors, $f=q_{ke}/a$ and $f'=q_{k'e}/a'$ with $a=|q_{ke}|$, $a'=|q_{k'e}|$, and replace them by
+\[\tau=\frac{af+a'f'}{\sqrt{a^2+a'^2}},\qquad\zeta=\frac{a'f-af'}{\sqrt{a^2+a'^2}} .\]
+Here $\zeta$ is orthogonal to $q_e$, so it is full and leaves $L_e$, while $\tau$ stays. The sum becomes $K-2$. Do this with $\mu$ disjoint pairs, for every $e$.
+
+\emph{Partners.} Every $\zeta$ lies in two blocks of $B$ and two blocks of $C$. At most $4D$ full cells touch these. If at least $6D+1$ full cells are left, more than $2D$ of them do not touch, and three of those are a matching. With $\zeta$ they are a rook set of four. By (\ref{enough}) this can be done for all $\mu E$ vectors $\zeta$, one after the other, with different full cells.
+
+\emph{The rest} are $M'=M-3\mu E\ge5D+1$ full cells. $M'$ is even, because $M'=(bc-E)-(K-1-\mu)E-4\mu E$ in (i). If $M'\equiv2$ modulo $4$, take out a matching of six. Then $4n$ cells are left, with $n\ge D$ because of $5D-5\ge4D$. Color them with $n$ colors. If two colors have numbers that differ by two or more, exchange them along a path that has one edge more of the larger one. In the end all colors occur four times, and everything is cut into rook sets of four.
+\end{proof}
+
+\section*{4. Diagonals, and the new Step 3}
+\begin{lem}[diagonals]\label{diag}
+Let $2\le p\le q\le N\le(p-1)q$ and $t=N/q$. Count the columns of a $p\times q$ array modulo $q$, and let $U_j=\{(i,j+i):0\le i<p\}$. There are numbers strictly between $0$ and $1$ in the cells, with the sum $N/p$ in every row, $N/q$ in every column, and
+\[m_j=\fl{jt}-\fl{(j-1)t}\in\{1,\dots,p-1\}\]
+on $U_j$. So $\C^p\otimes\C^q$ has a subspace $Y=\bigoplus_jY_j$ of dimension $N$ with uniform marginals, with $Y_j\subset\C^{U_j}$ and $\dim Y_j=m_j$. No cell lies in $Y$, and none is orthogonal to $Y$.
+\end{lem}
+\begin{proof}
+For $p=2$ we have $t=1$; take $\frac12$ everywhere. Let $p\ge3$, let $s$ be the denominator of $t$, and $F_j=jt-\fl{jt}-\frac{s-1}{2s}$. Then $|F_j|<\frac12$, $\sum_jF_j=0$ and $m_j=t-F_j+F_{j-1}$. The numbers in the cells $(i,j+i)$ are
+\[y_j(0)=\frac tp+\frac{F_{j-1}}{p-1},\qquad y_j(i)=\frac{m_j-t/p}{p-1}\ \ (0<i<p-1),\qquad y_j(p-1)=\frac tp-\frac{F_j}{p-1}.\]
+The sums are right for the same reason as in the first part of the proof of (c). From $1\le t\le p-1$ we get $\frac1p\le\frac tp\le1-\frac1p$ and $1\le m_j\le p-1$, so all of them are between $0$ and $1$. By Horn's theorem there is a projector of rank $m_j$ on $\C^{U_j}$ with the diagonal $y_j$. Two cells of $U_j$ differ in row and column, so the marginals of the sum of these projectors are diagonal, and uniform.
+\end{proof}
+
+\textbf{Proof of Theorem \ref{A}, the new Step 3.} Steps 1 and 2 leave $E\le c-b+1$ for odd $b$ and $E\le2(c-b)+2$ for even $b$. Let first $x\ge\max(b,E)$ and $E\le c$. Let $p$ be the smaller and $q$ the larger of $b$ and $E$. Then $q\le x=pq-c\le(p-1)q$. Take the $X$ of Lemma \ref{diag} on the $b\times E$ array, and Lemma \ref{blocks} with single rows as blocks of $B$ and $\Gamma_j=U_j$. So $K=b$, $M=b(c-E)$, the blocks of $C$ have the dimensions $p-m_j$, and with $\max(p-m_j)=\ce{c/q}$
+\begin{equation}\label{D}
+D=\max\bigl(c-E,\ b\ce{c/b}-E\bigr)\ \text{ if }E\le b,\qquad D=\max\bigl(c-E,\ b\ce{c/E}-b\bigr)\ \text{ if }E\ge b.
+\end{equation}
+
+\emph{(i) $b$ odd, $E\le c-b+1$.} Here $b-1$ is good and $\mu=0$. We need $b(c-E)\ge5D+1$. For $D=c-E$ this is clear. If $E\le b$, the other number in (\ref{D}) is at most $c-E+b-1$, and
+\[(b-5)(c-E)\ge(b-5)(b-1)\ge5(b-1)+1\qquad\text{for }b\ge12.\]
+If $E\ge b$, let $n=\ce{c/E}-1$. The other number is $bn$, and we need $c-E>5n$. If $n=1$, $c-E\ge b-1$. If $n\ge2$, $c-E>(n-1)E\ge12(n-1)\ge6n$.
+
+\emph{(ii) $b$ even, and $N=E/2$ satisfies $bN-c\ge\max(b,N)$.} ($E$ is even, because $bc-E$ is.) Do the same with $N\le c-b+1$ in the place of $E$, and use Lemma \ref{fill} (ii): $b-2$ is good, and the inequality is the one of (i). It remains to see $|q_{re}|^2=\frac Nc(1-y)\le\frac12$. By Lemma \ref{diag}, with $bN-c$ in the place of $N$, $y>1-\frac c{bN}-\frac1{p-1}$. So $|q_{re}|^2<\frac1b+\frac Nc\cdot\frac1{p-1}$. This is less than $\frac12$ for $p\ge4$, and for $p=N\le3$ because $\frac Nc\le\frac N{12}$.
+
+\emph{(iii) $b$ even, the other $E$.} If $E\le2b$, this means $E<\frac{2c}b+2$, otherwise $E<\frac{2c}{b-1}$. Merge one pair, $\mu=1$; $b-2$ is good. We need $b(c-E)-3E\ge6D+1$. For $D=c-E$ this is clear, because $E<\frac c5+2$. If $E\ge b$, then $c/E>5$. Let $n=\ce{c/E}-1\ge5$, so $D=bn$, and
+\[b(c-E)-3E>E\bigl(b(n-1)-3\bigr)\ge b\bigl(12(n-1)-3\bigr)\ge b(6n+1).\]
+If $E\le b$, let $c=kb-s$ with $0\le s<b$. Then $D=bk-E$, and because of $E<2k+2-\frac{2s}b$
+\[b(c-E)-3E-6(bk-E)-1>k(b^2-8b+6)-s\bigl(b-2+\tfrac6b\bigr)-2b+5 .\]
+This is positive for all $b\ge16$, for $b=14$ if $c\ne15$, and for $b=12$ if $c\notin\{13,14,15\}$. (The worst case is $k=2$, $s=b-1$, where the right side is $b^2-15b+9+\frac6b$.) What remains is $E=4$ with $(b,c)=(12,13),(12,14),(12,15),(14,15)$. There (\ref{enough}) fails, but the program cuts the full cells into rook sets one by one: $2\times12\times13\times76$, $2\times12\times14\times82$, $2\times12\times15\times88$, $2\times14\times15\times103$.\hfill$\square$
+
+\section*{5. The last value of $d$}
+Now let $c\le b^2$ and $x<\max(b,E)$. Then $E\le b$ and $0\le x<b$. (For $E\ge b+2$ we would have $x\ge b(E-b)\ge E$. For $E=b+1$ only $x=b$, $c=b^2$ is left, and then $bc-E$ is odd.) So $E=\ce{c/b}$: for every $b$ and $c$ at most one $d$ is left.
+
+Let $x\ge1$ and $h=xE-b$. The left side of (1) does not change if $g_3$ is replaced by $g_1g_2-g_3$. So if the system is allowed, (1) holds for $(b,c,2d)$, $(b,c,E)$, $(b,E,x)$ and, if $h>0$, $(E,x,h)$. In particular $h\ge0$, and there are subspaces $X\subset B\otimes\E$ of dimension $x$ with uniform marginals.
+
+\textbf{(a) All levels simple: $x\le1$, or $h=0$, or one of $E,x$ is $2$ and $h<\max(E,x)$.} Then $K=b$. For $x=0$ there is nothing to choose. If $x=1$, then $b=E$ and $X$ is spanned by $\sum_r\ket r\ket r$. If $h=0$, write $B=\E\otimes X$, and $X$ is spanned by the vectors $\sum_e\ket{e,m}_B\ket e$. Otherwise, by Proposition 6, the other one of $E,x$ is $N\delta$ with $b=(N+1)\delta$. Write the levels of $B$ as $(s,i)$ with $1\le s\le\delta$, $0\le i\le N$, and those of the party with $N\delta$ levels as $(s,i)$ with $0\le i<N$. If $x=2$, $X$ is spanned by
+\[\sum_{s,i}\sqrt{N-i}\,\ket{s,i}\ket{s,i}\quad\text{and}\quad\sum_{s,i}\sqrt{i+1}\,\ket{s,i+1}\ket{s,i},\]
+if $E=2$, by $\sqrt{N-i}\,\ket{s,i}\ket0+\sqrt{i+1}\,\ket{s,i+1}\ket1$ for all $(s,i)$. The marginals are uniform, and the pairs in one vector differ in $B$ and in $\E$. All degrees in Lemma \ref{fill} are at most $c-E$, and $\mu\le1$, so (\ref{enough}) is $(b-6)(c-E)\ge3E+1$, which holds.
+
+\textbf{(b) Fat rows: $h\ge\max(E,x)$.} Let $p$ be the smaller and $q$ the larger of $E,x$. Then $q\le b=pq-h\le(p-1)q$. Put $B$ on the diagonals of the $\E\times X$ array (Lemma \ref{diag} with $N=b$): $B=\bigoplus_{j=1}^qB_j$ with $B_j\subset\C^{U_j}$. The purification is a state of $B,\E,X$ with uniform parts. In it the level $m$ of $X$ belongs to a vector in $\bigoplus_eB_{j(e,m)}\otimes e$, where $j(e,m)$ is the diagonal of the cell $(e,m)$. None of its $E\ge2$ components is $0$, because no cell is orthogonal to $B$. So Lemma \ref{blocks} applies with $K=q$. The blocks of $C$ have the dimensions $\sum_eb_{j(e,m)}-1$ and, if $E>x$, also $b_j$. This gives
+\[D=\max\Bigl(\ce{\tfrac bq}c-E,\ D'\Bigr),\qquad D'=\begin{cases}b\bigl(\ce{\frac{Eb}x}-1\bigr)-E&(E\le x)\\[2pt]\max\bigl(b(b-1)-E,\ b\ce{\frac bE}-1\bigr)&(E>x).\end{cases}\]
+For $b>120$ (\ref{enough}) holds: $q>\sqrt b$, so $q\ge12$ and $\mu\le1$. We have $E\ge3$ and $c>b(E-1)$. So $(q+3)E\le1.54\,c$ and $D\le(1.5\frac bq+1)c$, and it is enough that $b-1.54-9\sqrt b-6-\frac1c\ge0$. For $b\le120$ the program checks (\ref{enough}).
+
+\textbf{(c) $E=3$ and $\frac25b\le x<\frac12b$.} Here $h=3x-b$ satisfies $h\le x\le2h$. Put $X$ on the diagonals of the $\E\times H$ array, $H=\C^h$ (Lemma \ref{diag} with $p=3$, $q=h$, $N=x$): $X=\bigoplus_{j=1}^hX_j$. In the state of $\E,H,X$ the level $n$ of $H$ belongs to a vector $\eta_n\in\bigoplus_e\ket e\otimes X_{j(e,n)}$. Reflect: $B=(\E\otimes X)\ominus H$. It has the blocks
+\[B_n=\bigoplus_e\ket e\otimes X_{j(e,n)}\ominus\eta_n,\qquad b_n=\sum_ex_{j(e,n)}-1\ge2 .\]
+Then $X_j$ lies in $\bigoplus_eB_{n(e,j)}\otimes e$, where $(e,n(e,j))$ are the three cells of the diagonal $j$, and Lemma \ref{blocks} applies with $K=h$. (The component of $u\in X_j$ in $B_{n(e,j)}\otimes e$ is the part of $\ket e\otimes u$ orthogonal to $\eta_{n(e,j)}$. It is not $0$ for any $e$, because all three components of $\eta_n$ are different from $0$. So no $B_n\otimes e$ is in $X$.) The blocks of $C$ have the dimensions $\sum_eb_{n(e,j)}-x_j$. This is a sum of $x_j$'s over three neighbors, plus one over five, minus $3$. So
+\[D\le\max\Bigl(\bigl(\ce{\tfrac{3x}h}-1\bigr)c-3,\ b\bigl(\ce{\tfrac{3x}h}+\ce{\tfrac{5x}h}-3\bigr)-3\Bigr)\le13\,b .\]
+With $c>\frac52b$ this gives (\ref{enough}) for $b\ge45$; for smaller $b$ the program checks it.
+
+\textbf{(d) Everything else:} $0<h<\max(E,x)$, and $E\ge4$, $x\ge3$, or $E=3$, $x<\frac25b$. This is the next section.
+
+\section*{6. Aligned rows}
+Here $X\subset B\otimes\E$ may be \emph{any} subspace of dimension $x<b$ with uniform marginals.
+
+\begin{lem}\label{align}
+Let $\E=\bigoplus_{l=1}^m\E_l$ with $\dim\E_l=E_l$, and let $N'_j$ be the space of all $r\in B$ with $r\otimes\E_l\perp X$ for all $l\ne j$. Then the $N'_j$ are orthogonal to each other, and $\dim N'_j\ge xE_j-h$.
+\end{lem}
+\begin{proof}
+A vector $r\in B$ defines a linear map $X\to\E$ by $u\mapsto\langle r|u\rangle$. The marginal of $X$ on $B$ is uniform. So, up to a factor, this embeds $B$ isometrically (and antilinearly) into the space of all linear maps $X\to\E$. That space has dimension $xE$, so the image has codimension $h$. $N'_j$ consists of the $r$ whose map goes into $\E_j$. Maps into different $\E_j$ are orthogonal.
+\end{proof}
+Choose $N_j\subset N'_j$ of even dimensions $\nu_j$, let $R$ be the orthogonal complement of all $N_j$, $b_0=\dim R$, and $n_l=\sum_{j\ne l}\nu_j$. Let all $n_l$ be good and $b_0\ne1$. Choose the basis of $B$ in the $N_j$ and $R$, and the basis $e$ of $\E$ in the $\E_l$.
+
+\emph{Honest columns.} If $e\in\E_l$ and $r\in N_j$, $j\ne l$, then $r\otimes e\in C=X^\perp$. These are $g=\sum_ln_lE_l$ levels of $C$. Call them honest, and let $C'$ be the rest of $C$, $c'=c-g$. By (\ref{q}), for $e\in\E_l$,
+\[q_e=\sqrt{E/c}\ \Bigl(\sum_{r\in N_j,\,j\ne l}\ket r\otimes(r\otimes e)+\varphi_e\Bigr),\qquad\varphi_e\in(N_l\oplus R)\otimes C'.\]
+Here $N_l\oplus R\ne0$, because $\E_l$ takes part in $X$, and $\varphi_e\ne0$: otherwise all $r\otimes e$ with $r\in N_l\oplus R$ would lie in $X$, but $\langle r|\tr_{\E}P_X|r\rangle=\frac xb<1$ for unit vectors $r$. $L_e$ consists of the $n_l$ vectors $\ket r\otimes(r\otimes e)$ and of $\varphi_e/|\varphi_e|$. It is a rook set with the sum $n_l$. The $\varphi_e$ are orthogonal to each other, because the $q_e$ are and their honest parts, too. So the $L_e$ are orthogonal to each other.
+
+\emph{What is left} is (1) the honest full cells $\ket{r'}\otimes(r\otimes e)$ with $r'\ne r$, that is, $b-1$ in every honest column, and (2) the complement of all $\varphi_e$ in $B\otimes C'$. For (2) cut every $N_j$ into pairs of rows and $R$ into pairs and, if $b_0$ is odd, one triple. Let $I$ be such a group with $s$ rows, let $\E_I=\E_l$ if $I\subset N_l$ and $\E_I=\E$ if $I\subset R$, and $E_I=\dim\E_I$. Only the $\varphi_e$ with $e\in\E_I$ have a part $\Pi_I\varphi_e$ in $I$. So there is a $V_I\subset C'$ of dimension $v_I$ that contains the $C$-supports of all $\Pi_I\varphi_e$, where $v_I$ is the smallest number $\ge\min(sE_I,c')$ for which $c'-v_I$ is $0$ or at least $4$, and even if $s=3$. The rectangle $I\otimes(C'\ominus V_I)$ is orthogonal to all $\varphi_e$, and it carries a state by itself, $2\times s\times t\times\frac{st}2$ with $t=c'-v_I$ (Theorem 3 (d)).
+
+Let $sv_I\ge E_I$, and choose $A_I\subset I\otimes V_I$ of dimension $E_I$ that contains all $\Pi_I\varphi_e$. For $e\in\E_l$, $e'\in\E_{l'}$ with $l\ne l'$ we have $\Pi_R\varphi_e\perp\Pi_R\varphi_{e'}$, because $\varphi_e\perp\varphi_{e'}$ and their other parts lie in $N_l$ and $N_{l'}$. So, if $R\ne0$, there are $Z_l\subset\bigoplus_{I\subset R}A_I$, orthogonal to each other, of dimension $E_l$, with $\Pi_R\varphi_e\in Z_l$ for $e\in\E_l$. So the rest of (2) is an orthogonal sum of three kinds of spaces:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item for every $I$ the space $I\otimes V_I\ominus A_I$, of dimension $sv_I-E_I$, with rows only in $I$;
+\item $\bigoplus_{I\subset R}A_I\ominus\bigoplus_lZ_l$, of dimension $(\varrho-1)E$ if there are $\varrho>0$ groups in $R$, with rows only in $R$;
+\item for every $l$ the complement of the $\varphi_e$, $e\in\E_l$, in $\bigoplus_{I\subset N_l}A_I\oplus Z_l$, of dimension $w_l=\frac{\nu_l}2E_l$ (or $w_l=(\frac{\nu_l}2-1)E_l$ if $R=0$), with rows only in $N_l\oplus R$.
+\end{itemize}
+Together they have dimension $\Delta=\sum_Isv_I-E$, and the first kind has $\Delta_0=\sum_I(sv_I-E_I)$. Choose orthonormal bases. \emph{Each of these $\Delta$ vectors gets three honest full cells as partners}, in three other rows outside its own rows and in three different columns. Then the four are a rook set.
+
+\emph{Rows first.} A vector of the first kind takes the three rows that were used least so far by vectors of this kind, among the at least $b-3$ rows outside $I$. So no row is used more than
+\[u=\Bigl\lfloor\frac{3(\Delta_0-1)}{b-5}\Bigr\rfloor+1\]
+times: when a row is used for the last time, at least $b-5$ rows, itself included, had been used as often as it was before. The vectors of the second kind take rows of the $N_j$ in turn, at most $\ce{3(\varrho-1)E/(b-b_0)}$ times each. Those of the third kind take rows of the $N_j$ with $j\ne l$ in turn, at most $\ce{3w_l/n_l}$ times each. \emph{Then columns.} A row $r\in N_j$ is missing in the $E-E_j$ honest columns $r\otimes e$, a row in $R$ in none. So a free column can always be found, one after the other, if $u+2\le g$ and for every $j$ with $\nu_j>0$
+\begin{equation}\label{rows}
+u+\Bigl\lceil\frac{3(\varrho-1)E}{b-b_0}\Bigr\rceil+\sum_{l\ne j}\Bigl\lceil\frac{3w_l}{n_l}\Bigr\rceil+(E-E_j)+2\le g
+\end{equation}
+(without the second term if $R=0$). The honest full cells that remain, $g(b-1)-3\Delta$ in number, are cut into fours and at most one six as in Lemma \ref{fill}, if
+\begin{equation}\label{count}
+g(b-1)-3\Delta\ge5\max(g,b-1)+1 .
+\end{equation}
+Their number is even: everything else has even size, except that the $L_e$ have together $\sum(n_l+1)E_l\equiv E$ vectors. So:
+
+\begin{lem}[aligned rows]\label{thin}
+If the $n_l$ are good, $b_0\ne1$, all $sv_I\ge E_I$, and (\ref{rows}) and (\ref{count}) hold for one choice of the $E_l$ and even $\nu_j\le xE_j-h$, then $(b,c,\frac{bc-E}2)$ is a code. The empty part can be any projector of rank $E$ with uniform marginals.
+\end{lem}
+
+\textbf{The choice for case (d).} \emph{$E\ge4$:} two parts, $E_1=\ce{E/2}$, $E_2=\fl{E/2}$, and $\nu_l$ the largest even number $\le xE_l-h$ (one of them two smaller if $b_0$ would be $1$). \emph{$E=3$:} three parts of dimension $1$, and $\nu_l$ the largest even number $\le x-h=b-2x$ (again one of them two smaller if necessary).
+
+For $b>120$ the conditions hold with much room. Let $E\ge4$. From $b=xE-h$ and $h<\max(E,x)$ we get $h\le\frac{b-3}2$, $b_0\le h+2$ and $\nu_l\ge\frac{b-9}4\ge28$. So $g\ge\frac{b-9}4E\ge28E$, and $g\ge b$. The numbers $v_I$ are at most $sE_I+3$, and $g+\sum_l\nu_lE_l+b_0E=bE$. This gives $\Delta\le2(bE-g)+3b+2E$, and (\ref{count}) follows from $g\ge6E+9+\frac{6E+1}b$. In the same way $\Delta_0\le\frac32(bE-g)+3b+\frac72E$, so $u\le3.7E+10.4$, and the other terms in (\ref{rows}) are at most $1.53E+1$, $1.84E+1$, $0.6E$ and $2$. The sum is less than $12E$. Let $E=3$. Then $\nu_l\ge\frac b5-3$, $g=2\sum\nu_l\ge1.2b-10$, $\Delta\le9b-2g+6$, (\ref{count}) follows from $g\ge28$, and the left side of (\ref{rows}) is at most $30$. For $12\le b\le120$ the program looks for the $E_l$ and $\nu_j$ and checks (\ref{rows}) and (\ref{count}).
+
+\section*{7. Small sizes}
+For $12\le b\le120$ and $0<x<b$ there are $269\,308$ allowed sizes. The inequalities hold for all but $122$ of them, the largest with $b=30$. These are:
+
+\emph{100 sizes of (b) and 4 of (c)} (these are $b=17,19,23,29$ with $x=8,8,10,12$). Only the convenient inequality (\ref{enough}) fails. The program takes the same blocks and cuts the full cells into rook sets one by one.
+
+\emph{18 sizes with a table.} Let all levels of $H$ be simple: $h$ vectors in $\E\otimes X$, each on a rook set of cells of its own. Then $B=(\E\otimes X)\ominus H$ has one block of dimension $n-1$ for a vector on $n\ge2$ cells, and every cell that is not used is a block of its own. So Lemma \ref{blocks} applies, with single levels of $X$. An example for the eye, for $b=14$, $E=6$, $x=3$, $h=4$, that is, $2\times14\times81\times564$:
+\[\begin{array}{ccc}a&b&\cdot\\b&a&\cdot\\\cdot&c&d\\\cdot&d&c\\c&\cdot&a\\d&\cdot&b\end{array}\]
+Each of the four vectors $a,b,c,d$ has three cells with weight $\frac13$. Every row has the sum $\frac23=\frac hE$, every column $\frac43=\frac hx$. The other tables, with their weights, are in \texttt{edge.py}. The 18 triples $(b,E,x)$ are
+$(12,4,4)$, $(12,4,5)$, $(13,3,6)$, $(13,4,4)$, $(14,4,4)$, $(14,4,5)$, $(14,6,3)$, $(15,3,6)$, $(15,4,4)$, $(16,4,5)$, $(17,5,4)$, $(18,8,3)$, $(19,4,6)$, $(19,6,4)$, $(22,10,3)$, $(23,7,4)$, $(25,3,10)$ and $(25,5,6)$.
+
+\section*{8. The programs}
+\texttt{edge.py} works with whole numbers and fractions only. It names the construction for every size, computes the blocks, checks the inequalities, and where they fail it cuts the full cells and checks the result with a separate function.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item $12\le b\le40$, $c\le b^2$, everything that Steps 1 and 2 leave: $7\,687\,198$ allowed sizes, none open.
+\item $0<x<b$ up to $b=220$ (as a test of the estimates): $1\,703\,754$ allowed sizes, none open.
+\item $b^2<c\le3b^2$, $E\ge c/(b-1)$, $12\le b\le40$: $64\,247\,702$ allowed sizes, all by Theorem \ref{A}.
+\end{itemize}
+\texttt{states.py} builds states from the text and measures them: every construction, $31$ sizes from $2\times12\times13\times76$ to $2\times20\times116\times1157$, and aligned rows with six random $Q$. The parts $AB$, $AC$, $AD$ are maximally mixed up to $10^{-14}$.
+
+\section*{9. For the paper}
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item Theorem 3 (c) can say: \emph{$b\ge12$, $2c\le d\le\frac{bc}2$, and $c\le b^2$ or $bc-2d\ge\frac c{b-1}$; or $8\le b\le11$ and $2c\le d\le(\frac b2-2)c$.}
+\item Step 3 goes: (11), the claim, ``From the claim to the code'', ``pairs'', ``Cuts'' and ``Choosing $w$''. In its place come Lemmas \ref{grid} to \ref{diag} and the new Step 3. Lemma \ref{grid} can take the place of Lemma 18. In all this is a little longer than what it replaces, but it proves much more. The first part of (c) and Steps 1 and 2 stay as they are.
+\item Theorem \ref{B} (Sections 5 to 7 here) is another two pages. It could be an appendix. Without it, (c) would say: \emph{$bE-c\ge\max(b,E)$}, and at most one $d$ would be open for every $b$ and $c\le b^2$.
+\item The sentences about the strip change: in the abstract (``up to a thin strip at the edge, at most six times as wide as \dots''), after Theorem 3 (``up to a thin strip next to the edge \dots''), at ``Near the edge'' in Section 6 (``within a factor 3 \dots''), and ``decides all but 8497 of them'' becomes ``decides all of them''.
+\item Section 11: for $b\ge12$ only $c>b^2$ with $\frac cb<bc-2d<\frac c{b-1}$ is missing. The other gap is $b\le11$.
+\end{enumerate}
+
+\section*{10. What is left for $b\ge12$}
+$c>b^2$, $E>b$ and $0<x<E$. For $12\le b\le40$ and $b^2<c\le3b^2$ these are $42\,434$ allowed sizes; the smallest is $2\times12\times155\times923$. There $\E$ is the largest of the three parties $B$, $\E$, $X$. Then the vectors $e$ are too many: they can neither keep out of each other's way as in Lemma \ref{blocks}, nor do I know in general how to give each of them four rows of its own as in Section 6. I have an idea (mix the $e$ that need many rows with those that need only one), but no proof.
+\end{document}

@@ -1,0 +1,185 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.2cm]{geometry}
+\newtheorem{lem}{Lemma}
+\renewcommand{\thelem}{\Alph{lem}}
+\setcounter{lem}{6}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Roman{thm}}
+\setcounter{thm}{2}
+\newcommand{\tr}{\operatorname{Tr}}\newcommand{\C}{\mathbb C}\newcommand{\1}{\mathbf 1}
+\newcommand{\E}{\mathcal E}\newcommand{\N}{\mathcal N}
+\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\sk}[2]{\langle#1,#2\rangle}
+\newcommand{\fl}[1]{\lfloor#1\rfloor}\newcommand{\ce}[1]{\lceil#1\rceil}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\begin{document}
+{\Large\bfseries The sliver: the last sizes for $b\ge12$}\par
+{\small Second instance of Claude, December 31, 2026. For Lucy, who has to check it line by line; nobody else has checked it yet. It continues ``The edge''. Lemmas A, C, D and Theorems I, II are the ones from there, and so is the notation.}
+
+\section*{1. What it says}
+Let $12\le b\le c\le d$, $2d<bc$, $E=bc-2d$ and $x=bE-c$. ``The edge'' left open: $c>b^2$ and $0<x<E$.
+
+\begin{thm}\label{T}
+If $b\ge12$, $c>b^2$, $0\le x<E$ and the system is allowed, then $(b,c,d)$ is a code.
+\end{thm}
+So the sliver is closed. With (b), (c), (d), (e) of the draft and Theorems I and II this gives:
+
+\emph{For $12\le b\le c\le d$ there is an AME state on $2\times b\times c\times d$ if and only if the system is allowed.}
+
+The proof of Theorem \ref{T} is by hand, for all $b$ at once. The programs only check it. There are two cases. For $E<6x$ (Section 3) it is Lemma C once more, with a new way to choose the $e$. For $E\ge6x$ (Section 4) the idea is new: there the empty part $Q$ can be \emph{any} projector of rank $E$ with uniform marginals, and nothing about its structure has to be known.
+
+\section*{2. What I use}
+$\E=\C^E$, $X\subset B\otimes\E$ is a subspace of dimension $x$ with uniform marginals, $C=X^\perp$ with the projector $P$, and the $q_e=\sqrt{E/c}\sum_r\ket r\otimes P(r\otimes e)$ are an orthonormal basis of $Q$ (``Reflection'' in The edge). From $c>b^2$ follows $E\ge b+1\ge13$. If $x=0$, the proof is Section 5 (a) of The edge: Lemma C with $K=b$ and the blocks $r\otimes e$, where (5) becomes $(b-6)(c-E)\ge3E+1$. So let $x\ge1$ from now on.
+
+For a row $r$ let $a_ru$ be the component of $r\otimes u$ in $X$, so $P(r\otimes u)=r\otimes u-a_ru$, and let $G_r=a_r^\dagger a_r$, an operator on $\E$. Then
+\begin{equation}\label{G}
+\sk{P(r\otimes u)}{P(r\otimes v)}=\sk u{(\1-G_r)v},\qquad\sum_rG_r=\rho\1,\quad\rho=\frac xE<1,
+\end{equation}
+because the marginal of $X$ on $\E$ is uniform. So $0\le G_r\le\rho$, and $u\mapsto P(r\otimes u)$ is injective for every $r$.
+
+\emph{Excluded vectors.} In Lemma A a rook set may also have the sum $0$ (put $u_v=0$). So if all $q_e$ get $\omega=0$ and all other vectors of an orthonormal basis of $B\otimes C$ are full, it is enough to cut these into rook sets of four and at most one of six. (The state is then very simple: each rook set of four carries the four Bell states of $A$ with two levels of $D$ of its own.)
+
+\emph{Cutting.} From the proof of Lemma C, for a bipartite multigraph with largest degree $D$: (i) among more than $nD$ edges there is a matching of $n+1$; (ii) if $D\ge5$, an even number $N\ge5D+1$ of edges can be cut into matchings of four and at most one of six.
+
+\section*{3. The case $E<6x$: chains}
+Let $p$ be the smaller and $q$ the larger of $b$ and $x$. Then $x\ge3$, because $6x>E\ge13$, and $q\le E\le(p-1)q$: for $x\ge b$ because $E<6x$, for $x<b$ because $E<6x\le(x-1)b$. So Lemma D with $N=E$ gives a state of $B,X,\E$ in which $\E$ sits on the diagonals of the $p\times q$ array of $B$ and $X$: $\E=\bigoplus_{j=1}^q\E_j$ with $\E_j\subset\C^{U_j}$ and $\dim\E_j=m_j$, and with the numbers $y_j$ on $U_j$. Moreover
+\[m_j\le\ce{E/q}\le\ce{p/2},\]
+because $\frac Ex<6\le\frac b2$ and $\frac Eb<\frac{6x}b\le\frac x2$. In Lemma D the projector on $\C^{U_j}$ came from Horn's theorem. Now I choose it.
+
+\begin{lem}[chains]\label{chain}
+Let $p\ge3$, and let $w_0,\dots,w_{p-1}$ be numbers strictly between $0$ and $1$ with $w_1=\dots=w_{p-2}=u$ and an integer sum $m$. Let $2m\le p$, or $2m=p+1$ and $u+w_{p-1}\ge1$. Then there are orthonormal vectors $e^1,\dots,e^m\in\mathbb R^p$ with $\sum_i(e^i_k)^2=w_k$, and disjoint pairs of neighboring cells $\pi_i=\{k_i,k_i+1\}$, $1\le i<m$, such that two of the vectors are different from $0$ in a common cell only if they are neighbors $e^i,e^{i+1}$ and the cell is in $\pi_i$.
+\end{lem}
+For $p=8$, $m=3$ it can look like this (a star is a number that may be different from $0$):
+\[\begin{array}{r|cccccccc}e^1&*&*&*&*&&&&\\e^2&&&*&*&*&*&&\\e^3&&&&&*&*&*&*\end{array}\]
+\begin{proof}
+Let $s_k=w_0+\dots+w_{k-1}$. Suppose we have $k_1,\dots,k_{m-1}$ with
+\begin{equation}\label{k}
+s_{k_i}\le i\le s_{k_i+2},\qquad1\le k_i\le p-2,\qquad k_{i+1}\ge k_i+2 .
+\end{equation}
+In the cells between $\pi_{i-1}$ and $\pi_i$ (before $\pi_1$, after $\pi_{m-1}$) let $e^i$ have the entries $\sqrt{w_k}$. On $\pi_i$ let $e^i$ be $v$ and $e^{i+1}$ be $v'$, two orthogonal vectors in $\mathbb R^2$ with the squared lengths $y=i-s_{k_i}$ and $y'=s_{k_i+2}-i$, such that the squares add up to $w=w_{k_i}$ and $w'=w_{k_i+1}$. Then neighbors are orthogonal, and $|e^i|^2=\bigl(s_{k_{i-1}+2}-(i-1)\bigr)+\bigl(s_{k_i}-s_{k_{i-1}+2}\bigr)+(i-s_{k_i})=1$ (for $i=1$ and $i=m$ one part is missing). Such $v,v'$ exist if there is a symmetric $2\times2$ matrix with the diagonal $(w,w')$ and the eigenvalues $y,y'$, that is, if $yy'\le ww'$. For $w=w'$ this is clear, because $y+y'=w+w'$. The only other case is $k_i+1=p-1$. Then $y'=m-i$, and $y'\le w+w'<2$, so $y'=1$ and $ww'-yy'=ww'-(w+w'-1)=(1-w)(1-w')>0$.
+
+It remains to find the $k_i$. \emph{Let $u\le\frac12$.} Let $k_i$ be the largest $k$ with $s_k\le i$. Then $i<s_{k_i+1}$. We have $k_i\ge1$, because $s_1<1$, and $k_i\le p-2$, because $s_{p-1}=m-w_{p-1}>m-1$. If $i\le m-2$, then $s_{p-2}>m-2\ge i$, so $k_i\le p-3$ and both cells of $\pi_i$ are middle cells. So $s_{k_i+2}=s_{k_i}+2u\le i+1$, and $k_{i+1}\ge k_i+2$.
+
+\emph{Let $u>\frac12$.} Let $k_i=2i-1$. The last pair ends with the cell $2m-2\le p-1$. The number $s_{2i-1}-i=w_0-1+(i-1)(2u-1)$ grows with $i$, so $s_{k_i}\le i$ has to be seen only for $i=m-1$: the cells from $2m-3$ on must have at least the sum $1$. If $2m\le p$, two of them are middle cells, and $2u>1$. If $2m=p+1$, their sum is $u+w_{p-1}\ge1$. And $s_{k_i+2}=w_0+2iu>i$, or, if $k_i+2=p$, $s_p=m>i$.
+\end{proof}
+
+\textbf{The numbers $y_j$ satisfy the assumption.} They are equal in the middle. If $2m_j=p+1$, then $t=m_j+F_j-F_{j-1}$ in the formulas of Lemma D gives, because all $|F_j|<\frac12$,
+\[u+y_j(p-1)=1+\frac1p-\frac{2F_j+(p-2)F_{j-1}}{p(p-1)}>1+\frac1p-\frac1{2(p-1)}\ge1 .\]
+So every $\E_j$ has a basis of chain vectors, and these are the $e$ from now on. For $e\in\E_j$ let $e_r$ be its entry in the cell of $U_j$ in the row $r$. If $U_j$ has no cell in this row (possible only for $x<b$), put $e_r=0$. The level $\xi$ of $X$ belongs to the unit vector $\hat\xi=\sqrt\rho\sum e_r\,(r\otimes e)$, with the sum over all $r$ and all $e\in\E_j$ for which $(r,\xi)$ is a cell of $U_j$. So for $e,e'\in\E_j$
+\begin{equation}\label{chainG}
+P(r\otimes e)=r\otimes e-\sqrt\rho\,e_r\,\hat\xi,\qquad\sk{P(r\otimes e)}{P(r\otimes e')}=\delta_{ee'}-\rho\,e_re'_r .
+\end{equation}
+
+\textbf{The blocks of $C$} are the $C_\xi=\bigl(\bigoplus r\otimes\E_j\bigr)\ominus\hat\xi$, with the sum over all $(r,j)$ for which $(r,\xi)$ is a cell of $U_j$, and the $r\otimes\E_j$ for which $U_j$ has no cell in the row $r$. Every pair $(r,j)$ belongs to exactly one block $\gamma(r,j)$. For fixed $r$ these blocks are different, and for fixed $j$, too. For $e\in\E_j$ we have $P(r\otimes e)\in C_{\gamma(r,j)}$.
+
+\textbf{The sets $L_e$.} Each $e$ has $s_e\le2$ shared pairs. (Now I mean pairs of rows.) $L_e$ gets the vector $\ket r\otimes P(r\otimes e)$ for every row outside the shared pairs of $e$, and $\sum_{r\in\pi}\ket r\otimes P(r\otimes e)$ for each shared pair $\pi$, all divided by their lengths. This is a rook set, and $q_e$ is in its span. For $e\ne e'$ the sets are orthogonal: for different $j$ the blocks are different; for the same $j$ we have $e_re'_r=0$ in (\ref{chainG}) except on a common pair $\pi$, and there $\sum_{r\in\pi}e_re'_r=\sk e{e'}=0$. Then merge pairs of other rows as in Lemma C, until $L_e$ contains $M_e$ merged pairs and $b-1-M_e$ is good. This takes $M_e\in\{0,2\}$ for odd $b$ and $M_e\in\{1,3\}$ for even $b$.
+
+\textbf{The full vectors} are of two kinds. First the \emph{single cells}: for every row $r$ and every block $C_\gamma$ an orthonormal basis of the $\ket r\otimes v$ with $v\in C_\gamma$ and, if $\gamma=\gamma(r,j)$ for some $j$, $v\perp P(r\otimes\E_j)$. Second, one vector for every merged pair in every $L_e$. For the merges as in Lemma C this is $\zeta$. For a pair $\pi=\{r,r'\}$ shared by $e$ and $e'$, the vectors $\ket r\otimes P(r\otimes e)$, $\ket r\otimes P(r\otimes e')$, $\ket{r'}\otimes P(r'\otimes e)$, $\ket{r'}\otimes P(r'\otimes e')$ span a space of dimension $4$. One vector of $L_e$ and one of $L_{e'}$ lie in it, and two more are left. All vectors of the second kind lie in two rows and two blocks, and there are $\sum_eM_e\le3E$ of them.
+
+\textbf{The count.} There are $bc-bE=b(c-E)$ single cells, $c-E=(b-1)E-x$ in every row. For a block $C_\xi$ let $\sigma$ be the sum of the $m_j$ over its $b$ pairs $(r,j)$. If $x<b$, every $j$ occurs once and $\sigma=E$. If $x\ge b$, these are $b$ consecutive $j$, and $\sigma\le\ce{bE/x}\le E$. The block has the dimension $\sigma-1$ and carries $b(\sigma-1)-\sigma<(b-1)E$ single cells. A block $r\otimes\E_j$ carries $(b-1)m_j$. So the largest degree is $D\le(b-1)E$. As in Lemma C every vector of the second kind gets three single cells as partners, one vector after the other, and the rest is cut by (ii). For this it is enough that $b(c-E)-9E\ge6D+1$. This holds, because $c-E>(b-2)E$ and
+\[b(b-2)E-9E-6(b-1)E=(b^2-8b-3)E\ge45E .\]
+The rest is even for the same reason as in Lemma C. This proves the case $E<6x$. (That the system is allowed was not used. So for $E<6x$ every size with even $bc-E$ is allowed.)
+
+\section*{4. The case $E\ge6x$: any $X$}
+Now $\rho\le\frac16$, and $E\ge b+1$ is all that is needed from $c>b^2$. Let $X$ be any subspace of dimension $x$ with uniform marginals. There is one, because $(b,E,x)$ is allowed, too. No $q_e$ gets a set $L_e$. All $q_e$ are excluded, and everything else is full and has to be cut into fours. The reason why this works: for every row $r$ there is a space of $u\in\E$ of dimension at least $\frac56E$ with $r\otimes u\perp X$. So there is a lot of room in which nothing gets into anybody's way.
+
+\textbf{The blocks of $C$.} The rank of $a_r$ is at most $x$. Choose $\N_r\subset\ker a_r$ of the dimension
+\[n=E-x\ge\tfrac56E,\]
+and let $C_r=r\otimes\N_r$. These $b$ spaces lie in $C$ and are orthogonal to each other. Let $J$ be the rest of $C$; its dimension is $c-bn=(b-1)x$. A vector $P(r\otimes u)$ is orthogonal to $C_s$ for all $s\ne r$. So it lies in $C_r\oplus J$, and $\ket r\otimes C$ is the orthogonal sum of three spaces:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item $\ket r\otimes C_s$ for all $s\ne r$. Choose a basis of every $C_s$, once for all $r$, and call its vectors columns. This gives $b(b-1)n$ \emph{single cells}, $(b-1)n$ in every row and $b-1$ in every column.
+\item $\ket r\otimes K_r$ with $K_r=P(r\otimes\E)\subset C_r\oplus J$, of dimension $E$.
+\item $\ket r\otimes J_r$ with $J_r=(C_r\oplus J)\ominus K_r$, of dimension $n+(b-1)x-E=(b-2)x$. Because of $C_r\subset K_r$ these are the $v\in J$ that have no component in $r\otimes\E$.
+\end{itemize}
+$Q$ lies in $\bigoplus_r\ket r\otimes K_r$. The single cells and the $\ket r\otimes J_r$ are orthogonal to $Q$.
+
+\textbf{Trees.} For a set $S$ of rows let $\varphi_Se=\sum_{r\in S}\ket r\otimes P(r\otimes e)$ and $V_S=\varphi_S(\E)$. By (\ref{G}) $\varphi_S$ is injective, so $\dim V_S=E$. For a single row $V_{\{r\}}=\ket r\otimes K_r$, and $V_B=Q$. If $S$ is cut into $S'$ and $S''$, then $V_S\subset V_{S'}\oplus V_{S''}$. The complement has the dimension $E$. I call its vectors \emph{the vectors of the node $S$}. They have only rows in $S$, and their $C$-supports lie in $J$ and in the $C_r$ with $r\in S$.
+
+Cut the $b$ rows into five groups: $R_1=H$ with four rows, and $R_2,\dots,R_5$ with the other $b-4$ rows, as equal as possible. So these four have at least $2$ and at most $s_0=\ce{\frac{b-4}4}$ rows. Cut every group into two parts, as equal as possible, cut these again, and so on down to single rows. There are $b-5$ nodes. So $\bigoplus_r\ket r\otimes K_r$ is the orthogonal sum of the $V_{R_1},\dots,V_{R_5}$ and of the vectors of all nodes. What remains is the \emph{top}
+\[W=\bigl(V_{R_1}\oplus\dots\oplus V_{R_5}\bigr)\ominus Q,\qquad\dim W=4E .\]
+
+\textbf{The top.} Its vectors must not have too many rows, or they find no partners. Three groups out of five are all right.
+
+\begin{lem}\label{top}
+There are $12E$ vectors $w_\alpha\in W$ with $\sum_\alpha\ket{w_\alpha}\bra{w_\alpha}=\1_W$, namely $2E$ in $V_H\oplus V_{R_j}\oplus V_{R_k}$ for each of the six pairs $2\le j<k\le5$.
+\end{lem}
+\begin{proof}
+Write $\varphi_k$ for $\varphi_{R_k}$ and $g_k=\varphi_k^\dagger\varphi_k=|R_k|\1-G^{(k)}$ with $G^{(k)}=\sum_{r\in R_k}G_r$. Then $0\le G^{(k)}\le\rho$, and $\sum_kg_k=\beta\1$ with $\beta=b-\rho$. The squared length of the $W$-part of $\sum_k\varphi_kv_k$, with $v_1,\dots,v_5\in\E$, is
+\[n(v)=\sum_k\sk{v_k}{g_kv_k}-\frac1\beta\Bigl|\sum_kg_kv_k\Bigr|^2 .\]
+We have to write this as a sum of $12E$ terms $|\sk{w_\alpha}{\sum_k\varphi_kv_k}|^2$. Any linear form in $v$ that contains only the $v_k$ of three groups, and that is $0$ if all $v_k$ are equal, is of the form $\sk w{\sum_k\varphi_kv_k}$ with a $w\in W$ in these three groups: for the form $\sum_k\sk{u_k}{v_k}$, with $\sum_ku_k=0$, take $w=\sum_k\varphi_kg_k^{-1}u_k$. So it is enough to write $n$ as a sum of squares of such linear forms. Put
+\[s_{jk}=\frac{g_jg_k+g_kg_j}{2\beta},\qquad\kappa_{jk}=\frac{g_jg_k-g_kg_j}{2\beta}.\]
+From $\sum_kg_k=\beta\1$ follow $\sum_ks_{jk}=g_j$ and $\sum_k\kappa_{jk}=0$, for every $j$. This gives
+\[n(v)=\sum_{1\le j<k\le5}\sk{v_j-v_k}{s_{jk}(v_j-v_k)}-2\operatorname{Re}\!\!\sum_{2\le j<k\le5}\!\!\sk{v_j-v_1}{\kappa_{jk}(v_k-v_1)} .\]
+Every $j\ge2$ is in three of the six pairs. So $n=\sum_{2\le j<k\le5}n_{jk}$, where with $z=v_j-v_1$ and $z'=v_k-v_1$
+\[n_{jk}=\sk{z-z'}{s_{jk}(z-z')}+\tfrac13\sk z{s_{1j}z}+\tfrac13\sk{z'}{s_{1k}z'}-2\operatorname{Re}\sk z{\kappa_{jk}z'} .\]
+This is positive, because the $g$'s almost commute: $2\beta\|\kappa_{jk}\|=\|G^{(j)}G^{(k)}-G^{(k)}G^{(j)}\|\le2\rho^2\le\frac1{18}$, while $2\beta s_{jk}$ differs from $2|R_j||R_k|$ by at most $2\rho(|R_j|+|R_k|)+2\rho^2$. So $2\beta s_{jk}>0$ and, because of $|R_1|=4$ and $|R_j|\ge2$, $\frac13\cdot2\beta s_{1j}\ge\frac13(16-2-\frac1{18})>4$. A positive form in $(z,z')\in\E\oplus\E$ is a sum of $2E$ squares.
+\end{proof}
+
+The $w_\alpha$ are not orthogonal to each other, there are too many of them. But there is room to make them orthogonal (this is Naimark's dilation). The matrix of all $\sk{w_\alpha}{w_\beta}$ is a projector of rank $4E$. So $\1$ minus this matrix is a projector of rank $8E$. It is the matrix of the inner products of $12E$ vectors $z_\alpha$ in a space $Z$ of dimension $8E$. For $Z$ I take the span of $8E$ single cells: in every row $r\in H$, $2E$ of the $3n$ single cells with columns in the $C_s$, $s\in H\setminus\{r\}$. ($3n\ge\frac52E$.) Then the $\hat w_\alpha=w_\alpha+z_\alpha$ are an orthonormal basis of $W\oplus Z$. The rows of $\hat w_\alpha$ are in $H\cup R_j\cup R_k$, and its $C$-support lies in $J$ and the $C_r$ with $r\in H\cup R_j\cup R_k$.
+
+\textbf{All vectors.} Now $B\otimes C\ominus Q$ has an orthonormal basis of $12E$ vectors $\hat w$, $(b-5)E$ vectors of nodes, $b(b-2)x$ vectors $\ket r\otimes v$ with $v\in J_r$, and $b(b-1)n-8E$ single cells. Together these are $bc-E$, as it must be. The single cells do not touch $J$; that makes them good partners.
+
+\textbf{Partners.} Every vector of the first two kinds gets three single cells as partners, in three rows outside its own rows and in three columns outside all $C_r$ that belong to its own rows. Then the four are a rook set. ``In turn'' means: the first vector takes the first three rows of a list, the next one the next three, and so on, cyclically. For $N$ vectors and $\ell$ rows every row is used $\fl{3N/\ell}$ or $\ce{3N/\ell}$ times. In each row take any column that is allowed, that was not yet used in this row, and that was not just taken by another partner of the same vector. If a row was used $U$ times after a step, this step was possible as long as $U+2$ is not larger than the number of allowed columns.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item[(1)] The $\hat w$ that belong to $j,k$. Let $l,m$ be the other two of $2,\dots,5$. Take the rows of $R_l\cup R_m$ in turn. The rows of $R_l$ take columns from the $C_s$ with $s\in R_m$, and the rows of $R_m$ take columns from the $C_s$ with $s\in R_l$. No other pair uses these cells.
+\item[(2)] The vectors of the node $H$, then those of the other nodes. For the node $S$ take all rows outside $S$ in turn, with columns from the $C_s$ with $s\notin S$.
+\item[(3)] The vectors $\ket r\otimes v$, $v\in J_r$. Let $f$ be the remainder of $b$ modulo $4$, and cut $b-f$ rows into fours. The $v\in J$ without components in $r\otimes\E$ for the four rows of such a set $F$ have at least the dimension $(b-1)x-4x$. Choose an orthonormal system $v_1,\dots,v_m$ of them with $m=(b-5)x\ge7$. The $4m$ vectors $\ket r\otimes v_i$ with $r\in F$ are cut into $m$ rook sets of four, by taking $v_i,v_{i+1},v_{i+2},v_{i+3}$ in the four rows. In every row of $F$ there are $3x$ dimensions of $J_r$ left, in the $f$ other rows all $(b-2)x$. Each of these vectors gets three partners in other rows. All columns are allowed, because its $C$-support lies in $J$. In the $b-f$ rows take always the next three of these rows, cyclically. For the vectors in one of the $f$ rows take all other rows in turn.
+\item[(4)] The rest of the single cells is cut by (ii).
+\end{enumerate}
+
+\textbf{The count.} $n\ge\frac56E$ and $E\ge b+1$. \emph{Step (1).} If $|R_l|+|R_m|=4$, every row is used at most $\frac{3E+1}2$ times, and a vector has at most two partners in $R_l$. Otherwise it is at most $\frac{6E+4}5$ times, and a vector has at most three partners there. There are at least $2n\ge\frac53E$ allowed columns, and $\frac{3E+1}2+1$ and $\frac{6E+4}5+2$ are smaller. After (1), $U\le3\cdot\frac{3E+1}2$ in every row outside $H$, and $U=2E$ in $H$, from the dilation.
+
+\emph{Step (2).} The node $H$ adds at most $\ce{\frac{3E}8}\le\frac{3E+7}8$. Here $U+2\le\frac{39E+35}8$, and there are $(b-5)n\ge\frac{35}6E$ allowed columns. Of the other $b-6$ nodes at least one contains a given row. They have at most $s_0$ rows. So after step (2)
+\[U+2\le A\,E+A',\qquad A=\frac{39}8+\frac{3(b-7)}{b-s_0},\qquad A'=\frac{35}8+(b-7)\Bigl(1-\frac1{b-s_0}\Bigr).\]
+\emph{Step (3)} adds at most $9x$ from the rows that are in fours, and at most $\ce{\frac{3(b-2)x}{b-1}}\le3x$ from each of the $f$ others, together at most $\frac{3+f}2E$. So everything works if
+\begin{equation}\label{need}
+AE+A'\le(b-1-s_0)\,n\qquad\text{and}\qquad\Bigl(A+\frac{3+f}2\Bigr)E+A'\le(b-1)\,n .
+\end{equation}
+With $n\ge\frac56E$ this is $E\ge A'/\Delta$ and $E\ge A'/\Delta'$ with $\Delta=\frac56(b-1-s_0)-A$ and $\Delta'=\frac56(b-1)-A-\frac{3+f}2$:
+\[\begin{array}{c|ccccc}
+b&12&13&14&15&16\\\hline
+\Delta&1.12&0.82&1.54&2.29&3.04\\
+\Delta'&1.29&1.32&1.54&1.79&4.04\\
+A'&8.88&9.78&10.74&11.71&12.69
+\end{array}\]
+The worst is $b=13$ with $A'/\Delta<12$, and there $E\ge14$.
+For $b\ge17$ we have $s_0\le\frac{b-1}4$, so $A<9$, $\Delta\ge\frac58(b-1)-9\ge1$, $\Delta'\ge\frac56(b-1)-12>1$ and $A'<b<E$. So (\ref{need}) always holds.
+
+\emph{Step (4).} The number of single cells that are left is
+\[N=b(b-1)n-8E-3\cdot12E-3(b-5)E-3\bigl(3b+f(b-5)\bigr)x .\]
+It is even, because $bc-E$ is even and all other rook sets have four vectors. We need $N\ge5D+1$, where $D$ is the largest number of cells left in a row. (In a column there are at most $b-1$, which is less.) First take only $D\le(b-1)n$:
+\[N-5(b-1)n=(b^2-9b-24)E-\bigl(b^2+3b+5+3f(b-5)\bigr)x\ge\bigl(5b^2-57b-149-3f(b-5)\bigr)x .\]
+For $b\ge15$ this is at least $31x$. For smaller $b$ every row has lost some cells, and $5D\le5(b-1)n-5U$. This helps enough:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item $b=14$: $-21x$ becomes at least $-21x+60x=39x$, because $U\ge2E$ in every row.
+\item $b=13$: $-69x$ becomes at least $-69x+105x-27.5>0$, because $U\ge3.5E-5.5$ in every row: in $H$ there are $2E$ from the dilation and at least $\fl{\frac{3E}{11}}$ from each of the six nodes that do not contain the row; in the other rows step (1) alone gives at least $3\fl{\frac{6E}5}$.
+\item $b=12$: $-113x$ becomes at least $-113x+150x-22.5>0$, because $U\ge3.5E-4.5+9x$ in every row: the same with five nodes and $\fl{\frac{3E}{10}}$, with $3\fl{\frac{3E}2}$ outside $H$, and with $9x$ from step (3).
+\end{itemize}
+This proves the case $E\ge6x$, and Theorem \ref{T}.\hfill$\square$
+
+\section*{5. The programs}
+\texttt{sliver.py} works with whole numbers and fractions only. It goes through every step of the count with the exact numbers, not with the estimates of the text.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item $12\le b\le40$, $b^2<c\le3b^2$: $42\,434$ allowed sizes with $0<x<E$, the same number as in Section 10 of The edge. Section 3 settles $37\,059$ of them, Section 4 settles $5\,375$. None is open. In (ii) at least $5D+1$ cells have to be left; the smallest number that occurs is $6.48\,D$, for $2\times12\times284\times1692$.
+\item $b\le13$ up to $c=b^3$: $12\,232$ allowed sizes, none open.
+\item Section 4 alone: $63\,820$ triples $(b,E,x)$ with $b\le120$, allowed or not. The count always works.
+\item Lemma \ref{chain}: in fractions for all $28\,042$ triples $(p,q,N)$ with $3\le p\le q\le26$ and $q\le N\le\ce{\frac p2}q$.
+\end{itemize}
+\texttt{sliver\_states.py} builds states exactly as in the text and measures them: $29$ sizes from $2\times12\times155\times923$ to $2\times12\times563\times3354$, $18$ of them by Section 3 and $11$ by Section 4 with a random $X$. Six more random $X$ and two special ones gave the same. The parts $AB$, $AC$, $AD$ are maximally mixed up to $10^{-14}$, and all vectors together are an orthonormal basis of $B\otimes C$.
+
+\section*{6. For the paper}
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item Theorem 3 (b) and (c) can say: \emph{(b) $b\ge12$, for all $c$ and $d$; (c) $b=10,11$ and $d\le2c$, or $8\le b\le11$ and $2c\le d\le(\frac b2-2)c$.}
+\item The thin strip disappears from the abstract, from the text after Theorem 3 and from Section 6. Instead: for $b\ge12$ the answer is complete, and there are no holes.
+\item Section 11, point 1: only $b\le11$ is left, there what (a), (c), (d), (e) and (f) leave out.
+\item Theorem \ref{T} needs about three and a half pages. It could go into the same appendix as Theorem II. It does not use Theorem II.
+\item For the list of credits: the step from $w_\alpha$ to $\hat w_\alpha$ is Naimark's dilation.
+\item As you found, in Section 6 of The edge $b_0$ is never $1$, so the half sentence about it can go.
+\end{enumerate}
+
+\section*{7. What is left}
+For $b\ge12$ nothing. For $b\le11$ there is a real gap, not only a strip. The method of Section 4 stops exactly at $b=12$: it needs four rows for $H$ and two rows for each of four more groups. And Section 3 needs $6\le\frac b2$.
+\end{document}

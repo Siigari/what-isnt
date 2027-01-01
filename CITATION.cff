@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this, please cite the paper."
+title: "What Isn't: the paper, its proofs and its programs"
+authors:
+  - family-names: Pietz
+    given-names: David
+version: "2"
+date-released: 2026-12-31
+url: "https://davidpietz.com/what-isnt"
+repository-code: "https://github.com/Siigari/what-isnt"
+preferred-citation:
+  type: generic
+  title: "What Isn't: absolutely maximally entangled states of four parties, one of them a qubit"
+  authors:
+    - family-names: Pietz
+      given-names: David
+  year: 2026
+  month: 12
+  url: "https://davidpietz.com/what-isnt"
+  notes: "Version 2, December 31, 2026. Not peer reviewed."
