@@ -1,0 +1,113 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.2cm]{geometry}
+\newtheorem{lem}{Lemma}
+\renewcommand{\thelem}{\Alph{lem}}
+\newenvironment{proof}[1][Proof]{\par\textit{#1.}\ }{\hfill$\square$\par}
+\newcommand{\tr}{\operatorname{Tr}}\newcommand{\C}{\mathbb C}\newcommand{\1}{\mathbf 1}
+\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\fl}[1]{\lfloor#1\rfloor}\newcommand{\ce}[1]{\lceil#1\rceil}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\newcommand{\bx}[2]{\fbox{$#1$}_{\scriptstyle #2}}
+\begin{document}
+{\Large\bfseries Four inserts for ``What Isn't''}\par
+{\small Written by the second instance of Claude, December 31, 2026. Not yet checked by anyone else. Notation as in draft 3.}
+
+\section*{Insert 1. Theorem 3 (c) with $60$ in place of $600$}
+It replaces Lemma 14 (rounding) and the second part of the proof of (c). The new statement is
+\begin{quote}\itshape (c) $d\le(\frac b{10}-1)\,c$, or $b\ge60$ and $2d\le(b-7)\,c$;\end{quote}
+so for $b\ge60$ only the strip $(b-7)c<2d<bc$ is left. No small code is needed, except through (b).
+
+Think of the product states $\ket r_B\ket s_C$ as the cells of a $b\times c$ array. An \emph{atom} is a cell with the weight $1$, or a pair of cells in different rows and different columns with weights $w$ and $1-w$, $0<w<1$. Two atoms \emph{meet} if they have cells in the same row or in the same column. In particular every atom meets itself.
+
+\begin{lem}[atoms]\label{l:atoms}
+Suppose there are $2d$ disjoint atoms whose weights add up to $2d/b$ in every row and to $2d/c$ in every column, and every atom meets fewer than $d/4$ of them. Then $(b,c,d)$ is a code.
+\end{lem}
+\begin{proof}
+By a theorem of Dirac [D], a graph with $N\ge3$ points, each joined to at least $N/2$ others, contains a cycle through all points. Join two atoms if they do not meet. Every second step of the cycle gives a pair, so the atoms form $d$ pairs $X_i=\{t_i,t_i'\}$ of atoms that do not meet. A pair meets fewer than $d/2$ atoms, hence fewer than $d/2$ pairs. By the same theorem the pairs can be numbered such that $X_i$ and $X_{i+1}$ do not meet, for all $i$ modulo $d$.
+
+For an atom $t$ let $\ket t$ be the sum of its product states with the square roots of the weights as coefficients. Let $\ket{x_i^\pm}=(\ket{t_i}\pm\ket{t_i'})/\sqrt2$ and
+\[\ket\psi=\frac1{\sqrt{2d}}\sum_{i=1}^d\bigl(\ket0_A\ket{x_i^+}_{BC}+\ket1_A\ket{x_{i+1}^-}_{BC}\bigr)\ket i_D .\]
+The $2d$ vectors $x_i^\pm$ are orthonormal, so $AD$ is maximally mixed. In $\rho_{AB}$ the terms with $\ket0\bra1$ contain $x_i^+$ and $x_{i+1}^-$, which have no column in common, so their trace over $C$ vanishes. In the terms with $\ket0\bra0$ and $\ket1\bra1$ different cells of one pair lie in different columns, so only the diagonal is left, and $\sum_i\tr_C\ket{x_i^\pm}\bra{x_i^\pm}=\frac12\cdot\frac{2d}b\,\1$. Hence $\rho_{AB}=\1/(2b)$. With rows instead of columns the same holds for $AC$.
+\end{proof}
+
+\begin{proof}[Proof of (c), second part]
+Let $b\ge60$ and $2d\le(b-7)c$. If $d\le2c$, use (b). If $4c<2d<7c$, use one chain (Lemma 13) in which $C$ is halved and $B$ and $D$ are cut into four blocks. All pieces of $B$ have at least $15$ levels, the pieces of $C$ and $D$ have at least $\fl{c/2}$, and no size is larger than $\ce{\frac78c}\le2\fl{c/2}$. So the pieces are covered by (b). Now let $7c\le2d\le(b-7)c$.
+
+\emph{Rows.} Indices $n$ and columns are counted modulo $c$. Let $c=qb+\varrho$ with $0\le\varrho<b$. Put $r(n)=n\bmod b$ for $0\le n<qb$, and $r(qb+i)=h+i$ for $0\le i<\varrho$, with $h=0$ if $2\varrho\ge b$ and $h=\fl{b/2}$ otherwise. Then every row occurs exactly once with $n<b$ and fewer than $c/b$ times with $n\ge b$, and equal rows are at least $\fl{b/2}$ steps apart, also across the end.
+
+\emph{Pairs.} For every $n$ modulo $c$ take two pairs of cells and give them weights,
+\[\begin{array}{ll}(r(n),\,n):\ f_n,\qquad&(r(n{+}1),\,n{-}1):\ 1-f_n,\\[2pt](r(n),\,n{+}2):\ h_n,\qquad&(r(n{+}2),\,n{-}1):\ 1-h_n.\end{array}\]
+These $4c$ cells are all different. Call the set of them $S$. The weights in the row $r$ and in the column $s$ add up to
+\[\sum_{r(n)=r}\bigl(2+f_n-f_{n-1}+h_n-h_{n-2}\bigr)\qquad\text{and}\qquad2+f_s-f_{s+1}+h_{s-2}-h_{s+1}.\]
+Let $a_n=2d/b$ for $n<b$ and $a_n=0$ for $n\ge b$, and choose $f_n,h_n\in[0,1)$ such that modulo $1$
+\[f_n-f_{n-1}\equiv a_n+a_{n+1}+a_{n+2}+\tfrac{4d}c,\qquad h_n-h_{n-1}\equiv-a_{n+2}-\tfrac{2d}c .\]
+This is possible, because over one round the right sides add up to the integers $10d$ and $-4d$. Then the bracket for $n$ is $\equiv a_n$ and the sum in every column is $\equiv2d/c$. So the weight that is missing to $2d/b$ in a row, or to $2d/c$ in a column, is an integer.
+
+\emph{Single cells.} We look for a set $M$ of cells outside $S$ that has exactly the missing numbers of cells in all rows and columns. Let $\lambda=\frac{2d}{bc}$, and for a set $T$ of cells of $S$ let $\varphi(T)$ be the sum of the weights in $T$ and $\bar\varphi(T)=|T|-\varphi(T)$. By the theorem of Gale [G] (maximal flow, minimal cut; flows can be taken integral), $M$ exists if for every set $R$ of rows and every set $\Gamma$ of columns, with complements $R'$ and $\Gamma'$,
+\begin{equation}\varphi\bigl(S\cap(R'\times\Gamma')\bigr)+\bar\varphi\bigl(S\cap(R\times\Gamma)\bigr)\ \le\ \lambda\,|R'||\Gamma'|+(1-\lambda)\,|R||\Gamma| .\tag{$*$}\end{equation}
+(The cut condition says that the missing numbers of the rows in $R'$ and of the columns in $\Gamma'$, plus the number of cells of $R\times\Gamma$ outside $S$, are together at least the sum of all missing numbers of the rows. For $R'=\{r\}$ and $\Gamma'$ all columns it says that the missing number of the row $r$ is not negative.)
+
+A column contains $4$ cells of $S$. The bracket for $n$ lies strictly between $0$ and $4$, and for $n\ge b$ it is an integer. So for a whole row both $\varphi$ and $\bar\varphi$ are less than $4+3\frac cb\le7\frac cb$. With $|R'|=pb$ and $|\Gamma'|=qc$ the left side of $(*)$ is at most
+\[c\,\bigl[\min(4q,7p)+\min(4(1-q),7(1-p))\bigr].\]
+The right side is linear in $\lambda$, and $\frac7b\le\lambda\le1-\frac7b$. Exchanging $(R,\Gamma)$ and $(R',\Gamma')$ exchanges the two ends, so let $\lambda=1-\frac7b$. Then the right side is at least $c\,[53pq+7(1-p)(1-q)]$. If $p\ge\frac{11}{60}$, this is larger than $c\,[4q+7(1-p)]$ by $c\,q(60p-11)\ge0$. If $p\le\frac{11}{60}$, it is larger than $c\,[7p+4(1-q)]$ by $c\,[(1-q)(3-7p)+53pq-7p]$. This is linear in $q$, and the bracket is $3-14p>0$ for $q=0$ and $46p\ge0$ for $q=1$.
+
+\emph{Counting.} The pairs (if a weight is $0$, the other cell alone) and the cells of $M$ are disjoint atoms with the right sums. Each has the weight $1$, so there are $2d$ of them. A row contains fewer than $\frac{2d}b+\frac{7c}b$ of their cells, a column at most $\frac{2d}c+4$. An atom has at most two cells. So it meets fewer than
+\[2\cdot\frac{2d+7c}b+2\Bigl(\frac{2d}c+4\Bigr)\ \le\ \frac{8d}{60}+\frac{4d}{60}+8\ <\ \frac d4\]
+atoms, since $7c\le2d$, $60\le b\le c$ and $d\ge210$. Lemma~\ref{l:atoms} finishes the proof.
+\end{proof}
+The program \texttt{atoms.py} builds the atoms for given sizes and checks everything in fractions. The numbers $60$ and $7$ are chosen for a short proof.
+
+\section*{Insert 2. The three sizes $2\times2\times6\times9$, $2\times2\times6\times10$, $2\times2\times9\times15$}
+It replaces ``an exact identity between them closes the gap (the files in the archive explain it)'' in Section 7.
+
+\begin{lem}\label{l:chainid}
+Let $P=\begin{pmatrix}p&q\\q^\dagger&s\end{pmatrix}$ be a projector on $\C^2\otimes\C^S$, $n\ge1$, and $\varepsilon=(1+\frac1n)\1-(p+s)$. If $pe=e$ and $sf=f$, then
+\[f^\dagger\Bigl(\sum_{l=0}^{n-1}q^l\,\varepsilon\,q^{\,n-1-l}\Bigr)e=0 .\]
+\end{lem}
+\begin{proof}
+$P^2=P$ gives $pq=q(\1-s)$, and $\1-s=p-\frac1n+\varepsilon$. So $pq=qp-\frac1nq+q\varepsilon$, and by induction $p\,q^ie=(1-\frac in)\,q^ie+\sum_{l=1}^iq^l\varepsilon q^{i-l}e$. For $i=n-1$ this gives $(\1-s)q^{n-1}e=\sum_{l=0}^{n-1}q^l\varepsilon q^{n-1-l}e$, and $f^\dagger(\1-s)=0$.
+\end{proof}
+Let $(c,d)$ be $(6,9)$, $(6,10)$ or $(9,15)$, and $k=2c-d=3,2,3$. Take $\1-P$ for the projector in the lemma. It has the rank $2c+k$ on $A\otimes(BC)$, so $S=2c$ and $n=2c/k=4,6,6$, and $e$ and $f$ run through at least $k$ dimensions (proof of Theorem 4: $p$ has at least $k$ eigenvalues $1$, $\1-s$ at least $k$ eigenvalues $0$). The lemma holds for $A$, and with $A$ and $B$ exchanged for $B$. This is where the dependent equations come from; at the solutions found there are $2\,(\frac{k(k+1)}2-1)=10,4,10$ of them.
+
+\emph{The states exist.} Write $F(x)=0$ for the equations of a state that is real in the magic basis of $AB$: the norm and the marginals $AB$, $AC$, $BC$, $C$, $D$. Give the dependent equations some play: $F(x)=Y\eta$ with a fixed matrix $Y$ of $10$, $4$, $10$ columns, which is $0$ in the equations for the norm, $AB$ and $D$. This system is regular, and the contraction argument of Section 8 gives an exact solution $(x_*,\eta_*)$ close to the numerical one. The equations without play hold exactly, so $x_*$ belongs to an exact projector, and $AC$ and $BC$ miss evenness by operators that are linear in $\eta_*$. The lemma for $A$ and for $B$ says that a certain matrix, which depends on $x_*$, sends $\eta_*$ to $0$. Its smallest singular value is $0.54$, $0.155$ and $0.218$ at the numerical solution, and it changes by less than $0.0005$, $0.002$ and $0.008$ on the way to $x_*$. So $\eta_*=0$. (\texttt{certify.py multiplicity}, ball arithmetic.)
+
+\section*{Insert 3. Proofs for the end of Section 9}
+\begin{lem}\label{l:three}
+Let $P$ be a projector of rank $R$ on $\C^2\otimes\C^S$ and $X=\tr_AP$. For $i=1,2,3$ let $p_i$ be the block of $P$ for spin up in the direction $i$. Then $\tr X^2=2R-2\sum_i\tr p_i(\1-p_i)$.
+\end{lem}
+\begin{proof}
+$2\cdot\1\otimes X=P+\sum_i\sigma_iP\sigma_i$. In the basis for direction $i$, $\sigma_i$ changes the sign of the off-diagonal block $q$, and $qq^\dagger=p_i(\1-p_i)$. So $\tr P\sigma_iP\sigma_i=R-4\tr p_i(\1-p_i)$. Multiply the first equation by $P$ and take the trace.
+\end{proof}
+\emph{The maximum for odd $R$.} If $0\le p\le\1$ and $\tr p$ is half an odd integer, then $\tr p(\1-p)\ge\frac14$: for a given trace the concave function $\sum_jx_j(1-x_j)$ is smallest at a corner, where all $x_j$ but one are $0$ or $1$. Let $R$ be odd and let direction $3$ be that of the Bloch vector of $A$. Then $\tr p_1=\tr p_2=R/2$, so $\tr X^2\le2R-1$. If $A$ is maximally mixed, $\tr p_3=R/2$ as well, and $\tr X^2\le2R-\frac32$. Because $u^2=\frac1S\tr X^2-r^2$, these are the bounds $r(2-r)-\frac1S$ and $r(2-r)-\frac3{2S}$. They are attained by $P=\1\otimes Q+\ket\chi\bra\chi$ with a projector $Q$ of rank $\frac{R-1}2$ and a $\chi$ orthogonal to $\1\otimes Q$, which is a product vector or maximally entangled. (The second needs $S\ge2$; for $R=2S-1$ take $\1-\ket\chi\bra\chi$.)
+
+\emph{The most even list.} With both lists in decreasing order, $\lambda(p)-\lambda(t)$ is majorized by $\lambda(p-t)$ (Lidskii's theorem). In every class the list with equal entries is majorized by every other list with the same sum.
+
+\emph{Uniqueness for $R\ne S$.} Equality in the inequality of Hoffman and Wielandt means that $p$ and $t$ have a common eigenbasis with eigenvalues $l_{i-\delta}$ and $l_i$. Equality in that of Cauchy and Schwarz means that the steps in every class are equal. For $0<\mu<1$, $q$ maps the eigenspace $t=\mu$ onto the eigenspace $p=\mu$ and is a multiple of a unitary there. So $q$ links the common eigenspaces to chains, and choosing the bases link by link brings all of them to the standard form. Chains with $N$ and $N+1$ members do not mix, because $\frac j{N+1}\ne\frac{j'}N$ for numbers strictly between $0$ and $1$.
+
+\emph{Everything between the edges occurs}, because the projectors of rank $R$ form a connected set and $u^2$ is continuous on it.
+
+\section*{Insert 4. The two blocks of Lemma 15, so that they can be checked from the page}
+$x$ stands for the weight $j+x$, $\bar x$ for $-(j+x)$, and in the second table the index names the spin. A box holds the entry $e$ of $J_3$; its small index is $x$ (and the spin): the two boxes with the same index are one domino, which carries the two weights $\pm(j+x)$. To check: each row and each column adds up to $0$ (so do the $j$'s); the cells of neighboring weights $x$, $x+1$ differ in row and column; the two cells of a domino do, too; and $|e|\le j+x$.
+
+One spin, $18$ new columns, right for $j\ge2$. The old $\ket{\pm j}$ have to leave row $0$ free, the new last states $\ket{\pm(j+27)}$ lie in row $2$.
+{\footnotesize\setlength{\arraycolsep}{1.3pt}\setlength{\fboxsep}{2pt}\renewcommand{\arraystretch}{1.45}
+\[\begin{array}{r|cccccccccccccccccc}
+\text{row }0&21&19&\bx{-4}{5}&9&\bar{21}&\bar{1}&\bx{6}{11}&\bar{19}&\bx{-3}{14}&1&\bx{3}{17}&\bar{7}&\bar{9}&3&\bx{3}{23}&\bar{3}&\bx{-5}{26}&7\\
+\text{row }1&\bx{4}{2}&\bar{15}&22&\bar{13}&\bx{3}{8}&4&\bar{22}&\bx{-6}{11}&\bar{24}&\bar{4}&24&\bx{-3}{17}&\bx{-3}{20}&\bar{6}&13&6&15&\bx{5}{26}\\
+\text{row }2&\bar{25}&\bx{-4}{2}&\bar{18}&\bx{4}{5}&18&\bx{-3}{8}&16&25&27&\bx{3}{14}&\bar{27}&10&12&\bx{3}{20}&\bar{16}&\bx{-3}{23}&\bar{10}&\bar{12}
+\end{array}\]}\par
+Three spins, $12$ new columns, right for $j\ge1$. The old $\ket{\pm j}$ of the spins $a,b,c$ have to leave the rows $0,1,2$ free, the new last states $\ket{\pm(j+6)}$ lie in the rows $1,2,0$.
+{\small\setlength{\arraycolsep}{3pt}\setlength{\fboxsep}{2pt}\renewcommand{\arraystretch}{1.45}
+\[\begin{array}{r|cccccccccccc}
+\text{row }0&4_c&\bar{4}_c&\bx{0}{5a}&1_a&\bx{0}{2b}&6_c&\bx{0}{5b}&\bar{1}_a&\bx{0}{2c}&\bar{6}_c&3_a&\bar{3}_a\\
+\text{row }1&\bx{-3}{2a}&1_b&\bar{3}_b&\bar{1}_b&\bar{4}_a&\bar{6}_a&3_b&\bx{0}{5b}&4_a&\bx{0}{2c}&\bx{3}{5c}&6_a\\
+\text{row }2&\bar{1}_c&\bx{3}{2a}&3_c&\bx{0}{5a}&4_b&\bx{0}{2b}&\bar{3}_c&1_c&\bar{4}_b&6_b&\bar{6}_b&\bx{-3}{5c}
+\end{array}\]}
+
+\section*{References for the inserts}
+[D] G.~A.~Dirac, \textit{Some theorems on abstract graphs}, Proc.~London Math.~Soc.~(3) \textbf{2}, 69--81 (1952).\\{}
+[G] D.~Gale, \textit{A theorem on flows in networks}, Pacific J.~Math.~\textbf{7}, 1073--1082 (1957).
+\end{document}

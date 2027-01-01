@@ -1,0 +1,286 @@
+2 x 2 x 2 x 2  hole
+2 x 2 x 2 x 3  hole
+2 x 2 x 2 x 4  d = bc
+2 x 2 x 2 x 5  hole
+2 x 2 x 2 x 6  hole
+2 x 2 x 2 x 7  not allowed
+2 x 2 x 2 x 8  trivial
+2 x 2 x 2 x 9  trivial
+2 x 2 x 2 x 10  trivial
+2 x 2 x 2 x 11  trivial
+2 x 2 x 2 x 12  trivial
+2 x 2 x 3 x 3  hole
+2 x 2 x 3 x 4  two qubits
+2 x 2 x 3 x 5  hole
+2 x 2 x 3 x 6  d = bc
+2 x 2 x 3 x 7  hole
+2 x 2 x 3 x 8  two qubits
+2 x 2 x 3 x 9  hole
+2 x 2 x 3 x 10  not allowed
+2 x 2 x 3 x 11  not allowed
+2 x 2 x 3 x 12  trivial
+2 x 2 x 4 x 4  2d = bc
+2 x 2 x 4 x 5  not allowed
+2 x 2 x 4 x 6  two qubits
+2 x 2 x 4 x 7  two qubits
+2 x 2 x 4 x 8  d = bc
+2 x 2 x 4 x 9  two qubits
+2 x 2 x 4 x 10  two qubits
+2 x 2 x 4 x 11  not allowed
+2 x 2 x 4 x 12  two qubits
+2 x 2 x 5 x 5  2d = bc
+2 x 2 x 5 x 6  not allowed
+2 x 2 x 5 x 7  not allowed
+2 x 2 x 5 x 8  two qubits
+2 x 2 x 5 x 9  two qubits
+2 x 2 x 5 x 10  d = bc
+2 x 2 x 5 x 11  two qubits
+2 x 2 x 5 x 12  two qubits
+2 x 2 x 6 x 6  2d = bc
+2 x 2 x 6 x 7  not allowed
+2 x 2 x 6 x 8  two qubits
+2 x 2 x 6 x 9  two qubits
+2 x 2 x 6 x 10  two qubits
+2 x 2 x 6 x 11  two qubits
+2 x 2 x 6 x 12  d = bc
+2 x 2 x 7 x 7  2d = bc
+2 x 2 x 7 x 8  not allowed
+2 x 2 x 7 x 9  not allowed
+2 x 2 x 7 x 10  not allowed
+2 x 2 x 7 x 11  not allowed
+2 x 2 x 7 x 12  two qubits
+2 x 2 x 8 x 8  2d = bc
+2 x 2 x 8 x 9  not allowed
+2 x 2 x 8 x 10  not allowed
+2 x 2 x 8 x 11  not allowed
+2 x 2 x 8 x 12  two qubits
+2 x 2 x 9 x 9  2d = bc
+2 x 2 x 9 x 10  not allowed
+2 x 2 x 9 x 11  not allowed
+2 x 2 x 9 x 12  two qubits
+2 x 2 x 10 x 10  2d = bc
+2 x 2 x 10 x 11  not allowed
+2 x 2 x 10 x 12  not allowed
+2 x 2 x 11 x 11  2d = bc
+2 x 2 x 11 x 12  not allowed
+2 x 2 x 12 x 12  2d = bc
+2 x 3 x 3 x 3  formula (two equal sizes)
+2 x 3 x 3 x 4  explicit state
+2 x 3 x 3 x 5  not allowed
+2 x 3 x 3 x 6  spin, whole numbers
+2 x 3 x 3 x 7  not allowed
+2 x 3 x 3 x 8  spin, whole numbers
+2 x 3 x 3 x 9  d = bc
+2 x 3 x 3 x 10  spin, whole numbers
+2 x 3 x 3 x 11  not allowed
+2 x 3 x 3 x 12  spin, whole numbers
+2 x 3 x 4 x 4  formula (two equal sizes)
+2 x 3 x 4 x 5  whole numbers
+2 x 3 x 4 x 6  2d = bc
+2 x 3 x 4 x 7  not allowed
+2 x 3 x 4 x 8  spin, whole numbers
+2 x 3 x 4 x 9  spin, whole numbers
+2 x 3 x 4 x 10  spin, whole numbers
+2 x 3 x 4 x 11  spin, whole numbers
+2 x 3 x 4 x 12  d = bc
+2 x 3 x 5 x 5  whole numbers
+2 x 3 x 5 x 6  whole numbers
+2 x 3 x 5 x 7  not allowed
+2 x 3 x 5 x 8  not allowed
+2 x 3 x 5 x 9  not allowed
+2 x 3 x 5 x 10  spin, whole numbers
+2 x 3 x 5 x 11  not allowed
+2 x 3 x 5 x 12  spin, whole numbers
+2 x 3 x 6 x 6  formula (two equal sizes)
+2 x 3 x 6 x 7  whole numbers
+2 x 3 x 6 x 8  glued
+2 x 3 x 6 x 9  2d = bc
+2 x 3 x 6 x 10  not allowed
+2 x 3 x 6 x 11  not allowed
+2 x 3 x 6 x 12  spin, sum of smaller ones
+2 x 3 x 7 x 7  formula (two equal sizes)
+2 x 3 x 7 x 8  whole numbers
+2 x 3 x 7 x 9  whole numbers
+2 x 3 x 7 x 10  not allowed
+2 x 3 x 7 x 11  not allowed
+2 x 3 x 7 x 12  not allowed
+2 x 3 x 8 x 8  formula (two equal sizes)
+2 x 3 x 8 x 9  whole numbers
+2 x 3 x 8 x 10  glued
+2 x 3 x 8 x 11  not allowed
+2 x 3 x 8 x 12  2d = bc
+2 x 3 x 9 x 9  formula (two equal sizes)
+2 x 3 x 9 x 10  whole numbers
+2 x 3 x 9 x 11  whole numbers
+2 x 3 x 9 x 12  glued
+2 x 3 x 10 x 10  formula (two equal sizes)
+2 x 3 x 10 x 11  whole numbers
+2 x 3 x 10 x 12  glued
+2 x 3 x 11 x 11  formula (two equal sizes)
+2 x 3 x 11 x 12  whole numbers
+2 x 3 x 12 x 12  formula (two equal sizes)
+2 x 4 x 4 x 4  formula (two equal sizes)
+2 x 4 x 4 x 5  formula (two equal sizes)
+2 x 4 x 4 x 6  formula (two equal sizes)
+2 x 4 x 4 x 7  formula (two equal sizes)
+2 x 4 x 4 x 8  2d = bc
+2 x 4 x 4 x 9  not allowed
+2 x 4 x 4 x 10  not allowed
+2 x 4 x 4 x 11  not allowed
+2 x 4 x 4 x 12  spin, whole numbers
+2 x 4 x 5 x 5  formula (two equal sizes)
+2 x 4 x 5 x 6  whole numbers
+2 x 4 x 5 x 7  whole numbers
+2 x 4 x 5 x 8  whole numbers
+2 x 4 x 5 x 9  whole numbers
+2 x 4 x 5 x 10  2d = bc
+2 x 4 x 5 x 11  not allowed
+2 x 4 x 5 x 12  not allowed
+2 x 4 x 6 x 6  formula (two equal sizes)
+2 x 4 x 6 x 7  whole numbers
+2 x 4 x 6 x 8  glued
+2 x 4 x 6 x 9  whole numbers
+2 x 4 x 6 x 10  glued
+2 x 4 x 6 x 11  whole numbers
+2 x 4 x 6 x 12  2d = bc
+2 x 4 x 7 x 7  formula (two equal sizes)
+2 x 4 x 7 x 8  whole numbers
+2 x 4 x 7 x 9  whole numbers
+2 x 4 x 7 x 10  whole numbers
+2 x 4 x 7 x 11  whole numbers
+2 x 4 x 7 x 12  whole numbers
+2 x 4 x 8 x 8  formula (two equal sizes)
+2 x 4 x 8 x 9  whole numbers
+2 x 4 x 8 x 10  glued
+2 x 4 x 8 x 11  whole numbers
+2 x 4 x 8 x 12  glued
+2 x 4 x 9 x 9  formula (two equal sizes)
+2 x 4 x 9 x 10  whole numbers
+2 x 4 x 9 x 11  whole numbers
+2 x 4 x 9 x 12  glued
+2 x 4 x 10 x 10  formula (two equal sizes)
+2 x 4 x 10 x 11  whole numbers
+2 x 4 x 10 x 12  glued
+2 x 4 x 11 x 11  formula (two equal sizes)
+2 x 4 x 11 x 12  whole numbers
+2 x 4 x 12 x 12  formula (two equal sizes)
+2 x 5 x 5 x 5  formula (two equal sizes)
+2 x 5 x 5 x 6  formula (two equal sizes)
+2 x 5 x 5 x 7  formula (two equal sizes)
+2 x 5 x 5 x 8  formula (two equal sizes)
+2 x 5 x 5 x 9  formula (two equal sizes)
+2 x 5 x 5 x 10  formula (two equal sizes)
+2 x 5 x 5 x 11  formula (two equal sizes)
+2 x 5 x 5 x 12  formula (two equal sizes)
+2 x 5 x 6 x 6  formula (two equal sizes)
+2 x 5 x 6 x 7  whole numbers
+2 x 5 x 6 x 8  glued
+2 x 5 x 6 x 9  whole numbers
+2 x 5 x 6 x 10  glued
+2 x 5 x 6 x 11  whole numbers
+2 x 5 x 6 x 12  glued
+2 x 5 x 7 x 7  formula (two equal sizes)
+2 x 5 x 7 x 8  whole numbers
+2 x 5 x 7 x 9  whole numbers
+2 x 5 x 7 x 10  whole numbers
+2 x 5 x 7 x 11  whole numbers
+2 x 5 x 7 x 12  whole numbers
+2 x 5 x 8 x 8  formula (two equal sizes)
+2 x 5 x 8 x 9  whole numbers
+2 x 5 x 8 x 10  glued
+2 x 5 x 8 x 11  whole numbers
+2 x 5 x 8 x 12  glued
+2 x 5 x 9 x 9  formula (two equal sizes)
+2 x 5 x 9 x 10  whole numbers
+2 x 5 x 9 x 11  whole numbers
+2 x 5 x 9 x 12  glued
+2 x 5 x 10 x 10  formula (two equal sizes)
+2 x 5 x 10 x 11  whole numbers
+2 x 5 x 10 x 12  glued
+2 x 5 x 11 x 11  formula (two equal sizes)
+2 x 5 x 11 x 12  whole numbers
+2 x 5 x 12 x 12  formula (two equal sizes)
+2 x 6 x 6 x 6  formula (two equal sizes)
+2 x 6 x 6 x 7  formula (two equal sizes)
+2 x 6 x 6 x 8  formula (two equal sizes)
+2 x 6 x 6 x 9  formula (two equal sizes)
+2 x 6 x 6 x 10  formula (two equal sizes)
+2 x 6 x 6 x 11  formula (two equal sizes)
+2 x 6 x 6 x 12  formula (two equal sizes)
+2 x 6 x 7 x 7  formula (two equal sizes)
+2 x 6 x 7 x 8  glued
+2 x 6 x 7 x 9  whole numbers
+2 x 6 x 7 x 10  whole numbers
+2 x 6 x 7 x 11  whole numbers
+2 x 6 x 7 x 12  glued
+2 x 6 x 8 x 8  formula (two equal sizes)
+2 x 6 x 8 x 9  glued
+2 x 6 x 8 x 10  glued
+2 x 6 x 8 x 11  glued
+2 x 6 x 8 x 12  glued
+2 x 6 x 9 x 9  formula (two equal sizes)
+2 x 6 x 9 x 10  glued
+2 x 6 x 9 x 11  glued
+2 x 6 x 9 x 12  glued
+2 x 6 x 10 x 10  formula (two equal sizes)
+2 x 6 x 10 x 11  glued
+2 x 6 x 10 x 12  glued
+2 x 6 x 11 x 11  formula (two equal sizes)
+2 x 6 x 11 x 12  glued
+2 x 6 x 12 x 12  formula (two equal sizes)
+2 x 7 x 7 x 7  formula (two equal sizes)
+2 x 7 x 7 x 8  formula (two equal sizes)
+2 x 7 x 7 x 9  formula (two equal sizes)
+2 x 7 x 7 x 10  formula (two equal sizes)
+2 x 7 x 7 x 11  formula (two equal sizes)
+2 x 7 x 7 x 12  formula (two equal sizes)
+2 x 7 x 8 x 8  formula (two equal sizes)
+2 x 7 x 8 x 9  glued
+2 x 7 x 8 x 10  glued
+2 x 7 x 8 x 11  glued
+2 x 7 x 8 x 12  glued
+2 x 7 x 9 x 9  formula (two equal sizes)
+2 x 7 x 9 x 10  glued
+2 x 7 x 9 x 11  glued
+2 x 7 x 9 x 12  glued
+2 x 7 x 10 x 10  formula (two equal sizes)
+2 x 7 x 10 x 11  glued
+2 x 7 x 10 x 12  glued
+2 x 7 x 11 x 11  formula (two equal sizes)
+2 x 7 x 11 x 12  glued
+2 x 7 x 12 x 12  formula (two equal sizes)
+2 x 8 x 8 x 8  formula (two equal sizes)
+2 x 8 x 8 x 9  formula (two equal sizes)
+2 x 8 x 8 x 10  formula (two equal sizes)
+2 x 8 x 8 x 11  formula (two equal sizes)
+2 x 8 x 8 x 12  formula (two equal sizes)
+2 x 8 x 9 x 9  formula (two equal sizes)
+2 x 8 x 9 x 10  glued
+2 x 8 x 9 x 11  glued
+2 x 8 x 9 x 12  glued
+2 x 8 x 10 x 10  formula (two equal sizes)
+2 x 8 x 10 x 11  glued
+2 x 8 x 10 x 12  glued
+2 x 8 x 11 x 11  formula (two equal sizes)
+2 x 8 x 11 x 12  glued
+2 x 8 x 12 x 12  formula (two equal sizes)
+2 x 9 x 9 x 9  formula (two equal sizes)
+2 x 9 x 9 x 10  formula (two equal sizes)
+2 x 9 x 9 x 11  formula (two equal sizes)
+2 x 9 x 9 x 12  formula (two equal sizes)
+2 x 9 x 10 x 10  formula (two equal sizes)
+2 x 9 x 10 x 11  glued
+2 x 9 x 10 x 12  glued
+2 x 9 x 11 x 11  formula (two equal sizes)
+2 x 9 x 11 x 12  glued
+2 x 9 x 12 x 12  formula (two equal sizes)
+2 x 10 x 10 x 10  formula (two equal sizes)
+2 x 10 x 10 x 11  formula (two equal sizes)
+2 x 10 x 10 x 12  formula (two equal sizes)
+2 x 10 x 11 x 11  formula (two equal sizes)
+2 x 10 x 11 x 12  glued
+2 x 10 x 12 x 12  formula (two equal sizes)
+2 x 11 x 11 x 11  formula (two equal sizes)
+2 x 11 x 11 x 12  formula (two equal sizes)
+2 x 11 x 12 x 12  formula (two equal sizes)
+2 x 12 x 12 x 12  formula (two equal sizes)

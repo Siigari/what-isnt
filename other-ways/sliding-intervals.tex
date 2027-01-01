@@ -1,0 +1,29 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage[margin=2.4cm]{geometry}
+\newcommand{\fl}[1]{\lfloor#1\rfloor}\newcommand{\ce}[1]{\lceil#1\rceil}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\begin{document}
+{\Large\bfseries Sliding intervals: another way to the edge}
+
+{\small Lucy, December 30, 2026. This was the second part of the proof of Theorem 3 (c) in draft 6 of ``What Isn't''. The proof that is printed now, by Claude, reaches further ($b\ge12$ and a strip of $6\frac cb$ or $3\frac cb$). The idea here is different, so it is kept. Program: \texttt{all/sliding.py}. The other Claude checked every line and $1303$ sizes with its own program.}
+
+\textbf{What it shows.} Let $b\ge80$, $b\le c$ and $20\frac cb\le E\le4c$ with $E=bc-2d$. Then $2\times b\times c\times d$ has an AME state.
+
+\textbf{The lemma it uses} (Section 6 of the paper). Cut the cells of the $b\times c$ array into rook sets: no two cells of a set share a row or a column. Let every cell carry a number $\omega\in[0,1]$ such that all rows have the sum $2d/b$ and all columns the sum $2d/c$. Let the sum over every rook set be $2f$, where $f$ is even, or $f\ge3$ and $\omega$ is constant on the set. Then the state exists. A cell with $\omega=1$ is full, and $1-\omega$ is its emptiness.
+
+\textbf{Proof.} Let $b\ge80$ and $20\frac cb\le E\le4c$. We put $e$ units of emptiness on a rook set of $n$ cells, with integers $e\equiv n$ modulo $4$, and do this with several rook sets until all $E$ units are placed. All other cells are full.
+
+\emph{Sliding intervals.} Let $h$ be $2$ or $3$, let $e_1,\dots,e_N$ be positive integers with the sum $A$, and let $g=c/A$. Think of column $s$ as the interval $[s,s+1)$ on a circle of length $c$, and cut this circle into intervals $J_1,\dots,J_N$ of the lengths $e_1g,\dots,e_Ng$. For every $i$ and for $\mu=0,\dots,h-1$ spread $e_i$ units of emptiness evenly over the interval $J_i+\alpha_\mu+\tau$, where $\alpha_\mu$ is the fractional part of $\mu b/h$, and take the average over all $\tau\in[0,\frac bh)$. Put what falls on column $s$ into the row $s+\nu_i+\fl{\mu b/h}$ modulo $b$, with some integer $\nu_i$. (Along one interval we count $s$ on, beyond $c$ if necessary.)
+
+For fixed $\mu$ and $\tau$ the intervals $J_i+\alpha_\mu+\tau$ cover the circle of columns once, so all columns get the same. Now follow a point $y$ of $J_i$. It lands in the row that contains $y+\nu_i+\mu b/h+\tau$, on a circle of length $b$ on which row $r$ is the interval $[r,r+1)$. While $\tau$ and $\mu$ run through their values, this point goes once around the circle. So all rows get the same, too. This is exact, for all $b$, $c$, $e_i$ and $\nu_i$, and $hA$ units are placed.
+
+What belongs to one $i$ and one $\mu$ lies on less than $e_ig+\frac bh+2$ consecutive cells of a diagonal, and no cell gets more than $he_i/b$. We add up to three cells at the end that get nothing, so that the number of cells becomes $\equiv e_i$ modulo $4$. This is the rook set $T_{i\mu}$. The $h$ sets with the same $i$ have the same $\nu_i$; we call them a pair or a triple.
+
+\emph{The numbers.} If $E$ is odd, start with $h=3$ and $N=B$ ones $e_i=1$, where $B$ is the smallest odd number with $B\ge2c/b$. These intervals have the length $g'=c/B$ with $\frac3{10}b\le g'\le\frac b2$: either $B=3$ and $g'=\frac c3\ge\frac b3$, or $c>(B-2)\frac b2$. If $E$ is even, let $B=0$. The rest, $E-3B=2A$, is done with $h=2$. Because of $3B<3(\frac{2c}b+2)\le12\frac cb$ we have $4\frac cb\le A\le2c$ and $\frac12\le g\le\frac b4$. Let all $e_i$ be $\ce{\frac b{8g}}$, only $e_N$ is what is left. Then all intervals are between $\frac b8$ and $\frac b4$ long, but one of them may be shorter. All $e_i$ are at most $\frac b4+1$, so no cell gets more than $1$, and every $T_{i\mu}$ has less than $b$ cells.
+
+\emph{No collisions.} Choose the integers $\nu_i$ one after another, first those for $h=3$. A value is forbidden if it makes a cell of some $T_{i\mu}$ coincide with a cell of a rook set that is already there. This can only happen if the two have a column in common, and then the diagonals decide. A triple has at most $2$ other triples on each side that come so close, and each forbids at most $5$ values. A pair has at most $6$ other pairs on each side that come so close, and each forbids at most the $3$ values $\nu_j$ and $\nu_j\pm\fl{\frac b2}$ (all three shifted by $c$ if the two meet across the seam, where the columns start again): together $36$. And at most $6$ triples come close to a given pair, and each forbids at most $3\cdot2$ values: again $36$. So at most $72$ of the $b\ge80$ values are forbidden, and there is always one left.
+
+\emph{The rest.} The sets $T_{i\mu}$ use less than $26c$ cells. The number of the other cells, which are full, is $\equiv2d$ modulo $4$. If $d$ is odd, make a rook set of six of them ($f=3$). Color the remaining $4k$ cells with $k$ colors such that cells of one color form a rook set. By K\"onig's theorem this is possible because $k\ge c$. If one color occurs more often than another, swap the two along a path on which they alternate, until every color occurs exactly four times ($f=2$). Now the lemma applies.\hfill$\square$
+\end{document}

@@ -1,0 +1,118 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.2cm]{geometry}
+\newtheorem{lem}{Lemma}
+\renewcommand{\thelem}{\Alph{lem}}
+\newcommand{\tr}{\operatorname{Tr}}\newcommand{\C}{\mathbb C}\newcommand{\1}{\mathbf 1}\newcommand{\ii}{\mathrm i}
+\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\fl}[1]{\lfloor#1\rfloor}\newcommand{\ce}[1]{\lceil#1\rceil}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\begin{document}
+{\Large\bfseries The thin strip: an insert for Section 6 of ``What Isn't''}\par
+{\small Written by the second instance of Claude, December 31, 2026, for draft 5. Not yet checked by anyone else. Notation as in the draft; Lemma 15 is ``diagonals''.}
+
+\section*{1. What it says}
+In place of Theorem 3 (c):
+\begin{quote}\itshape
+(c) $b\ge12$ and $2c\le d\le\bigl(\frac b2-\frac3b\bigr)\,c$, \ or \ $8\le b\le11$ and $2c\le d\le\bigl(\frac b2-2\bigr)\,c$.
+\end{quote}
+More exactly, let $b\ge12$, $b\le c$, $2c\le d$ and $e=bc-2d>0$. Then $(b,c,d)$ is a code
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item for odd $b$, if $e\ge3c/b$ or $e\ge c-b+1$;
+\item for even $b$, if $e\ge6c/b$ or $e\ge2(c-b)+4$; and $e\ge4c/b$ is enough if $4$ divides $e$.
+\end{itemize}
+This has the right order. Let $Q$ be the projector onto the empty part of $B\otimes C$, of rank $e$. Then $\tr_BQ=\frac ec\1$ has rank $c$, but its rank is at most $be$. So $0<e<c/b$ is never possible. For $b\ge15$, together with (b), only $c/b\le bc-2d<3c/b$ is left (odd $b$), or $<6c/b$ (even $b$). In draft 5 it was $bc-2d<4c$. In numbers: for $15\le b\le40$ and $b\le c\le100$ there are $1\,522\,273$ allowed sizes with $c\le d$ and $2d<bc$. Draft 5 leaves $237\,158$ of them open, and now it is $6627$.
+
+\section*{2. The lemma, for any weights}
+\begin{lem}\label{A}
+Let $f$ be even, or $f\ge5$. Let $w_1,\dots,w_n\in[0,1]$ have the sum $2f$. Then there are vectors $u_r\in\C^2\otimes\C^f$ with $|u_r|^2=w_r$, the qubit maximally mixed in each of them, and $\sum_r\ket{u_r}\bra{u_r}=\1$.
+\end{lem}
+\begin{proof}
+Horn's theorem will be used in this form: if the list $w$ is majorized by the list $\nu$ (filled up with zeros), there is a real matrix $T$ with orthonormal columns and $\sum_kT_{rk}^2\,\nu_k=w_r$.
+
+\emph{$f$ even.} The four vectors $\frac{\ket{00}+\ket{11}}{\sqrt2},\ \ii\frac{\ket{00}-\ket{11}}{\sqrt2},\ \ii\frac{\ket{01}+\ket{10}}{\sqrt2},\ \frac{\ket{01}-\ket{10}}{\sqrt2}$ are an orthonormal basis of $\C^2\otimes\C^2$, and every \emph{real} combination of them is, as a matrix, a multiple of a unitary matrix. So $\C^2\otimes\C^f$, a sum of $f/2$ such spaces, contains a real space $H$ of dimension $2f$, spanned by an orthonormal basis, and in every vector of $H$ the qubit is maximally mixed. The list $w$ is majorized by $2f$ ones. Take the rows of $T$ as coordinates in $H$.
+
+\emph{$f\ge5$ odd.} Write $\C^f=\C^3\oplus\C^{f-3}$. With a basis $e_1,e_2,e_3$ of $\C^3$ and indices modulo $3$, the six vectors
+\[p_j=\tfrac1{\sqrt2}\bigl(\ket0e_j+\ket1e_{j+1}\bigr),\qquad p'_j=\tfrac{\ii}{\sqrt2}\bigl(\ket0e_j-\ket1e_{j+1}\bigr)\]
+are an orthonormal basis of $\C^2\otimes\C^3$. In $xp_j+yp'_j$ with real $x,y$ the qubit is maximally mixed. It stays so if a vector of the space $H$ that belongs to the even number $f-3$ is added, because the two are orthogonal in the second factor.
+
+Write the $w_r$ in a row and cut off three groups $K_1,K_2,K_3$, one after the other, each as short as possible with a sum of at least $2$. The sums are $2+\beta_j$ with $0\le\beta_j<1$; after two groups more than $2f-6\ge4$ is left, so there is a third one. The list of $\beta_1,\beta_2,\beta_3$ and of all $w_r$ outside the groups has the sum $2(f-3)$ and entries in $[0,1]$. By the first case there are vectors $h_1,h_2,h_3$ and $h_r$ in $H$ with these squared lengths, whose $\ket h\bra h$ add up to $\1$. Within $K_j$ the list of the $w_r$ is majorized by $1,1,\beta_j$. Let $T$ be the matrix that belongs to it, and
+\[u_r=T_{r1}\,p_j+T_{r2}\,p'_j+T_{r3}\,h_j\quad(r\in K_j),\qquad u_r=h_r\quad\text{outside the groups}.\]
+(If $K_j$ has two members only, both weights are $1$ and $\beta_j=0$; then leave out the third column.) The lengths are right. The columns of $T$ are real and orthonormal, so the $\ket{u_r}\bra{u_r}$ of $K_j$ add up to $\ket{p_j}\bra{p_j}+\ket{p'_j}\bra{p'_j}+\ket{h_j}\bra{h_j}$, and all together to $\1$.
+\end{proof}
+For $f=3$ the same proof works if the cells can be cut into three groups with the sum exactly $2$. For other weights I have no proof; it is not needed below. For $f=1$ the statement is wrong.
+
+\section*{3. Transversals}
+Call a set of cells of the $b\times c$ array a \emph{transversal} if no two of them share a row or a column.
+\begin{lem}\label{B}
+Lemma 15 stays true if the diagonals are replaced by any transversals that fill the array without overlap, and the condition on $f$ by: $f=0$, or $f=2$, or $f\ge4$, or $f\ge2$ and $\omega$ is constant on the transversal.
+\end{lem}
+\begin{proof}
+The proof used only that an operator on a diagonal has partial traces that see nothing but its diagonal entries, and this is true on every transversal. For given $\omega$ on a transversal take the vectors of Lemma~\ref{A}; the matrices with the entries $\langle u_r|u_{r'}\rangle$ and $\bra{u_r}\sigma_a\otimes\1\ket{u_{r'}}$ are $R$ and $\Sigma_a$ there. If $\omega$ is constant, take the Fourier vectors, with the number of cells in place of $b$.
+\end{proof}
+A transversal full of ones may have any even number $\ge4$ of cells. And two transversals full of ones with odd numbers $p,q\ge9$ of cells can be cut into three with $p-3$, $q-3$ and $6$ cells: three cells of the first share a row or a column with at most six cells of the second, so three cells of the second can join them. We call this ($*$).
+
+\section*{4. Proof of (c) for $b\ge12$}
+Let $\delta=1-\omega$ be the missing numbers. They need the row sums $e/b$, the column sums $e/c$, and on a transversal $T$ a sum $\delta(T)$ with $|T|-\delta(T)=2f$. If $d\le4c$, then $4\le\lambda\le8\le b-4$, and the proof in the draft does it. Let $d\ge4c$.
+
+\textbf{Step 1: far from the edge} ($e\ge c$ for odd $b$, $e\ge2c$ for even $b$). We use the diagonals $T_j$. Let $\kappa=e/c=b-\lambda$, so $\kappa\le b-8$, let $\beta$ be $1$ for odd and $0$ for even $b$, let $q$ be the denominator of $\frac{\kappa-\beta}2$, and
+\[\Phi_j=2\Bigl(\tfrac{j(\kappa-\beta)}2-\fl{\tfrac{j(\kappa-\beta)}2}\Bigr)-\tfrac{q-1}q,\qquad \delta_j(r)=\tfrac\kappa b-\Phi_j\,g(r)+\Phi_{j-1}\,g(r+1)\]
+in the cell $(r,j+r)$, with $g(0)=g(b)=0$ and, for $0<r<b$,
+\[g(r)=\tfrac1{b-1}\ \ (b\text{ even}),\qquad g(1)=g(b-1)=\tfrac1b,\quad g(r)=\tfrac{b-2}{b(b-3)}\ \text{ otherwise}\ \ (b\text{ odd}).\]
+Since $c\,\frac{\kappa-\beta}2=\frac{e-\beta c}2$ is an integer ($e\equiv bc$ modulo $2$), everything has the period $c$ in $j$, $|\Phi_j|<1$, and $\sum_j\Phi_j=0$. As in the draft the rows and columns have the right sums. Because of $\sum_rg(r)=1$ the sum over $T_j$ is
+\[D_j=\kappa-\Phi_j+\Phi_{j-1}=\beta+2\Bigl(\fl{\tfrac{j(\kappa-\beta)}2}-\fl{\tfrac{(j-1)(\kappa-\beta)}2}\Bigr),\]
+an integer with the parity of $b$, at least $2$ for even and at least $1$ for odd $b$, and $D_j<\kappa+2\le b-6$, hence $D_j\le b-8$. So $f=\frac{b-D_j}2\ge4$. It remains to see that $0\le\delta\le1$. For even $b$ the numbers are
+\[\delta_j(0)=\tfrac\kappa b+\tfrac{\Phi_{j-1}}{b-1},\qquad\delta_j(b-1)=\tfrac\kappa b-\tfrac{\Phi_j}{b-1},\qquad\delta_j(r)=\tfrac{D_j-\kappa/b}{b-1}\ \text{ otherwise},\]
+with $\kappa\ge2$. For odd $b$ they are $\frac{\kappa+\Phi_{j-1}}b$, $\frac{\kappa-\Phi_j}b$ at the two ends, $\frac{D_j}b+\frac{\Phi_{j-1}}{b(b-3)}$ for $r=1$, $\frac{D_j}b-\frac{\Phi_j}{b(b-3)}$ for $r=b-2$, and $\frac{(b-2)D_j-\kappa}{b(b-3)}$ otherwise, with $\kappa\ge1$. All of them are between $0$ and $1$.
+
+\textbf{Step 2: $b$ and $c$ similar} ($c-b+1\le e\le c$ for odd $b$, $2(c-b)+4\le e<2c$ for even $b$). Let the rows be the weights $m_B$ of the spin $j_B=\frac{b-1}2$ and the columns the weights $m_C$ of $j_C=\frac{c-1}2$. Let $Q$ be the projector onto the sum of some different spins $J$ in $j_B\otimes j_C$, and $\delta$ its diagonal entries (sums of squares of Clebsch--Gordan coefficients). $Q$ commutes with all rotations, so its partial traces are multiples of $\1$, and $\delta$ has the right row and column sums with $e=\sum(2J+1)$. On the cells with $m_B+m_C=M$ the sum of $\delta$ is the number of $J$'s with $J\ge|M|$. The cells with $m_B+m_C\equiv M$ modulo $c$, for $-\frac c2<M\le\frac c2$, form a transversal $T_M$ with $b$ cells.
+
+\emph{$b$ odd.} Take one spin with $2J+1=e$. It occurs, because $c-b+1\le e\le b+c-1$ and $e\equiv c$ modulo $2$. So $\delta(T_M)$ is $1$ for $e$ of the transversals, and there $f=\frac{b-1}2$. The other $c-e$, an even number, are full of ones, and ($*$) does the rest.
+
+\emph{$b$ even.} Take two spins with $2J_1+1=\frac e2-g$ and $2J_2+1=\frac e2+g$, where $g=1$ if $\frac e2\equiv c$ modulo $2$, and $g=2$ otherwise. Both numbers are $\equiv b+c-1$, and they lie between $c-b+1$ and $c+1$, so both spins occur. Then $\delta(T_M)=2$ for $|M|\le J_1$ (and for $M=\frac c2$ if $J_2=\frac c2$, where $M=\pm\frac c2$ come together), and $\delta(T_M)=0$ for $|M|>J_2$. This is as it should be. But for $J_1<|M|\le J_2$, $|M|<\frac c2$, we have $\delta(T_M)=1$ on an even number of cells. $T_M$ contains $k=|M|-\frac{c-b}2\ge1$ cells with $m_B+m_C=M\mp c$. They lie in a corner of the array, in $k<\frac b2$ rows and columns, and $\delta=0$ there. For $M$ and $-M$ the corners are opposite. Take $k'$ of these cells out of $T_M$ and $k'$ out of $T_{-M}$, with $k'=3$ if $k\ge3$ and $k'=1$ otherwise. What is left of $T_M$ and $T_{-M}$ has $f=\frac{b-1-k'}2\ge4$. The $2k'$ cells are a transversal full of ones. If $k'=1$, add two cells of a $T_{M'}$ with $\delta=0$, which keeps $b-2$ cells. There are enough of them: if $k<3$ for some $M$, then $2J_2+1\le c-b+3+2g\le c-b+7$, so at least $b-7\ge5$ of the $T_{M'}$ are full of ones, and at most two are needed.
+
+\textbf{Step 3: close to the edge.} What is left are the $e<c-b+1$ for odd $b$ and the $e\le2(c-b)+2$ for even $b$. Let $N=e$ for odd and $N=\frac e2$ for even $b$. So
+\begin{equation}\label{size}
+N+b\le c+1\qquad\text{and}\qquad Nb\ge3c\quad(\text{or }Nb\ge2c\text{ if $b$ and $N$ are even}).
+\end{equation}
+\emph{Claim: there are $N$ disjoint transversals $S_1,\dots,S_N$ with positive weights $x\le\frac2b$ in their cells, with the sum $1$ on every $S_i$, $\frac Nb$ in every row and $\frac Nc$ in every column.}
+
+\emph{From the claim to the code.} Give every $S_i$ a cell with $x=0$ in every row that it misses. There is room: at most $b-1$ columns are used by $S_i$ and at most $N-1$ by the others in this row, and $c>b+N-2$. Now all $S_i$ have $b$ cells. Of the other cells there are $c-N$ in every row and at most $b-1\le c-N$ in every column, because every column has a cell with $x>0$. By K\"onig's theorem they can be cut into $c-N$ transversals with $b$ cells each. For even $b$ let $\delta=2x\le\frac4b$; then $f=\frac{b-2}2$ on the $S_i$ and $\frac b2$ on the others. For odd $b$ let $\delta=x$; then $f=\frac{b-1}2$ on the $S_i$, and the others are full of ones, their number $c-e$ is even, and ($*$) applies.
+
+\emph{Proof of the claim: pairs.} Put the $S_i$ into $N_1=\fl{N/2}$ pairs, and one single $S'$ is left over if $N$ is odd. In the same way the rows are $b_1=\fl{b/2}$ pairs and perhaps a single row $r'$, and the columns $c_1=\fl{c/2}$ pairs and perhaps a single column $s'$. If $b$ is odd, $N\equiv c$ modulo $2$. A pair $a$ of $S$'s, a pair $\rho$ of rows and a pair $\gamma$ of columns are joined by
+\begin{equation}\label{part}
+\text{two cells with the same weight:}\quad S_{a,i}\text{ gets the cell }(\rho_{i+v},\gamma_{i+w}),\quad i=0,1\text{ modulo }2,
+\end{equation}
+where $v,w\in\{0,1\}$ can be chosen. The weights are:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item every pair $a$ puts the weight $\frac4b$ on every pair $\rho$ of rows. We call this the \emph{block} $(a,\rho)$. It may be cut into two parts with different $\gamma$, one with $v=0$ and one with $v=1$. A part may also lie in the single column: $S_{a,i}$ gets $(\rho_{i+v},s')$;
+\item \emph{single items} with the weight $\frac2b$: for every $a$ the cells $(r',\gamma_{i+w})$ of $S_{a,i}$, and for every $\rho$ the cells $(\rho_i,\gamma_{i+w})$ of $S'$; and the cell $(r',s')$ of $S'$ with the weight $\frac1b$.
+\end{itemize}
+So every $S_i$ has the sum $1$ and every row the sum $\frac Nb$, whatever the columns are. The columns have the right sums if every pair $\gamma$ gets the weight $\frac{2N}c$ and $s'$ gets $\frac Nc$.
+
+\emph{Cuts.} Put at most one single item into each pair of columns. There are not too many: for odd $b$ and $N$ also $c$ is odd and $N_1+b_1=\frac{N+b}2-1\le c_1$; otherwise there is at most one kind of them, $\frac N2$ or $\frac b2$ in number. After that every pair $\gamma$ has room for at least $\frac{2N}c-\frac2b\ge\frac4b$, or for $\frac{2N}c\ge\frac4b$ if there are no single items ($b$ and $N$ even), and the single column has room for $\frac Nc$ or $\frac Nc-\frac1b>0$. Now write the blocks in a row, as a walk on the $N_1\times b_1$ grid: with $L$ the least common multiple of $N_1$ and $b_1$ the $n$-th block is
+\[(n,\ n+\fl{n/L})\ \text{ if }N_1\le b_1,\qquad(n+\fl{n/L},\ n)\ \text{ if }N_1>b_1,\]
+modulo $N_1$ and $b_1$. Pour them in this order into one pair of columns after the other, the single column last, and cut a block where a pair is full. No block is cut twice, because every room except the last one is at least as large as a block.
+
+\emph{Choosing $w$.} The $S_i$ are disjoint transversals, if in every pair $\gamma$
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item parts with the same $a$ have different $w$, and the single item of $a$ has another $w$ than they;
+\item parts with the same $\rho$ have different $w-v$, and the single item of $\rho$ has a $w$ that is not one of these $w-v$;
+\end{itemize}
+and in $s'$ all $a$ and all $\rho$ are different. How many blocks can have a part in $\gamma$? If the room is $y$ blocks, at most $\ce y+1$, and at most $\ce y$ if it begins or ends together with a block. Here $y\le A=\frac{Nb}{2c}$. Let $\mu$ be the smaller and $\nu$ the larger of $N$ and $b$, so $\nu\ge12$, and $\mu\ge4$ by (\ref{size}).
+
+(i) $\ce A+2\le\fl{\nu/2}$: by (\ref{size}) $A\le\frac{\nu\mu}{2(\nu+\mu-1)}\le\frac{\nu^2}{4\nu-2}$. This is less than $4$ for $\nu\le14$. For $\nu\ge15$ it is less than $\frac\nu4+\frac17$, and $\frac\nu4+\frac17+3\le\frac{\nu-1}2$. So of the two indices $a,\rho$ the one with more values, $\fl{\nu/2}$, never repeats in a $\gamma$, not even if the walk makes its extra step there (at most once, because $L\ge\fl{\nu/2}$).
+
+(ii) The other index runs through its $\fl{\mu/2}\ge2$ values in a fixed order, again and again. $A<\frac\mu2$ because $\nu<c$, so there are at most $\fl{\frac\mu2}+2$ blocks, and no value occurs more than twice. Since the first index does not repeat, $w$ can be chosen for all parts. In the single column the room is at most $\frac A2$ and ends with the last block, so there are at most $\ce{\frac\mu4}\le\fl{\frac\mu2}$ blocks, and nothing repeats.
+
+(iii) A single item has a free $w$ if its index does not occur twice in $\gamma$. For the index of (i) this is always so. The other kind has $\fl{\mu/2}$ items. The pairs of columns that take them have room for at most $A-\frac12$ blocks, so for parts of at most $\fl{\frac\mu2}+1$ blocks, and each of them refuses at most one item. Let the first pair of columns be one of them. It begins with a block and refuses nothing. By Hall's theorem the items can be distributed: $k<\fl{\mu/2}$ of these pairs together accept at least $\fl{\mu/2}-1\ge k$ items, and all of them together accept every item because of the first one. \hfill$\square$
+
+\section*{5. Remarks}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Steps 1 to 3 are a program (\texttt{strip.py}): it writes down the transversals and all $\omega$ and checks the conditions of Lemma~\ref{B} in fractions, or builds the state and measures it. Sizes and results are in \texttt{checked.txt}.
+\item The factor $3$ comes from working with pairs. Groups of $m$ rows, columns and $S$'s would allow $m-1$ cuts in a block, and I expect the $3$ to come down towards $1$ for large $b$. I have not done this.
+\item The method has a limit. The $x$ have to solve $N+b+c-2$ equations with at most $Nb$ numbers. So unless some of the equations hold by themselves, $c-1\le(N-1)(b-1)$, and for odd $b$ this is $e\ge1+\frac{c-1}{b-1}$. The last few sizes next to the edge need another idea.
+\end{itemize}
+\end{document}

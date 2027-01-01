@@ -1,0 +1,1206 @@
+ok   Proposition 22, m >= 5000, odd m: the inside of the square, part 1 of 6  216 s
+par 1: 131 done, 0 to cut, 216 s, smallest Im t * t 0.174, margins/pi {}, reasons {}
+par 1: area 0.668367 of 4, faces {'p1-': 0, 'p1+': 0, 'p2-': 0, 'p2+': 0} of 2, box [(1.3069, 1.3125), (0.9245, 0.9375), (-0.8463, -0.5913), (0.4505, 0.9071), (-0.9996, -0.5982)], cpu 216 s
+par 1: ALL PIECES PROVEN
+
+ok   Proposition 22, m >= 5000, odd m: the inside of the square, part 2 of 6  216 s
+par 1: 131 done, 0 to cut, 216 s, smallest Im t * t 0.174, margins/pi {}, reasons {}
+par 1: area 0.668367 of 4, faces {'p1-': 0, 'p1+': 0, 'p2-': 0, 'p2+': 0} of 2, box [(1.3069, 1.3125), (0.9245, 0.9375), (-0.8516, -0.5965), (0.4451, 0.9018), (-1.0121, -0.6108)], cpu 216 s
+par 1: ALL PIECES PROVEN
+
+ok   Proposition 22, m >= 5000, odd m: the inside of the square, part 3 of 6  217 s
+par 1: 131 done, 0 to cut, 217 s, smallest Im t * t 0.174, margins/pi {}, reasons {}
+par 1: area 0.668367 of 4, faces {'p1-': 0, 'p1+': 0, 'p2-': 0, 'p2+': 0} of 2, box [(1.3069, 1.3125), (0.9245, 0.9375), (-0.8541, -0.5992), (0.4398, 0.8965), (-1.0033, -0.6021)], cpu 217 s
+par 1: ALL PIECES PROVEN
+
+ok   Proposition 22, m >= 5000, odd m: the inside of the square, part 4 of 6  217 s
+par 1: 131 done, 0 to cut, 216 s, smallest Im t * t 0.174, margins/pi {}, reasons {}
+par 1: area 0.668367 of 4, faces {'p1-': 0, 'p1+': 0, 'p2-': 0, 'p2+': 0} of 2, box [(1.3069, 1.3125), (0.9244, 0.9375), (-0.8594, -0.6044), (0.4345, 0.8912), (-1.0159, -0.6146)], cpu 216 s
+par 1: ALL PIECES PROVEN
+
+ok   Proposition 22, m >= 5000, odd m: the inside of the square, part 5 of 6  215 s
+par 1: 130 done, 0 to cut, 215 s, smallest Im t * t 0.174, margins/pi {}, reasons {}
+par 1: area 0.663265 of 4, faces {'p1-': 0, 'p1+': 0, 'p2-': 0, 'p2+': 0} of 2, box [(1.3069, 1.3125), (0.9245, 0.9375), (-0.8502, -0.5952), (0.4508, 0.896), (-1.0014, -0.6001)], cpu 215 s
+par 1: ALL PIECES PROVEN
+
+ok   Proposition 22, m >= 5000, odd m: the inside of the square, part 6 of 6  215 s
+par 1: 130 done, 0 to cut, 215 s, smallest Im t * t 0.174, margins/pi {}, reasons {}
+par 1: area 0.663265 of 4, faces {'p1-': 0, 'p1+': 0, 'p2-': 0, 'p2+': 0} of 2, box [(1.3069, 1.3125), (0.9245, 0.9375), (-0.8555, -0.6004), (0.4455, 0.8907), (-1.014, -0.6127)], cpu 215 s
+par 1: ALL PIECES PROVEN
+
+ok   Proposition 22, m >= 5000, even m: the inside of the square, part 1 of 6  227 s
+par 0: 131 done, 0 to cut, 227 s, smallest Im t * t 0.184, margins/pi {}, reasons {}
+par 0: area 0.668367 of 4, faces {'p1-': 0, 'p1+': 0, 'p2-': 0, 'p2+': 0} of 2, box [(1.3094, 1.3125), (0.9291, 0.9375), (-0.4621, -0.292), (-0.0547, 0.3312), (2.2988, 2.524)], cpu 227 s
+par 0: ALL PIECES PROVEN
+
+ok   Proposition 22, m >= 5000, even m: the inside of the square, part 2 of 6  227 s
+par 0: 131 done, 0 to cut, 227 s, smallest Im t * t 0.184, margins/pi {}, reasons {}
+par 0: area 0.668367 of 4, faces {'p1-': 0, 'p1+': 0, 'p2-': 0, 'p2+': 0} of 2, box [(1.3094, 1.3125), (0.9291, 0.9375), (-0.4629, -0.2928), (-0.0582, 0.3277), (2.2996, 2.5247)], cpu 226 s
+par 0: ALL PIECES PROVEN
+
+ok   Proposition 22, m >= 5000, even m: the inside of the square, part 3 of 6  246 s
+par 0: 131 done, 0 to cut, 246 s, smallest Im t * t 0.184, margins/pi {}, reasons {}
+par 0: area 0.668367 of 4, faces {'p1-': 0, 'p1+': 0, 'p2-': 0, 'p2+': 0} of 2, box [(1.3094, 1.3125), (0.929, 0.9375), (-0.4636, -0.2936), (-0.0617, 0.3242), (2.3003, 2.5255)], cpu 246 s
+par 0: ALL PIECES PROVEN
+
+ok   Proposition 22, m >= 5000, even m: the inside of the square, part 4 of 6  246 s
+par 0: 131 done, 0 to cut, 246 s, smallest Im t * t 0.184, margins/pi {}, reasons {}
+par 0: area 0.668367 of 4, faces {'p1-': 0, 'p1+': 0, 'p2-': 0, 'p2+': 0} of 2, box [(1.3094, 1.3125), (0.929, 0.9375), (-0.4644, -0.2944), (-0.0651, 0.3207), (2.3011, 2.5262)], cpu 246 s
+par 0: ALL PIECES PROVEN
+
+ok   Proposition 22, m >= 5000, even m: the inside of the square, part 5 of 6  246 s
+par 0: 130 done, 0 to cut, 246 s, smallest Im t * t 0.184, margins/pi {}, reasons {}
+par 0: area 0.663265 of 4, faces {'p1-': 0, 'p1+': 0, 'p2-': 0, 'p2+': 0} of 2, box [(1.3094, 1.3125), (0.9291, 0.9375), (-0.4605, -0.2952), (-0.0514, 0.3209), (2.3019, 2.5225)], cpu 245 s
+par 0: ALL PIECES PROVEN
+
+ok   Proposition 22, m >= 5000, even m: the inside of the square, part 6 of 6  245 s
+par 0: 130 done, 0 to cut, 245 s, smallest Im t * t 0.184, margins/pi {}, reasons {}
+par 0: area 0.663265 of 4, faces {'p1-': 0, 'p1+': 0, 'p2-': 0, 'p2+': 0} of 2, box [(1.3094, 1.3125), (0.9291, 0.9375), (-0.4613, -0.296), (-0.0549, 0.3174), (2.3026, 2.5232)], cpu 245 s
+par 0: ALL PIECES PROVEN
+
+ok     odd m: the four edges                                                 162 s
+par 1: 112 done, 0 to cut, 162 s, smallest Im t * t 9.000, margins/pi {'p1-': 0.00313, 'p1+': 0.00527, 'p2-': 0.00547, 'p2+': 0.00329}, reasons {}
+par 1: area 0.000000 of 4, faces {'p1-': 1.9999999999999993, 'p1+': 1.9999999999999993, 'p2-': 1.9999999999999993, 'p2+': 1.9999999999999993} of 2, box None, cpu 162 s
+par 1: ALL PIECES PROVEN
+
+ok     even m: the four edges                                                169 s
+par 0: 112 done, 0 to cut, 169 s, smallest Im t * t 9.000, margins/pi {'p1-': 0.00339, 'p1+': 0.00337, 'p2-': 0.00584, 'p2+': 0.00292}, reasons {}
+par 0: area 0.000000 of 4, faces {'p1-': 1.9999999999999993, 'p1+': 1.9999999999999993, 'p2-': 1.9999999999999993, 'p2+': 1.9999999999999993} of 2, box None, cpu 169 s
+par 0: ALL PIECES PROVEN
+
+ok     the five conditions have only one solution                              0 s
+par 1 box [[1.3069160884560254, 1.3125125709565757], [0.9244304875866592, 0.9375290558638599], [-0.8593753947004094, -0.5912637841763464], [0.43447607380233283, 0.9070658579392884], [-1.0158613729191477, -0.5981996946188025]] at most one solution in the box (a little wider), for the whole square and every eps: (True, 0.21844607909624822)
+par 0 box [[1.3094078205533881, 1.3125064673143063], [0.9290329915814477, 0.9375135518487918], [-0.4644352712295304, -0.29204430743179144], [-0.06514999183834645, 0.3312168452285131], [2.2988112530091716, 2.526249941461349]] at most one solution in the box (a little wider), for the whole square and every eps: (True, 0.17247599530601415)
+
+ok     m = 41 ... 700 one by one, ball arithmetic                            158 s
+250 done, last m 451, 92 s
+500 done, last m 201, 142 s
+41..700: 660 sizes, 660 proven, not proven []; worst contraction 1.1e-01, worst residual/r 6.5e-03, 158 s, cpu 157 s
+
+ok     every 40th size up to 5001, ball arithmetic                           163 s
+701..5001: 108 sizes, 108 proven, not proven []; worst contraction 4.4e-04, worst residual/r 4.7e-05, 163 s, cpu 163 s
+
+ok     odd m: an attack on every bound (measured)                             33 s
+par 1 seed 101: 2028516 checks, broken bounds: 0;  closest: height 0.978 of its bound, slope 0.906, far sum 0.874, first sum 0.545 of its room, smallest y 0.729
+
+ok     even m: an attack on every bound (measured)                            39 s
+par 0 seed 100: 2458358 checks, broken bounds: 0;  closest: height 0.986 of its bound, slope 0.914, far sum 0.875, first sum 0.547 of its room, smallest y 0.332
+
+ok   Proposition 22 again, m >= 5000, odd m: Claude's own proof in C++        12 s
+odd m, base
+  lambda: [2.2, 2.3] goes into [2.203141, 2.291347], derivative at most 0.01866: ok
+  y > 0: smallest y at nu = 1,-1,3,-3,5,-5,7,-7: 0.4609 1.1865 1.3541 2.9493 2.4213 2.9109 1.4437 1.4786;  the other levels: 0.2270: ok
+  -> proven (0 s)
+odd m, first
+  side 1 gap  2:     602 cells, smallest Im t c = 0.3722, not done 0
+  side 1 gap  4:     545 cells, smallest Im t c = 0.2044, not done 0
+  side 1 gap  6:     658 cells, smallest Im t c = 0.3172, not done 0
+  side 1 gap  8:      36 cells, smallest Im t c = 1.6372, not done 0
+  side 1 gap 10:      85 cells, smallest Im t c = 1.8861, not done 0
+  side 1 gap 12:      38 cells, smallest Im t c = 1.7997, not done 0
+  side 1 gap 14:      32 cells, smallest Im t c = 1.7440, not done 0
+  side 1 gap 16:      33 cells, smallest Im t c = 1.6863, not done 0
+  side 1 gap 18:      36 cells, smallest Im t c = 1.6286, not done 0
+  side 1 gap 20:      44 cells, smallest Im t c = 1.5794, not done 0
+  side 1 gap 22:      75 cells, smallest Im t c = 1.5698, not done 0
+  side 1 gap 24:     142 cells, smallest Im t c = 1.4799, not done 0
+  side 1 gap 26:     303 cells, smallest Im t c = 1.5004, not done 0
+  side 2 gap  1:     313 cells, smallest Im t c = 0.2563, not done 0
+  side 2 gap  3:     192 cells, smallest Im t c = 0.4863, not done 0
+  side 2 gap  5:     259 cells, smallest Im t c = 0.4882, not done 0
+  side 2 gap  7:     446 cells, smallest Im t c = 0.7790, not done 0
+  side 2 gap  9:     265 cells, smallest Im t c = 1.5275, not done 0
+  side 2 gap 11:     186 cells, smallest Im t c = 1.3451, not done 0
+  side 2 gap 13:     150 cells, smallest Im t c = 1.2689, not done 0
+  side 2 gap 15:     164 cells, smallest Im t c = 1.2322, not done 0
+  side 2 gap 17:     228 cells, smallest Im t c = 1.1690, not done 0
+  side 2 gap 19:     377 cells, smallest Im t c = 1.2109, not done 0
+  side 2 gap 21:     620 cells, smallest Im t c = 1.1615, not done 0
+  side 2 gap 23:     897 cells, smallest Im t c = 1.0570, not done 0
+  side 2 gap 25:    1433 cells, smallest Im t c = 1.0680, not done 0
+  -> proven (1 s)
+odd m, far1
+  side 1 gaps from 28 on, t eps <= 0.3: 35 cells, |Im t| <= 0.1000, not done 0
+  side 2 gaps from 27 on, t eps <= 0.3: 31 cells, |Im t| <= 0.0997, not done 0
+  -> proven (0 s)
+odd m, far3
+  side 1 t eps >= 0.299 up to the last gap: 1361 cells, |Im t| <= 0.0300, not done 0
+  side 2 t eps >= 0.299 up to the last gap: 125174 cells, |Im t| <= 0.0300, not done 0
+  -> proven (4 s)
+odd m, faces
+  p1 = -1: F1' < 0          946 cells, smallest rest 0.00201 pi, largest bound for the far gaps 0.0000 pi, not done 0   (1 s)
+  p1 =  1: F1' > S_I        216 cells, smallest rest 0.00207 pi, largest bound for the far gaps 0.0261 pi, not done 0   (1 s)
+  p2 = -1: F2' < -S_II      145 cells, smallest rest 0.00203 pi, largest bound for the far gaps 0.0269 pi, not done 0   (1 s)
+  p2 =  1: F2' > 0          661 cells, smallest rest 0.00201 pi, largest bound for the far gaps 0.0000 pi, not done 0   (1 s)
+  -> proven (3 s)
+ALL PROVEN
+
+ok   Proposition 22 again, m >= 5000, even m: Claude's own proof in C++       20 s
+even m, base
+  lambda: [2.2, 2.3] goes into [2.212870, 2.282125], derivative at most 0.01438: ok
+  y > 0: smallest y at nu = 1,-1,3,-3,5,-5,7,-7: 0.5086 1.2348 2.0846 1.8958 1.6953 0.2842 1.1136 0.8186;  the other levels: 0.2949: ok
+  -> proven (0 s)
+even m, first
+  side 1 gap  2:     270 cells, smallest Im t c = 0.3899, not done 0
+  side 1 gap  4:    5699 cells, smallest Im t c = 0.5795, not done 0
+  side 1 gap  6:     640 cells, smallest Im t c = 1.0625, not done 0
+  side 1 gap  8:     255 cells, smallest Im t c = 1.8818, not done 0
+  side 1 gap 10:      26 cells, smallest Im t c = 1.2093, not done 0
+  side 1 gap 12:      32 cells, smallest Im t c = 0.9532, not done 0
+  side 1 gap 14:      96 cells, smallest Im t c = 0.9111, not done 0
+  side 1 gap 16:     384 cells, smallest Im t c = 0.8467, not done 0
+  side 1 gap 18:     896 cells, smallest Im t c = 0.8406, not done 0
+  side 1 gap 20:    1239 cells, smallest Im t c = 0.7368, not done 0
+  side 1 gap 22:   11215 cells, smallest Im t c = 0.8122, not done 0
+  side 1 gap 24:   26672 cells, smallest Im t c = 0.7802, not done 0
+  side 1 gap 26:   36724 cells, smallest Im t c = 0.6984, not done 0
+  side 2 gap  1:     110 cells, smallest Im t c = 0.2757, not done 0
+  side 2 gap  3:     256 cells, smallest Im t c = 0.3689, not done 0
+  side 2 gap  5:    4454 cells, smallest Im t c = 0.8414, not done 0
+  side 2 gap  7:     277 cells, smallest Im t c = 1.9355, not done 0
+  side 2 gap  9:      16 cells, smallest Im t c = 1.7373, not done 0
+  side 2 gap 11:      20 cells, smallest Im t c = 1.2569, not done 0
+  side 2 gap 13:      28 cells, smallest Im t c = 1.0743, not done 0
+  side 2 gap 15:      33 cells, smallest Im t c = 0.9244, not done 0
+  side 2 gap 17:     105 cells, smallest Im t c = 0.8595, not done 0
+  side 2 gap 19:     472 cells, smallest Im t c = 0.8949, not done 0
+  side 2 gap 21:     975 cells, smallest Im t c = 0.8785, not done 0
+  side 2 gap 23:    1064 cells, smallest Im t c = 0.7812, not done 0
+  side 2 gap 25:    9635 cells, smallest Im t c = 0.8487, not done 0
+  -> proven (15 s)
+even m, far1
+  side 1 gaps from 28 on, t eps <= 0.3: 59 cells, |Im t| <= 0.0664, not done 0
+  side 2 gaps from 27 on, t eps <= 0.3: 22 cells, |Im t| <= 0.0771, not done 0
+  -> proven (0 s)
+even m, far3
+  side 1 t eps >= 0.299 up to the last gap: 14040 cells, |Im t| <= 0.0300, not done 0
+  side 2 t eps >= 0.299 up to the last gap: 715 cells, |Im t| <= 0.0300, not done 0
+  -> proven (1 s)
+even m, faces
+  p1 = -1: F1' < 0          213 cells, smallest rest 0.00206 pi, largest bound for the far gaps 0.0000 pi, not done 0   (1 s)
+  p1 =  1: F1' > S_I        415 cells, smallest rest 0.00210 pi, largest bound for the far gaps 0.0261 pi, not done 0   (2 s)
+  p2 = -1: F2' < -S_II      133 cells, smallest rest 0.00208 pi, largest bound for the far gaps 0.0219 pi, not done 0   (1 s)
+  p2 =  1: F2' > 0          923 cells, smallest rest 0.00201 pi, largest bound for the far gaps 0.0000 pi, not done 0   (1 s)
+  -> proven (4 s)
+ALL PROVEN
+
+ok     m = 41 ... 900 with direct sums and directed rounding                  21 s
+41..900: 860 sizes, 860 proven (9 with another pair of unknowns)
+18.0 s
+
+ok     a wrong table is refused                                                3 s
+a wrong table is refused: yes
+
+ok   2 x 2 x 3 x 5 does not exist: a second proof, three copies, fractions    10 s
+rules 503 independent 116 unknowns 117
+all rules hold exactly; free numbers left: 1
+the free number t is (15, 0, 0)
+total spin 7/2: t has to be at least 0.296561 and at most 0.293426
+exact:  23011548299891/77594566304948 > 71014435741/242018389228 True
+PROVEN: impossible
+
+ok     the same rules hold on a state that exists                             12 s
+worst miss over 1227 rules on a knot that exists: 2.5e-15
+(on a random split of the 8 levels (a), (b), (c), (e) always hold and only (d) fails: (d) is what makes the knot perfect)
+
+ok   how far the holes are away: formula, bounds reached (measured), magic squares    6 s
+formula: smallest D - bound over random splittings of 2x2 ... 3x4: 0.000 (must be >= 0)
+2222 bound 2.0 smallest found 2.000000
+2223 bound 6.0 smallest found 6.000000
+2233 bound 1.5 smallest found 1.500000
+2235 bound -22.5 smallest found 0.300000
+magic 3 False
+magic 5 True
+[[-12   4  -5  11   2]
+ [  7  -7   9   0  -9]
+ [ -4  12  -2 -11   5]
+ [ 10   1  -8   3  -6]
+ [ -1 -10   6  -3   8]]
+all odd n from 5 to 25: rows, columns, neighbours right | the 5 x 5 square split: D = 0.0e+00
+2 x 5 x 5 x 26: off by AB 3e-17 AC 3e-17 BC 1e-17 D 1e-17
+2 x 5 x 5 x 24: off by AB 7e-17 AC 6e-17 BC 4e-17 D 6e-17
+
+ok   Theorem 3 (a): 371 small sizes, whole numbers                             4 s
+whole-number proofs of small codes: 50
+smallest from 4 to 8 , biggest at most 2 x smallest + 2 (and twice the biggest at most the product of the others): 228 sizes, missing 0 [] {'formula': 83, 'whole': 42, 'glued': 103}
+smallest from 5 to 10 , biggest at most 2 x smallest + 2 (and twice the biggest at most the product of the others): 371 sizes, missing 0 [] {'formula': 120, 'whole': 31, 'glued': 220}
+
+ok   Theorem 3 (b): arithmetic of the chain, weights in fractions              8 s
+part (b): all sizes with 15 <= b <= 45, c <= 100, d <= 2c: 144026, bad: 0 (weights in exact fractions for every 97th)
+all sizes with 10(c + d) <= bc, b <= 45, c <= 100: 143047, pieces outside the cone: 0
+random big ones with the weights in exact fractions: 1160 | bad in total: 0
+
+ok     six large states glued by the chain alone (measured)                    3 s
+whole-number proofs of small codes: 50
+smallest from 4 to 8 , biggest at most 2 x smallest + 2 (and twice the biggest at most the product of the others): 228 sizes, missing 0 [] {'formula': 83, 'whole': 42, 'glued': 103}
+smallest from 5 to 10 , biggest at most 2 x smallest + 2 (and twice the biggest at most the product of the others): 371 sizes, missing 0 [] {'formula': 120, 'whole': 31, 'glued': 220}
+  2 x 34 x 58 x 58  m=2 n=2  off by 3e-17
+  2 x 37 x 49 x 70  m=2 n=2  off by 2e-17
+  2 x 33 x 41 x 67  m=2 n=3  off by 2e-17
+  2 x 21 x 32 x 32  m=2 n=2  off by 2e-17
+  2 x 32 x 45 x 48  m=2 n=2  off by 2e-17
+  2 x 20 x 20 x 20  m=2 n=2  off by 7e-18
+6 states, worst 3e-17
+
+ok   Theorem 3 (c): quaternions on diagonals, 5838 sizes in fractions         24 s
+5838 sizes (2857 with d odd), bad: 0
+
+ok   Theorem 3 (c): 6249 more                                                 29 s
+6249 sizes (3102 with d odd), bad: 0
+
+ok   Theorem 3 (c): 5548 more                                                 30 s
+5548 sizes (2762 with d odd), bad: 0
+
+ok     24 such states, up to 2 x 14 x 21 x 97 (measured)                       1 s
+2 x 11 x 16 x 50  AB, AC, AD off by 3e-17
+2 x 14 x 14 x 34  AB, AC, AD off by 2e-17
+2 x 13 x 21 x 55  AB, AC, AD off by 1e-17
+2 x 10 x 20 x 48  AB, AC, AD off by 3e-17
+2 x 9 x 19 x 40  AB, AC, AD off by 1e-17
+2 x 10 x 17 x 43  AB, AC, AD off by 3e-17
+2 x 8 x 8 x 16  AB, AC, AD off by 4e-17
+2 x 14 x 20 x 91  AB, AC, AD off by 1e-17
+2 x 11 x 19 x 47  AB, AC, AD off by 3e-17
+2 x 11 x 19 x 41  AB, AC, AD off by 3e-17
+2 x 10 x 11 x 27  AB, AC, AD off by 4e-17
+2 x 14 x 15 x 47  AB, AC, AD off by 2e-17
+2 x 10 x 20 x 44  AB, AC, AD off by 3e-17
+2 x 11 x 13 x 26  AB, AC, AD off by 3e-17
+2 x 13 x 13 x 35  AB, AC, AD off by 2e-17
+2 x 11 x 16 x 34  AB, AC, AD off by 3e-17
+2 x 14 x 19 x 93  AB, AC, AD off by 1e-17
+2 x 8 x 18 x 36  AB, AC, AD off by 1e-17
+2 x 10 x 16 x 47  AB, AC, AD off by 3e-17
+2 x 9 x 18 x 37  AB, AC, AD off by 3e-17
+2 x 10 x 21 x 51  AB, AC, AD off by 2e-17
+2 x 11 x 14 x 30  AB, AC, AD off by 3e-17
+2 x 10 x 17 x 42  AB, AC, AD off by 1e-17
+2 x 13 x 16 x 57  AB, AC, AD off by 2e-17
+worst 4e-17
+
+ok   Theorem 3 (c), second part: 3128 sizes near the edge, in fractions       23 s
+3128 sizes, step 1: 2267, step 2: 458, step 3: 403, bad: 0 []
+
+ok   Theorem 3 (c), second part: 3023 sizes near the edge, in fractions       26 s
+3023 sizes, step 1: 2253, step 2: 468, step 3: 302, bad: 0 []
+
+ok   Theorem 3 (c), second part: 2547 sizes near the edge, in fractions       23 s
+2547 sizes, step 1: 1884, step 2: 454, step 3: 209, bad: 0 []
+
+ok   Theorem 3 (c), second part: 2401 sizes near the edge, in fractions       26 s
+2401 sizes, step 1: 1764, step 2: 466, step 3: 171, bad: 0 []
+
+ok   Theorem 3 (c), second part: 1890 sizes near the edge, in fractions       22 s
+1890 sizes, step 1: 1381, step 2: 410, step 3: 99, bad: 0 []
+
+ok   Theorem 3 (c), second part: 1694 sizes near the edge, in fractions       23 s
+1694 sizes, step 1: 1233, step 2: 392, step 3: 69, bad: 0 []
+
+ok   Theorem 3 (c), second part: 1155 sizes near the edge, in fractions       17 s
+1155 sizes, step 1: 836, step 2: 294, step 3: 25, bad: 0 []
+
+ok     400 large ones close to the edge, part 1                               23 s
+400 large sizes in step 3 {'odd b': 195, '4 | e': 139, 'even b': 66}, bad: 0 []
+
+ok     400 large ones close to the edge, part 2                               20 s
+400 large sizes in step 3 {'odd b': 192, '4 | e': 122, 'even b': 86}, bad: 0 []
+
+ok     400 large ones close to the edge, part 3                               25 s
+400 large sizes in step 3 {'odd b': 203, '4 | e': 130, 'even b': 67}, bad: 0 []
+
+ok     12 such states (measured)                                               1 s
+12 states, AB, AC, AD off by at most 3e-16: 2x15x27x159 2x19x19x179 2x18x38x333 2x14x36x201 2x14x35x219 2x15x31x227 2x12x12x50 2x18x36x296 2x18x25x219 2x18x20x154 2x12x24x121 2x13x23x146
+
+ok     60 such states (measured)                                               3 s
+60 states, AB, AC, AD off by at most 2e-16: 2x18x23x182 2x14x24x147 2x14x29x189 2x17x39x301 2x19x20x184 2x14x19x128 2x14x28x161 2x13x33x202 2x17x32x265 2x15x20x122 2x19x39x353 2x17x25x210 2x12x17x80 2x14x29x180 2x17x37x305 2x18x39x300 2x19x38x349 2x15x29x212 2x17x19x139 2x12x38x198 2x15x37x270 2x17x28x189 2x16x31x225 2x15x29x212 2x18x31x234 2x18x22x185 2x15x37x270 2x16x17x105 2x15x27x196 2x17x31x259 2x18x29x231 2x13x19x120 2x16x32x244 2x15x21x119 2x14x35x217 2x15x32x232 2x18x31x245 2x18x35x290 2x14x19x127 2x13x26x149 2x18x31x262 2x12x35x189 2x15x17x112 2x15x28x200 2x16x30x229 2x16x26x158 2x18x34x288 2x16x37x280 2x13x26x135 2x19x30x277 2x12x31x166 2x16x18x126 2x18x24x201 2x19x24x226 2x18x19x152 2x12x20x106 2x12x29x158 2x16x18x112 2x12x26x131 2x14x25x168
+
+ok     60 such states (measured)                                               2 s
+60 states, AB, AC, AD off by at most 3e-16: 2x18x19x149 2x13x17x104 2x18x30x266 2x12x21x96 2x16x27x200 2x13x31x194 2x12x15x69 2x15x37x263 2x15x25x184 2x16x20x126 2x18x39x316 2x14x22x147 2x17x33x221 2x14x38x240 2x12x39x207 2x14x17x97 2x12x36x184 2x16x21x163 2x13x33x175 2x12x19x98 2x16x24x187 2x12x29x126 2x16x38x268 2x13x29x182 2x13x21x111 2x17x23x187 2x17x22x185 2x15x35x201 2x17x17x139 2x13x35x217 2x15x38x223 2x14x36x224 2x12x28x152 2x17x26x173 2x15x24x174 2x13x31x194 2x14x30x154 2x13x20x123 2x16x25x194 2x13x29x134 2x13x34x209 2x12x32x183 2x18x25x186 2x19x38x347 2x13x19x121 2x18x30x235 2x19x39x352 2x16x39x295 2x16x39x250 2x18x25x204 2x16x24x188 2x12x19x92 2x17x21x171 2x18x28x247 2x12x20x92 2x15x22x156 2x16x39x289 2x17x17x131 2x17x29x233 2x17x35x294
+
+ok     how many sizes stay open                                                6 s
+{'allowed': 1603821, 'open before': 266198, 'open now': 8497}
+
+ok   Theorem 3 (b): b = 10 ... 14, all pieces are in the table (h)             7 s
+72 kinds of pieces, not in the table: 0 []
+226860 sizes with b = 10 ... 14, c <= 300, d <= 2c, wrong: 0
+
+ok     the other Claude's own programs: the lemma for any weights              2 s
+3000 lists of weights; largest error for each f: {2: '1e-15', 4: '2e-15', 5: '3e-15', 6: '4e-15', 7: '6e-15', 8: '5e-15', 9: '5e-15', 11: '7e-15'}
+
+ok     step 3, 12037 sizes                                                    32 s
+12037 sizes right | 0 wrong [] [32 s]
+
+ok     all steps, 7160 sizes                                                  50 s
+6310 sizes with bc-2d >= c and 850 with bc-2d < c | wrong: 0 [] [50 s]
+
+ok     80 states (measured)                                                    3 s
+80 states measured, largest deviation 1e-15: 2x13x31x188 2x13x24x152 2x15x33x217 2x16x16x126 2x15x23x167 2x13x19x120 2x16x33x247 2x15x19x131 2x17x21x174 2x15x15x108 2x12x17x98 2x16x17x124 2x12x20x116 2x16x28x220 2x15x27x199 2x16x30x215 2x14x17x103 2x13x28x161 2x14x27x183 2x14x27x179 2x15x33x226 2x16x34x252 2x16x23x172 2x17x17x136 2x16x21x158 2x16x34x257 2x12x34x191 2x13x33x208 2x16x24x178 2x12x14x78 2x17x32x243 2x14x16x103 2x13x13x76 2x15x28x186 2x12x31x175 2x12x24x140 2x14x31x195 2x16x23x163 2x14x14x86 2x12x31x173 2x12x18x97 2x14x33x207 2x13x14x83 2x14x25x155 2x15x27x190 2x16x28x217 2x16x33x235 2x16x32x233 2x15x22x153 2x15x23x166 2x14x31x197 2x12x25x144 2x14x14x91 2x16x34x259 2x13x14x88 2x17x27x217 2x14x25x171 2x17x25x203 2x12x30x152 2x17x17x139 2x14x34x219 2x14x32x212 2x14x19x120 2x13x23x138 2x16x24x178 2x15x18x118 2x16x20x150 2x16x23x170 2x13x23x132 2x17x30x246 2x17x20x154 2x16x26x193 2x17x24x195 2x13x15x88 2x17x23x191 2x15x23x157 2x12x13x74 2x13x23x145 2x13x21x126 2x17x19x154 [2 s]
+
+ok     its count, from b = 15 on                                               9 s
+allowed sizes with c <= d and 2d < bc: 1522273 | open in draft 5: 237158 (15.6 %) | open now: 6627 (0.44 %) | for one pair b < c on average 126 before and 3.5 now [9 s]
+
+ok     its checks of the first part                                           30 s
+Theorem 3 (c) as printed in draft 5: 8788 sizes, wrong: 0
+all ok
+
+ok     of the two qubits by hand                                               0 s
+Section 8: partial traces of J at most 7e-15; 35 states, largest e of all seven parts 3e-08
+all ok
+
+ok     of Theorem 5                                                            7 s
+3 x 5: smallest max(e_B, e_C) found 0.069354, bound 0.069350; smallest sum of the spreads found 0.28768, bound 0.28768
+5 x 3: smallest max(e_B, e_C) found 0.069354, bound 0.069350; smallest sum of the spreads found 0.28768, bound 0.28768
+5 x 7: smallest max(e_B, e_C) found 0.029014, bound 0.029013; smallest sum of the spreads found 0.11778, bound 0.11778
+5 x 8: smallest max(e_B, e_C) found 0.060029, bound 0.060023; smallest sum of the spreads found 0.28768, bound 0.28768
+7 x 5: smallest max(e_B, e_C) found 0.029014, bound 0.029013; smallest sum of the spreads found 0.11778, bound 0.11778
+7 x 9: smallest max(e_B, e_C) found 0.016005, bound 0.016005; smallest sum of the spreads found 0.06454, bound 0.06454
+7 x 10: smallest max(e_B, e_C) found 0.029014, bound 0.029013; smallest sum of the spreads found 0.11778, bound 0.11778
+8 x 13: smallest max(e_B, e_C) found 0.064498, bound 0.064493; smallest sum of the spreads found 0.28768, bound 0.28768
+9 x 5: smallest max(e_B, e_C) found 0.069354, bound 0.069350; smallest sum of the spreads found 0.28768, bound 0.28768
+9 x 14: smallest max(e_B, e_C) found 0.047802, bound 0.047796; smallest sum of the spreads found 0.28768, bound 0.28768
+10 x 13: smallest max(e_B, e_C) found 0.015757, bound 0.015756; smallest sum of the spreads found 0.06454, bound 0.06454
+12 x 7: smallest max(e_B, e_C) found 0.071798, bound 0.071797; smallest sum of the spreads found 0.28768, bound 0.28768
+2x2x10x12: largest e of all parts 0.06935035, formula 0.06935035
+2x2x14x20: largest e of all parts 0.02901331, formula 0.02901331
+2x2x18x28: largest e of all parts 0.01600464, formula 0.01600464
+all ok
+
+ok     of 3 x 5 x 13                                                           3 s
+3 x 5 x 13, perfect part: none, smallest value of the largest ratio found 1.01390, paper 1.01386
+3 x 5 x 13, perfect part: A, smallest value of the largest ratio found 1.01982, paper 1.0198
+3 x 5 x 13, perfect part: B, smallest value of the largest ratio found 1.02058, paper 1.0205
+3 x 5 x 13, perfect part: C, smallest value of the largest ratio found 1.02244, paper 1.0225
+all ok
+
+ok     the 5 x 6 table in the paper                                            0 s
+table 2 x 5 x 6 x 14: rows, columns and 7 rook sets ok, AB, AC, AD off by 6e-17
+
+ok   another way to the edge: sliding intervals, 200 sizes in fractions       28 s
+200 sizes (40 with E odd), b = 80 ... 120, bad: 0, at most 44 diagonals forbidden
+
+ok     such a state on 2 x 24 x 25 x 289 (measured)                            0 s
+2 x 24 x 25 x 289   empty 22   fractions ok   108 rook sets   AB, AC, AD off by 7e-18
+
+ok     2 x 9 x 11 x 48: three of 99 cells empty                                0 s
+2 x 9 x 11 x 48   empty 3 of 99 cells   fractions ok   AB, AC, AD off by 2e-17
+
+ok   a third way: Mara's blocks, in fractions                                  0 s
+Exact checks passed: 63 units, padded length 13 leftover fours 523
+
+ok     2 x 40 x 40 x 782 from her blocks (measured)                            1 s
+2 x 40 x 40 x 782   empty 36 of 1600 cells   319 rook sets   AB, AC, AD off by 7e-18
+
+ok     how far the diagonals reach: b = 6                                      3 s
+b=6 c= 6 d= 6..18  xxxxxxxxxx | xxx   (| = bc-2d = c)
+b=6 c= 7 d= 7..21  xxxxxxxxxxx | xx.x   (| = bc-2d = c)
+b=6 c= 8 d= 8..24  xxxxxxxxxxxxx | xx.x   (| = bc-2d = c)
+b=6 c= 9 d= 9..27  xxxxxxxxxxxxxx | xxx.x   (| = bc-2d = c)
+b=6 c=10 d=10..30  xxxxxxxxxxxxxxxx | xx..x   (| = bc-2d = c)
+b=6 c=11 d=11..33  xxxxxxxxxxxxxxxxx | xx...x   (| = bc-2d = c)
+b=6 c=12 d=12..36  xxxxxxxxxxxxxxxxxxx | xxxx.x   (| = bc-2d = c)
+all of bc - 2d >= c
+
+ok     b = 8                                                                   9 s
+b=8 c= 8 d= 8..32  xxxxxxxxxxxxxxxxxxxxx | xxxx   (| = bc-2d = c)
+b=8 c= 9 d= 9..36  xxxxxxxxxxxxxxxxxxxxxxx | x...x   (| = bc-2d = c)
+b=8 c=10 d=10..40  xxxxxxxxxxxxxxxxxxxxxxxxxx | x...x   (| = bc-2d = c)
+b=8 c=11 d=11..44  xxxxxxxxxxxxxxxxxxxxxxxxxxxx | .....x   (| = bc-2d = c)
+b=8 c=12 d=12..48  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx | xxx..x   (| = bc-2d = c)
+all of bc - 2d >= c
+
+ok     b = 9                                                                   4 s
+b=9 c= 9 d= 9..40  xxxxxxxxxxxxxxxxxxxxxxxxxxxx | ....   (| = bc-2d = c)
+b=9 c=10 d=10..45  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx | .....   (| = bc-2d = c)
+b=9 c=11 d=11..49  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx | .....   (| = bc-2d = c)
+b=9 c=12 d=12..54  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx | ......   (| = bc-2d = c)
+all of bc - 2d >= c
+
+ok     b = 10                                                                 18 s
+b=10 c=10 d=10..50  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx | xxxxx   (| = bc-2d = c)
+b=10 c=11 d=11..55  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx | xxxx.x   (| = bc-2d = c)
+b=10 c=12 d=12..60  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx | xxxx.x   (| = bc-2d = c)
+all of bc - 2d >= c
+
+ok   Theorem 3 (g) by hand, Theorem 5: the states and the formula (measured)    1 s
+two qubits: explicit splittings, partial traces and all seven parts of the states off by 5e-08
+(ii) the bound is attained for all S <= 14: off by 3e-08
+(i) these states have the sum ln(a_/a): off by 4e-15
+(iii) 2 x 2 x 10 x 12: largest of the seven 0.06935035, formula 0.06935035, times n^2: 0.2774 ok
+(iii) 2 x 2 x 14 x 20: largest of the seven 0.02901331, formula 0.02901331, times n^2: 0.2611 ok
+(iii) 2 x 2 x 18 x 28: largest of the seven 0.01600464, formula 0.01600464, times n^2: 0.2561 ok
+(iii) 2 x 2 x 22 x 36: largest of the seven 0.01015347, formula 0.01015347, times n^2: 0.2538 ok
+(iii) 2 x 2 x 26 x 44: largest of the seven 0.00701793, formula 0.00701793, times n^2: 0.2526 ok
+(iii) 2 x 2 x 30 x 52: largest of the seven 0.00514154, formula 0.00514154, times n^2: 0.2519 ok
+(iii) 2 x 2 x 34 x 60: largest of the seven 0.00392934, formula 0.00392934, times n^2: 0.2515 ok
+limit of n^2 times the formula at n = 10^6: 0.250000
+the quarter and the half: sinh(ln(a_/a)/4) and sinh(ln(a_/a)/2), relative error 1e-11
+all ok
+
+ok   Theorem 3 (d): 2 x 3 x 6 x 9 and the tilings                             16 s
+start 0 miss 1.2e-30 0 s
+conditions 453 0 s
+2369 PROVEN conditions 453 real unknowns 648 |F0| <= 1.5e-09 |JB-1| <= 8.1e-09 |B| <= 35 contraction 2.2e-03
+16 s
+tilings for b <= 60, c <= 120: bad ones []
+2 x 3 x 10 x 15  off by 1e-16
+2 x 5 x 6 x 15  off by 7e-17
+2 x 4 x 7 x 14  off by 4e-17
+2 x 6 x 6 x 18  off by 4e-17
+
+ok   Theorem 3 (e): the walk, 622 splittings (measured)                        4 s
+the walk: every b from 4 and c from 5 up to 60, 3192 rectangles, all fine
+splittings built and measured: 622, all rectangles up to 14 x 14 and every N >= 2 that divides bc, worst miss 2e-16
+2 x 4 x 5 x 25: off by AB 1e-16 AC 7e-17 BC 3e-17 D 6e-17
+2 x 4 x 5 x 15: off by AB 7e-17 AC 7e-17 BC 4e-17 D 7e-17
+
+ok   Theorem 3 (e), (h): small spins                                          36 s
+3 3 N=3 PROVEN 2 x 3 x 3 x 6 and x 12 conditions 129 unknowns 162 start 1 smallest singular value 1.6e-01 contraction 6.5e-05 0 s
+3 3 N=9 PROVEN 2 x 3 x 3 x 8 and x 10 conditions 129 unknowns 162 start 0 smallest singular value 3.2e-01 contraction 1.9e-04 0 s
+3 4 N=3 PROVEN 2 x 3 x 4 x 8 and x 16 conditions 213 unknowns 288 start 0 smallest singular value 2.5e-01 contraction 7.8e-05 1 s
+3 4 N=4 PROVEN 2 x 3 x 4 x 9 and x 15 conditions 213 unknowns 288 start 0 smallest singular value 2.7e-01 contraction 1.1e-04 1 s
+3 4 N=6 PROVEN 2 x 3 x 4 x 10 and x 14 conditions 213 unknowns 288 start 0 smallest singular value 2.6e-01 contraction 2.5e-04 1 s
+3 4 N=12 PROVEN 2 x 3 x 4 x 11 and x 13 conditions 213 unknowns 288 start 0 smallest singular value 3.3e-01 contraction 6.8e-04 1 s
+3 5 N=3 PROVEN 2 x 3 x 5 x 10 and x 20 conditions 321 unknowns 450 start 0 smallest singular value 1.9e-01 contraction 1.8e-04 3 s
+3 5 N=5 PROVEN 2 x 3 x 5 x 12 and x 18 conditions 321 unknowns 450 start 0 smallest singular value 2.4e-01 contraction 3.6e-04 3 s
+3 5 N=15 PROVEN 2 x 3 x 5 x 14 and x 16 conditions 321 unknowns 450 start 0 smallest singular value 2.0e-01 contraction 2.8e-03 3 s
+3 6 N=6 PROVEN 2 x 3 x 6 x 15 and x 21 conditions 453 unknowns 648 start 0 smallest singular value 1.9e-01 contraction 1.0e-03 9 s
+4 4 N=4 PROVEN 2 x 4 x 4 x 12 and x 20 conditions 346 unknowns 512 start 0 smallest singular value 3.3e-01 contraction 2.3e-04 4 s
+4 4 N=8 PROVEN 2 x 4 x 4 x 14 and x 18 conditions 346 unknowns 512 start 0 smallest singular value 3.2e-01 contraction 9.4e-04 5 s
+4 4 N=16 PROVEN 2 x 4 x 4 x 15 and x 17 conditions 346 unknowns 512 start 0 smallest singular value 2.5e-01 contraction 3.3e-03 6 s
+
+ok     how far away: the bounds are reached, the cubes for every phase         0 s
+2222 D = 2.0  the bound of Theorem 12: 2.0
+2223 D = 6.0  the bound of Theorem 12: 6.0
+2233 D = 1.5  the bound of Theorem 12: 1.5
+2235 with the symmetry of a cube: x runs from -2.42202 to 3.19980 (7/18 -+ 8 sqrt(10)/9), D from 0.3001 up, D = 6(x^2+y^2) with x + 2y = -1/2 up to 1e-13
+what D says about the state: 8 random splittings
+all ok
+
+ok     Mara's 16 entries and the formula in one line are the same state        2 s
+16 nonzero entries; AB, AC, AD, B, C, D exactly even: True
+the formula in one line has 24 nonzero entries, overlap after the best change of basis: 1.000000000000
+a third state: 0.807
+all ok
+
+ok   Theorem 3 (f): the formula, 306 states (measured)                         0 s
+306 knots 2 x b x c x c written down, every c up to 12 and every b with 2b <= c^2, biggest miss 1e-16
+not covered: ['2x2x2x2', '2x2x3x3', '2x3x3x3', '2x4x3x3', '2x3x5x5']
+19 of the 28 computer proofs are not needed any more: 2344 2366 2377 2444 2445 2446 2447 2455 2466 2477 2555 2556 2557 2566 2577 2666 2667 2677 2777
+left: 2345 2346 2355 2356 2367 2456 2457 2467 2567
+
+ok   Theorem 3 (h): 2 x 3 x 7 x 9                                              9 s
+3 7 9 basis orthonormal 2e-16 | marginals of the empty part 2e-16 6e-17
+3 7 9 PROVEN 2 x 3 x 7 x 9 conditions 492 unknowns 648 start 0 smallest singular value 1.8e-01 contraction 5.7e-04 9 s
+   as a state: off by 5e-16
+
+ok   Theorem 3 (h): 2 x 4 x 6 x 11                                            34 s
+4 6 11 basis orthonormal 1e-16 | marginals of the empty part 0e+00 0e+00
+4 6 11 PROVEN 2 x 4 x 6 x 11 conditions 634 unknowns 968 start 0 smallest singular value 2.4e-01 contraction 5.7e-04 34 s
+   as a state: off by 6e-16
+
+ok   Theorem 3 (h): the table of 286                                           1 s
+286 systems | {'hole': 8, 'd = bc': 7, 'not allowed': 39, 'trivial': 6, 'two qubits': 18, '2d = bc': 15, 'formula (two equal sizes)': 85, 'explicit state': 1, 'spin, whole numbers': 11, 'whole numbers': 46, 'glued': 49, 'spin, sum of smaller ones': 1}
+exist: 239 | do not: 47 = 39 not allowed + 8 holes
+explicit or in whole numbers, not used elsewhere: [(3, 3, 4), (3, 3, 6), (3, 3, 8), (3, 3, 10), (3, 3, 12), (3, 4, 5), (3, 4, 8), (3, 4, 9), (3, 4, 10), (3, 4, 11), (3, 5, 5), (3, 5, 6), (3, 5, 10), (3, 5, 12), (3, 6, 7), (3, 7, 8), (3, 7, 9), (3, 8, 9), (3, 9, 10), (3, 9, 11), (3, 10, 11), (3, 11, 12), (4, 4, 12), (4, 5, 6), (4, 5, 7), (4, 5, 8), (4, 5, 9), (4, 6, 7), (4, 6, 9), (4, 6, 11), (4, 7, 8), (4, 7, 9), (4, 7, 10), (4, 7, 11), (4, 7, 12), (4, 8, 9), (4, 8, 11), (4, 9, 10), (4, 9, 11), (4, 10, 11), (4, 11, 12), (5, 6, 7), (5, 6, 9), (5, 6, 11), (5, 7, 8), (5, 7, 9), (5, 7, 10), (5, 7, 11), (5, 7, 12), (5, 8, 9), (5, 8, 11), (5, 9, 10), (5, 9, 11), (5, 10, 11), (5, 11, 12), (6, 7, 9), (6, 7, 10), (6, 7, 11)]
+
+ok   seven small codes                                                         2 s
+2355 PROVEN conditions 228 unknowns 300 |F0| <= 3.6e-07 |JB-1| <= 8.2e-08 |B| <= 43 contraction 4.0e-02
+2356 PROVEN conditions 272 unknowns 360 |F0| <= 3.5e-07 |JB-1| <= 9.3e-08 |B| <= 51 contraction 6.0e-02
+2367 PROVEN conditions 368 unknowns 504 |F0| <= 4.0e-07 |JB-1| <= 1.2e-07 |B| <= 52 contraction 8.1e-02
+2456 PROVEN conditions 300 unknowns 480 |F0| <= 3.9e-07 |JB-1| <= 1.0e-07 |B| <= 25 contraction 1.7e-02
+2457 PROVEN conditions 352 unknowns 560 |F0| <= 3.8e-07 |JB-1| <= 1.1e-07 |B| <= 30 contraction 2.5e-02
+2467 PROVEN conditions 396 unknowns 672 |F0| <= 4.2e-07 |JB-1| <= 1.3e-07 |B| <= 30 contraction 3.0e-02
+2567 PROVEN conditions 432 unknowns 840 |F0| <= 3.8e-07 |JB-1| <= 1.3e-07 |B| <= 28 contraction 2.4e-02
+
+ok   2345                                                                      1 s
+   fits the structure to 5e-16
+2345 PROVEN conditions 169 real unknowns 200 |F0| <= 2.5e-09 |JB-1| <= 8.3e-09 |B| <= 58 contraction 2.7e-02
+
+ok   2346                                                                      1 s
+   fits the structure to 0e+00
+2346 PROVEN conditions 213 real unknowns 288 |F0| <= 1.3e-09 |JB-1| <= 4.7e-09 |B| <= 22 contraction 4.0e-04
+
+ok   2 x 4 x 5 x 9                                                            19 s
+places 18 free numbers 324
+found with seed 0 miss 1e-15 conditions 441 unknowns 648 smallest singular value 1.7e-01
+2459 PROVEN conditions 441 real unknowns 648 |F0| <= 2.6e-08 |JB-1| <= 1.3e-07 |B| <= 23 contraction 4.6e-01
+as a state: norm 1.000000000000, off by 2e-15
+
+ok   explicit states 2334 and 2336, exactly                                    1 s
+2336 with 18 equal entries: PROVEN
+2334, the cube, phases sqrt(13)*(2 + 3*I)/13 1 | A and B even: True A and C even: True A and D even: True PROVEN
+
+ok   explicit states 2246 and 2247, exactly                                    0 s
+2246 read off to 2e-14 | P^2 = P: True hermitian: True rank 6 | pairs evenly mixed: [np.True_, np.True_, np.True_]
+   PROVEN
+2247 read off to 1e-14 | P^2 = P: True hermitian: True rank 7 | pairs evenly mixed: [np.True_, np.True_, np.True_]
+   PROVEN
+
+ok   Theorem 4: the window, 30,000 random states (measured)                    2 s
+30000 random knots, closest to the edge (below 0 would be outside): -6.217248937900877e-15
+chain links that fail: 0
+7:4 road from 0.062500000 (edge 0.062500000) to 0.437500000 (edge 0.437500000), biggest step 0.013, small one uneven by at most 5.1e-13
+4:3 road from -0.000000000 (edge 0.000000000) to 0.888888889 (edge 0.888888889), biggest step 0.029, small one uneven by at most 9.6e-13
+7:5 road from 0.006666667 (edge 0.006666667) to 0.840000000 (edge 0.840000000), biggest step 0.027, small one uneven by at most 1.3e-12
+9:7 road from 0.001700680 (edge 0.001700680) to 0.918367347 (edge 0.918367347), biggest step 0.029, small one uneven by at most 5.6e-13
+3:2 road from 0.000000000 (edge 0.000000000) to 0.750000000 (edge 0.750000000), biggest step 0.024, small one uneven by at most 1.7e-12
+
+ok     the upper edge for odd R, a search against it (measured)                1 s
+formula for u^2: 4e-15, random projectors below 1: 0
+S = 2, R = 1: lowest sum found 1.000000 (claim 1), with A maximally mixed 1.500000 (claim 1.5)
+S = 2, R = 3: lowest sum found 1.000000 (claim 1), with A maximally mixed 1.500000 (claim 1.5)
+S = 3, R = 1: lowest sum found 1.000000 (claim 1), with A maximally mixed 1.500000 (claim 1.5)
+S = 3, R = 3: lowest sum found 1.000000 (claim 1), with A maximally mixed 1.500000 (claim 1.5)
+S = 3, R = 5: lowest sum found 1.000000 (claim 1), with A maximally mixed 1.500000 (claim 1.5)
+S = 4, R = 1: lowest sum found 1.000000 (claim 1), with A maximally mixed 1.500000 (claim 1.5)
+S = 4, R = 3: lowest sum found 1.000000 (claim 1), with A maximally mixed 1.500000 (claim 1.5)
+S = 4, R = 5: lowest sum found 1.000000 (claim 1), with A maximally mixed 1.500000 (claim 1.5)
+S = 4, R = 7: lowest sum found 1.000000 (claim 1), with A maximally mixed 1.500000 (claim 1.5)
+all ok
+
+ok   everything printed in the paper                                           2 s
+ok  explicit states as printed 2246 | 2247 | 2336 | 2334 | 2244 explicit | 2255 explicit | 2266 explicit | 2277 explicit | 2224 with real planes | 2236 with real planes
+ok  figure: dominoes 
+ok  figure: magic square = formula sums {np.int64(0)} {np.int64(0)}
+ok  array of the walk [[0.5, -0.5, 0.0], [0.0, -0.5, 0.5], [-0.5, 0.5, 0.0], [0.0, 0.5, -0.5]]
+ok  list of codes 62 codes
+ok  numbers of the proof by hand 
+ok  counts of the 286 systems [286, 39, 6, 7, 15, 86, 18, 49, 57]
+ok  the 3 x 9 table, checked from the page 27 weights, mixed: [13]
+ok  growing block for three spins, checked from the page rows left free: [[0, 2], [0, 1], [1, 2]]
+ok  growing block for one spin, checked from the page rows left free: [[0, 1]]
+ok  diagonals: the example 
+ok  diagonals: sizes claimed = sizes checked [(13, 40, 8), (17, 32, 14), (22, 27, 18)]
+ok  diagonals: number of sizes 
+ok  the 5 x 6 table, checked from the page 7 rook sets
+ok  near the edge: the inequalities of step 3 85248 pairs N, b
+ok  near the edge: the count 
+ok  near the edge: number of sizes and states [3128, 3023, 2547, 2401, 1890, 1694, 1155]
+ok  Theorem 5: formula as printed, and the same as (i) 
+ok  Proposition 22: the table is the one in the program [-3080, 3213, 3035, 309, 901, -438, 3011, -537, -1112, 718, -569, 173]
+ok  Proposition 22: 4961 sizes, corrections up to 17 only for odd m <= 57 
+ok  references 
+all ok
+
+ok     Theorem 5 (i): blind search below the bound, part 1 (measured)          1 s
+2 x 5 x 3   smallest found 0.069354   formula 0.069350   ok
+2 x 4 x 7   smallest found 0.071798   formula 0.071797   ok
+2 x 7 x 5   smallest found 0.029014   formula 0.029013   ok
+2 x 5 x 3   smallest sum of the two spreads found 0.287682   ln(a_/a) 0.287682   ok
+2 x 4 x 7   smallest sum of the two spreads found 0.287682   ln(a_/a) 0.287682   ok
+all ok
+
+ok     Theorem 5 (i): blind search below the bound, part 2 (measured)          1 s
+2 x 5 x 7   smallest found 0.029014   formula 0.029013   ok
+2 x 8 x 5   smallest found 0.060029   formula 0.060023   ok
+2 x 3 x 2   smallest found 0.000000   formula 0.000000   ok
+2 x 5 x 4   smallest sum of the two spreads found 0.000000   ln(a_/a) 0.000000   ok
+2 x 7 x 5   smallest sum of the two spreads found 0.117783   ln(a_/a) 0.117783   ok
+2 x 3 x 5   smallest sum of the two spreads found 0.287682   ln(a_/a) 0.287682   ok
+all ok
+
+ok     Theorem 5 (i): blind search below the bound, part 3 (measured)          1 s
+2 x 5 x 8   smallest found 0.060029   formula 0.060023   ok
+2 x 7 x 9   smallest found 0.016005   formula 0.016005   ok
+2 x 5 x 7   smallest sum of the two spreads found 0.117783   ln(a_/a) 0.117783   ok
+2 x 5 x 8   smallest sum of the two spreads found 0.287682   ln(a_/a) 0.287682   ok
+all ok
+
+ok     Theorem 5 (i): blind search below the bound, part 4 (measured)          1 s
+2 x 7 x 12   smallest found 0.071798   formula 0.071797   ok
+2 x 5 x 4   smallest found 0.000000   formula 0.000000   ok
+2 x 7 x 9   smallest sum of the two spreads found 0.064539   ln(a_/a) 0.064539   ok
+2 x 4 x 5   smallest sum of the two spreads found 0.000000   ln(a_/a) 0.000000   ok
+all ok
+
+ok     three parts share, Lucy's own derivation of the numbers                 1 s
+3 x 5 x 13, all three may give: 1.013856451   root of 24t^3 + 12t^2 - 25t - 12: 1.013856451
+   A perfect: 1.019789   Mara: 1.019789
+   B perfect: 1.020543   Mara: 1.020543
+   C perfect: 1.022452   Mara: 1.022452
+L =   1   L^2 ln t = 0.01376133
+L =   2   L^2 ln t = 0.01279212
+L =   3   L^2 ln t = 0.01262809
+L =   5   L^2 ln t = 0.01254580
+L =  10   L^2 ln t = 0.01251142
+L =  30   L^2 ln t = 0.01250127
+L = 100   L^2 ln t = 0.01250011
+1/80 = 0.01250000 | all ok
+
+ok     Claude's programs: the 20 small pieces in whole numbers                19 s
+3 x 3, 1 x spin with 9 levels: PROVEN  equations 129, unknowns 162, start 0, |F0| <= 3e-13, |JB-1| <= 3e-06, |B| <= 21, contraction <= 2.8e-06  [0 + 0 s]
+3 x 4, 1 x spin with 12 levels: PROVEN  equations 213, unknowns 288, start 0, |F0| <= 4e-13, |JB-1| <= 4e-06, |B| <= 18, contraction <= 4.2e-06  [0 + 0 s]
+3 x 5, 1 x spin with 15 levels: PROVEN  equations 321, unknowns 450, start 0, |F0| <= 5e-13, |JB-1| <= 7e-06, |B| <= 20, contraction <= 7.3e-06  [0 + 0 s]
+3 x 6, 1 x spin with 18 levels: PROVEN  equations 453, unknowns 648, start 0, |F0| <= 1e-12, |JB-1| <= 1e-05, |B| <= 23, contraction <= 1.2e-05  [0 + 0 s]
+3 x 7, 1 x spin with 21 levels: PROVEN  equations 609, unknowns 882, start 0, |F0| <= 6e-13, |JB-1| <= 2e-05, |B| <= 26, contraction <= 1.8e-05  [0 + 0 s]
+3 x 8, 1 x spin with 24 levels: PROVEN  equations 789, unknowns 1152, start 0, |F0| <= 7e-13, |JB-1| <= 3e-05, |B| <= 29, contraction <= 2.6e-05  [0 + 0 s]
+3 x 10, 1 x spin with 30 levels: PROVEN  equations 1221, unknowns 1800, start 0, |F0| <= 9e-13, |JB-1| <= 5e-05, |B| <= 36, contraction <= 5.0e-05  [1 + 1 s]
+3 x 12, 1 x spin with 36 levels: PROVEN  equations 1749, unknowns 2592, start 0, |F0| <= 1e-12, |JB-1| <= 9e-05, |B| <= 43, contraction <= 8.6e-05  [1 + 2 s]
+3 x 14, 1 x spin with 42 levels: PROVEN  equations 2373, unknowns 3528, start 0, |F0| <= 1e-12, |JB-1| <= 1e-04, |B| <= 50, contraction <= 1.3e-04  [3 + 5 s]
+3 x 4, 3 x spin with 4 levels: PROVEN  equations 213, unknowns 288, start 0, |F0| <= 4e-13, |JB-1| <= 4e-06, |B| <= 17, contraction <= 4.1e-06  [0 + 0 s]
+3 x 8, 3 x spin with 8 levels: PROVEN  equations 789, unknowns 1152, start 0, |F0| <= 1e-12, |JB-1| <= 3e-05, |B| <= 29, contraction <= 2.6e-05  [0 + 0 s]
+3 x 10, 3 x spin with 10 levels: PROVEN  equations 1221, unknowns 1800, start 0, |F0| <= 9e-13, |JB-1| <= 5e-05, |B| <= 35, contraction <= 4.9e-05  [1 + 1 s]
+   3 x 3, 3 x spin with 3 levels, start 0: the equations are almost dependent at this solution
+3 x 3, 3 x spin with 3 levels: PROVEN  equations 129, unknowns 162, start 1, |F0| <= 3e-13, |JB-1| <= 5e-06, |B| <= 38, contraction <= 5.2e-06  [0 + 0 s]
+3 x 4, 4 x spin with 3 levels: PROVEN  equations 213, unknowns 288, start 0, |F0| <= 4e-13, |JB-1| <= 4e-06, |B| <= 17, contraction <= 4.1e-06  [0 + 0 s]
+3 x 5, 5 x spin with 3 levels: PROVEN  equations 321, unknowns 450, start 0, |F0| <= 5e-13, |JB-1| <= 7e-06, |B| <= 19, contraction <= 6.9e-06  [0 + 0 s]
+3 x 4, 2 x spin with 6 levels: PROVEN  equations 213, unknowns 288, start 0, |F0| <= 4e-13, |JB-1| <= 4e-06, |B| <= 18, contraction <= 4.2e-06  [0 + 0 s]
+3 x 6, 3 x spin with 6 levels: PROVEN  equations 453, unknowns 648, start 0, |F0| <= 5e-13, |JB-1| <= 1e-05, |B| <= 23, contraction <= 1.2e-05  [0 + 0 s]
+4 x 4, 1 x spin with 16 levels: PROVEN  equations 346, unknowns 512, start 0, |F0| <= 5e-13, |JB-1| <= 7e-06, |B| <= 18, contraction <= 7.2e-06  [0 + 0 s]
+4 x 4, 2 x spin with 8 levels: PROVEN  equations 346, unknowns 512, start 0, |F0| <= 8e-13, |JB-1| <= 7e-06, |B| <= 18, contraction <= 7.1e-06  [0 + 0 s]
+4 x 4, 4 x spin with 4 levels: PROVEN  equations 346, unknowns 512, start 0, |F0| <= 5e-13, |JB-1| <= 7e-06, |B| <= 17, contraction <= 6.9e-06  [0 + 0 s]
+
+ok     two qubits, m = 5 ... 20, in whole numbers                             42 s
+2 x 2 x 5 x 9: PROVEN  equations 84, unknowns 100, start 9, |F0| <= 2e-13, |JB-1| <= 3e-06, |B| <= 32, contraction <= 2.7e-06  [0 + 0 s]
+2 x 2 x 6 x 11: PROVEN  equations 120, unknowns 144, start 0, |F0| <= 3e-13, |JB-1| <= 7e-06, |B| <= 53, contraction <= 6.6e-06  [0 + 0 s]
+2 x 2 x 7 x 13: PROVEN  equations 163, unknowns 196, start 0, |F0| <= 3e-13, |JB-1| <= 1e-05, |B| <= 57, contraction <= 9.7e-06  [0 + 0 s]
+2 x 2 x 8 x 15: PROVEN  equations 213, unknowns 256, start 0, |F0| <= 3e-13, |JB-1| <= 1e-05, |B| <= 56, contraction <= 1.2e-05  [0 + 0 s]
+2 x 2 x 9 x 17: PROVEN  equations 270, unknowns 324, start 0, |F0| <= 4e-13, |JB-1| <= 2e-05, |B| <= 74, contraction <= 2.1e-05  [0 + 0 s]
+2 x 2 x 10 x 19: PROVEN  equations 334, unknowns 400, start 0, |F0| <= 4e-13, |JB-1| <= 3e-05, |B| <= 80, contraction <= 2.8e-05  [0 + 0 s]
+2 x 2 x 11 x 21: PROVEN  equations 405, unknowns 484, start 0, |F0| <= 5e-13, |JB-1| <= 4e-05, |B| <= 94, contraction <= 3.9e-05  [0 + 0 s]
+2 x 2 x 12 x 23: PROVEN  equations 483, unknowns 576, start 0, |F0| <= 5e-13, |JB-1| <= 6e-05, |B| <= 113, contraction <= 5.6e-05  [0 + 0 s]
+2 x 2 x 13 x 25: PROVEN  equations 568, unknowns 676, start 0, |F0| <= 7e-13, |JB-1| <= 7e-05, |B| <= 118, contraction <= 6.9e-05  [1 + 0 s]
+2 x 2 x 14 x 27: PROVEN  equations 660, unknowns 784, start 0, |F0| <= 6e-13, |JB-1| <= 9e-05, |B| <= 137, contraction <= 9.2e-05  [1 + 0 s]
+2 x 2 x 15 x 29: PROVEN  equations 759, unknowns 900, start 0, |F0| <= 6e-13, |JB-1| <= 1e-04, |B| <= 162, contraction <= 1.3e-04  [1 + 0 s]
+2 x 2 x 16 x 31: PROVEN  equations 865, unknowns 1024, start 0, |F0| <= 7e-13, |JB-1| <= 1e-04, |B| <= 169, contraction <= 1.5e-04  [3 + 0 s]
+2 x 2 x 17 x 33: PROVEN  equations 978, unknowns 1156, start 0, |F0| <= 6e-13, |JB-1| <= 2e-04, |B| <= 191, contraction <= 1.9e-04  [1 + 0 s]
+2 x 2 x 18 x 35: PROVEN  equations 1098, unknowns 1296, start 0, |F0| <= 7e-13, |JB-1| <= 2e-04, |B| <= 214, contraction <= 2.4e-04  [4 + 1 s]
+2 x 2 x 19 x 37: PROVEN  equations 1225, unknowns 1444, start 0, |F0| <= 1e-12, |JB-1| <= 3e-04, |B| <= 229, contraction <= 2.9e-04  [8 + 1 s]
+2 x 2 x 20 x 39: PROVEN  equations 1359, unknowns 1600, start 0, |F0| <= 9e-13, |JB-1| <= 4e-04, |B| <= 256, contraction <= 3.5e-04  [17 + 2 s]
+
+ok     the walk once more                                                     10 s
+11693 splittings on the walk, failures: [] [10 s] | sizes b, c >= 4 without a legal orientation, except 4 x 4: []
+
+ok     the three rows once more                                                0 s
+block ONE: one weight j+x, one weight -(j+y) and one domino cell in every column: True; |e| <= weight for all j >= 2
+block THREE: one weight j+x, one weight -(j+y) and one domino cell in every column: True; |e| <= weight for all j >= 1
+28 stored designs right in fractions; one spin on 3 x n, n = 9 11 13 15 16 17 18 19 20 21 22 23 24 25 26 28 30 32 37 | three spins on 3 x N, N = 5 7 11 13 14 16 20 22 26
+81 splittings made with the blocks, up to 91 columns: all right in fractions
+every class of n mod 18 and of N mod 12 has a start, and the smaller members of the class are small pieces: True
+
+ok     its other proof of (c): atoms                                           5 s
+64 x 72 x 774: code; an atom meets at most 0.125 d atoms  [0 s]
+63 x 126 x 2282: code; an atom meets at most 0.098 d atoms  [1 s]
+75 x 123 x 3661: code; an atom meets at most 0.088 d atoms  [1 s]
+66 x 78 x 1272: code; an atom meets at most 0.118 d atoms  [0 s]
+60 x 117 x 2006: code; an atom meets at most 0.105 d atoms  [1 s]
+73 x 73 x 2080: code; an atom meets at most 0.111 d atoms  [1 s]
+68 x 97 x 2761: code; an atom meets at most 0.102 d atoms  [1 s]
+63 x 103 x 486: code; an atom meets at most 0.117 d atoms  [0 s]
+
+ok     Mara's programs: near-perfect states                                    0 s
+(2, 2, 10, 12) max error 0.069350354121 predicted 0.069350354121
+(2, 2, 14, 20) max error 0.0290133127011 predicted 0.0290133127011
+(2, 2, 18, 28) max error 0.0160046435947 predicted 0.0160046435947
+(2, 2, 22, 36) max error 0.010153467047 predicted 0.010153467047
+(2, 2, 26, 44) max error 0.00701793390124 predicted 0.00701793390124
+(2, 2, 30, 52) max error 0.0051415414289 predicted 0.0051415414289
+(2, 2, 34, 60) max error 0.00392934145403 predicted 0.00392934145403
+(2, 2, 38, 68) max error 0.00310080878081 predicted 0.00310080878081
+(2, 2, 42, 76) max error 0.00250942808604 predicted 0.00250942808604
+(2, 2, 46, 84) max error 0.00207254888465 predicted 0.00207254888465
+(2, 2, 50, 92) max error 0.00174064997604 predicted 0.00174064997604
+(2, 2, 54, 100) max error 0.00148258335721 predicted 0.00148258335721
+(2, 2, 58, 108) max error 0.00127795762092 predicted 0.00127795762092
+(2, 2, 62, 116) max error 0.00111296760626 predicted 0.00111296760626
+(2, 2, 66, 124) max error 0.00097799616284 predicted 0.00097799616284
+(2, 2, 70, 132) max error 0.000866176565067 predicted 0.000866176565067
+(2, 2, 74, 140) max error 0.000772499553172 predicted 0.000772499553172
+(2, 2, 78, 148) max error 0.000693241276134 predicted 0.000693241276134
+(2, 2, 82, 156) max error 0.000625586762841 predicted 0.000625586762841
+(2, 2, 86, 164) max error 0.000567376092055 predicted 0.000567376092055
+(2, 2, 90, 172) max error 0.000516929594566 predicted 0.000516929594566
+(2, 2, 94, 180) max error 0.000472925160401 predicted 0.000472925160401
+(2, 2, 98, 188) max error 0.000434310624211 predicted 0.000434310624211
+(2, 2, 102, 196) max error 0.000400240216229 predicted 0.000400240216229
+(2, 2, 106, 204) max error 0.000370027809088 predicted 0.000370027809088
+(2, 2, 110, 212) max error 0.000343112071526 predicted 0.000343112071526
+(2, 2, 114, 220) max error 0.000319030184884 predicted 0.000319030184884
+(2, 2, 118, 228) max error 0.000297397799112 predicted 0.000297397799112
+(2, 2, 122, 236) max error 0.00027789359091 predicted 0.00027789359091
+(2, 2, 22, 28) max error 0.0529634161388 predicted 0.0529634161388
+(2, 2, 20, 28) max error 0.0290133127011 predicted 0.0290133127011
+(2, 2, 54, 88) max error 0.010153467047 predicted 0.010153467047
+(2, 2, 86, 152) max error 0.00380223754482 predicted 0.00380223754482
+(2, 2, 112, 204) max error 0.00170462534202 predicted 0.00170462534202
+34 four-party states checked on all seven cuts.
+4393 non-endpoint scaling identities checked.
+
+ok     zero spins                                                              1 s
+151 splittings checked, largest numerical D 1.0322238528664851e-27
+
+ok     the quarter                                                             1 s
+84 states, 420 cuts, largest difference 2.3609586508044345e-15
+720 integer identities checked exactly
+n = 10 scaled errors, u:v = 1:3
+[(1, 0.17889088), (1.5, 0.19498137), (2, 0.2120093), (3, 0.24410911), (4, 0.26968186), (10, 0.33357018), (inf, 0.38610039)]
+n = 100 scaled errors, u:v = 1:3
+[(1, 0.18657064), (1.5, 0.20091398), (2, 0.21597452), (3, 0.24452679), (4, 0.26769376), (10, 0.32704278), (inf, 0.37595398)]
+n = 1000 scaled errors, u:v = 1:3
+[(1, 0.18740633), (1.5, 0.20158055), (2, 0.21645232), (3, 0.24466302), (4, 0.26759656), (10, 0.32651537), (inf, 0.37509391)]
+
+ok     three spreads                                                           0 s
+flat None ratios [np.float64(1.0138564513324284), np.float64(1.0138564513324273), np.float64(1.013856451332428)] p 0.36219299526888005
+flat A ratios [np.float64(1.0000000000000002), np.float64(1.019788543318793), np.float64(1.019788543318793)] p 0.3462697036220166
+flat B ratios [np.float64(1.020543192682004), np.float64(1.0000000000000004), np.float64(1.0205431926820043)] p 0.3758444018879601
+flat C ratios [np.float64(1.0224523057987207), np.float64(1.02245230579872), np.float64(1.0)] p 0.365286165207678
+L 1 max log spread 0.013761328414169858 scaled 0.013761328414169858
+L 2 max log spread 0.0031980308990358936 scaled 0.012792123596143574
+L 3 max log spread 0.0014031214698741175 scaled 0.012628093228867057
+L 4 max log spread 0.0007857322739655197 scaled 0.012571716383448315
+L 5 max log spread 0.0005018319855710533 scaled 0.012545799639276331
+L 6 max log spread 0.00034810467072088125 scaled 0.012531768145951725
+24 states / 72 marginal ratios. Largest absolute error 3.774758283725532e-15
+
+ok   Theorem 3 (e): three rows, all tidy designs in fractions, large ones built (measured)    1 s
+1 spin(s): 19 tidy designs right (fractions); classes mod 18 without one: [] | sizes below the first design that are not proven one by one: []
+    3 spins, 3 x 14: right, but the tops leave no free rows
+3 spin(s): 8 tidy designs right (fractions); classes mod 12 without one: [] | sizes below the first design that are not proven one by one: []
+built and measured, with one or two blocks added: worst miss 3e-16
+all ok
+
+ok     the two growing blocks, for 400 values of j                             0 s
+one spin, + 18 columns | rows, columns and links right for all j from 4 to 203.5: True | largest |e| 6
+three spins, + 12 columns | rows, columns and links right for all j from 1.5 to 201: True | largest |e| 3
+
+ok   Theorem 3 (e): 3 x n into one spin, n = 3, 4, 5, 6, 7, 8, 9, 10, 11, 12   27 s
+3 x 3, one spin with 9 levels PROVEN equations 129 unknowns 150 start 0 smallest singular value 1.3e-01 |F| <= 2e-12 |JM-1| <= 4e-11 contraction 1e-07 | J_z marginals 2e-15 0 s
+3 x 4, one spin with 12 levels PROVEN equations 213 unknowns 272 start 0 smallest singular value 2.4e-01 |F| <= 2e-12 |JM-1| <= 7e-11 contraction 1e-07 | J_z marginals 2e-15 0 s
+3 x 5, one spin with 15 levels PROVEN equations 321 unknowns 430 start 0 smallest singular value 1.9e-01 |F| <= 3e-12 |JM-1| <= 1e-10 contraction 3e-07 | J_z marginals 2e-15 0 s
+3 x 6, one spin with 18 levels PROVEN equations 453 unknowns 624 start 0 smallest singular value 1.8e-01 |F| <= 4e-12 |JM-1| <= 3e-10 contraction 6e-07 | J_z marginals 3e-15 0 s
+3 x 7, one spin with 21 levels PROVEN equations 609 unknowns 854 start 0 smallest singular value 1.6e-01 |F| <= 5e-12 |JM-1| <= 5e-10 contraction 1e-06 | J_z marginals 3e-15 0 s
+3 x 8, one spin with 24 levels PROVEN equations 789 unknowns 1120 start 0 smallest singular value 1.5e-01 |F| <= 6e-12 |JM-1| <= 7e-10 contraction 2e-06 | J_z marginals 6e-15 1 s
+3 x 9, one spin with 27 levels PROVEN equations 993 unknowns 1422 start 0 smallest singular value 1.3e-01 |F| <= 8e-12 |JM-1| <= 1e-09 contraction 4e-06 | J_z marginals 6e-15 1 s
+3 x 10, one spin with 30 levels PROVEN equations 1221 unknowns 1760 start 0 smallest singular value 1.2e-01 |F| <= 9e-12 |JM-1| <= 2e-09 contraction 6e-06 | J_z marginals 1e-14 3 s
+3 x 11, one spin with 33 levels PROVEN equations 1473 unknowns 2134 start 0 smallest singular value 1.1e-01 |F| <= 1e-11 |JM-1| <= 3e-09 contraction 1e-05 | J_z marginals 5e-15 8 s
+3 x 12, one spin with 36 levels PROVEN equations 1749 unknowns 2544 start 0 smallest singular value 1.0e-01 |F| <= 1e-11 |JM-1| <= 4e-09 contraction 2e-05 | J_z marginals 1e-14 14 s
+
+ok   Theorem 3 (e): 3 x n into one spin, n = 13, 14                           55 s
+3 x 13, one spin with 39 levels PROVEN equations 2049 unknowns 2990 start 0 smallest singular value 9.8e-02 |F| <= 1e-11 |JM-1| <= 5e-09 contraction 2e-05 | J_z marginals 2e-14 19 s
+3 x 14, one spin with 42 levels PROVEN equations 2373 unknowns 3472 start 0 smallest singular value 8.8e-02 |F| <= 2e-11 |JM-1| <= 6e-09 contraction 3e-05 | J_z marginals 8e-14 36 s
+
+ok   Theorem 3 (e): 3 x n into one spin, n = 15, 16                          133 s
+3 x 15, one spin with 45 levels PROVEN equations 2721 unknowns 3990 start 0 smallest singular value 8.3e-02 |F| <= 2e-11 |JM-1| <= 9e-09 contraction 5e-05 | J_z marginals 4e-14 51 s
+3 x 16, one spin with 48 levels PROVEN equations 3093 unknowns 4544 start 0 smallest singular value 8.0e-02 |F| <= 2e-11 |JM-1| <= 1e-08 contraction 7e-05 | J_z marginals 5e-14 81 s
+
+ok   Theorem 3 (e): 3 x n into one spin, n = 17, 18                          268 s
+3 x 17, one spin with 51 levels PROVEN equations 3489 unknowns 5134 start 0 smallest singular value 7.5e-02 |F| <= 2e-11 |JM-1| <= 1e-08 contraction 9e-05 | J_z marginals 4e-14 111 s
+3 x 18, one spin with 54 levels PROVEN equations 3909 unknowns 5760 start 0 smallest singular value 6.8e-02 |F| <= 2e-11 |JM-1| <= 2e-08 contraction 1e-04 | J_z marginals 1e-14 156 s
+
+ok   Theorem 3 (e): 3 x n into one spin, n = 19                              214 s
+3 x 19, one spin with 57 levels PROVEN equations 4353 unknowns 6422 start 0 smallest singular value 6.9e-02 |F| <= 3e-11 |JM-1| <= 2e-08 contraction 2e-04 | J_z marginals 6e-14 213 s
+
+ok   Theorem 3 (e): 3 x n into one spin, n = 20                              281 s
+3 x 20, one spin with 60 levels PROVEN equations 4821 unknowns 7120 start 0 smallest singular value 6.2e-02 |F| <= 3e-11 |JM-1| <= 3e-08 contraction 2e-04 | J_z marginals 3e-14 280 s
+
+ok   Theorem 3 (e): 3 x N into three spins, N = 4, 5, 7, 8, 10, 11            15 s
+3 x 4, three spins with 4 levels PROVEN equations 213 unknowns 240 start 0 smallest singular value 3.1e-02 |F| <= 2e-12 |JM-1| <= 2e-10 contraction 1e-06 | J_z marginals 5e-16 0 s
+3 x 5, three spins with 5 levels PROVEN equations 321 unknowns 390 start 0 smallest singular value 1.3e-01 |F| <= 3e-12 |JM-1| <= 2e-10 contraction 5e-07 | J_z marginals 2e-15 0 s
+3 x 7, three spins with 7 levels PROVEN equations 609 unknowns 798 start 0 smallest singular value 1.5e-01 |F| <= 5e-12 |JM-1| <= 5e-10 contraction 2e-06 | J_z marginals 7e-16 1 s
+3 x 8, three spins with 8 levels PROVEN equations 789 unknowns 1056 start 0 smallest singular value 1.3e-01 |F| <= 6e-12 |JM-1| <= 8e-10 contraction 3e-06 | J_z marginals 1e-15 1 s
+3 x 10, three spins with 10 levels PROVEN equations 1221 unknowns 1680 start 0 smallest singular value 1.1e-01 |F| <= 9e-12 |JM-1| <= 2e-09 contraction 8e-06 | J_z marginals 4e-15 4 s
+3 x 11, three spins with 11 levels PROVEN equations 1473 unknowns 2046 start 0 smallest singular value 1.1e-01 |F| <= 1e-11 |JM-1| <= 3e-09 contraction 1e-05 | J_z marginals 1e-15 8 s
+
+ok   Theorem 3 (e): 3 x N into three spins, N = 13, 14                        61 s
+3 x 13, three spins with 13 levels PROVEN equations 2049 unknowns 2886 start 0 smallest singular value 9.3e-02 |F| <= 1e-11 |JM-1| <= 5e-09 contraction 3e-05 | J_z marginals 4e-15 24 s
+3 x 14, three spins with 14 levels PROVEN equations 2373 unknowns 3360 start 0 smallest singular value 8.0e-02 |F| <= 2e-11 |JM-1| <= 7e-09 contraction 4e-05 | J_z marginals 7e-15 37 s
+
+ok   Theorem 3 (g): 2 x 2 x m x (2m-1), m = 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20   30 s
+2 x 2 x 5 x 9 PROVEN equations 84 unknowns 100 start 9 |F| <= 2e-12 |JM-1| <= 3e-11 contraction 7e-08 | all conditions measured: 2e-14 1 s
+2 x 2 x 6 x 11 PROVEN equations 120 unknowns 144 start 0 |F| <= 2e-12 |JM-1| <= 5e-11 contraction 2e-07 | all conditions measured: 4e-16 0 s
+2 x 2 x 7 x 13 PROVEN equations 163 unknowns 196 start 0 |F| <= 3e-12 |JM-1| <= 1e-10 contraction 5e-07 | all conditions measured: 4e-16 0 s
+2 x 2 x 8 x 15 PROVEN equations 213 unknowns 256 start 0 |F| <= 3e-12 |JM-1| <= 1e-10 contraction 7e-07 | all conditions measured: 4e-16 0 s
+2 x 2 x 9 x 17 PROVEN equations 270 unknowns 324 start 0 |F| <= 4e-12 |JM-1| <= 3e-10 contraction 2e-06 | all conditions measured: 4e-16 0 s
+2 x 2 x 10 x 19 PROVEN equations 334 unknowns 400 start 0 |F| <= 4e-12 |JM-1| <= 4e-10 contraction 3e-06 | all conditions measured: 2e-16 0 s
+2 x 2 x 11 x 21 PROVEN equations 405 unknowns 484 start 0 |F| <= 5e-12 |JM-1| <= 6e-10 contraction 5e-06 | all conditions measured: 2e-16 0 s
+2 x 2 x 12 x 23 PROVEN equations 483 unknowns 576 start 0 |F| <= 6e-12 |JM-1| <= 8e-10 contraction 8e-06 | all conditions measured: 5e-16 1 s
+2 x 2 x 13 x 25 PROVEN equations 568 unknowns 676 start 0 |F| <= 6e-12 |JM-1| <= 1e-09 contraction 2e-05 | all conditions measured: 4e-16 1 s
+2 x 2 x 14 x 27 PROVEN equations 660 unknowns 784 start 0 |F| <= 7e-12 |JM-1| <= 2e-09 contraction 2e-05 | all conditions measured: 7e-16 2 s
+2 x 2 x 15 x 29 PROVEN equations 759 unknowns 900 start 0 |F| <= 8e-12 |JM-1| <= 2e-09 contraction 4e-05 | all conditions measured: 4e-16 1 s
+2 x 2 x 16 x 31 PROVEN equations 865 unknowns 1024 start 0 |F| <= 9e-12 |JM-1| <= 3e-09 contraction 5e-05 | all conditions measured: 1e-15 6 s
+2 x 2 x 17 x 33 PROVEN equations 978 unknowns 1156 start 0 |F| <= 1e-11 |JM-1| <= 4e-09 contraction 8e-05 | all conditions measured: 4e-16 3 s
+2 x 2 x 18 x 35 PROVEN equations 1098 unknowns 1296 start 0 |F| <= 1e-11 |JM-1| <= 5e-09 contraction 1e-04 | all conditions measured: 7e-15 4 s
+2 x 2 x 19 x 37 PROVEN equations 1225 unknowns 1444 start 0 |F| <= 1e-11 |JM-1| <= 6e-09 contraction 2e-04 | all conditions measured: 7e-16 4 s
+2 x 2 x 20 x 39 PROVEN equations 1359 unknowns 1600 start 0 |F| <= 1e-11 |JM-1| <= 8e-09 contraction 2e-04 | all conditions measured: 6e-16 6 s
+
+ok   Theorem 3 (g): 2 x 2 x m x (2m-1), m = 21, 22, 23, 24, 25                71 s
+2 x 2 x 21 x 41 PROVEN equations 1500 unknowns 1764 start 0 |F| <= 1e-11 |JM-1| <= 1e-08 contraction 3e-04 | all conditions measured: 7e-16 9 s
+2 x 2 x 22 x 43 PROVEN equations 1648 unknowns 1936 start 0 |F| <= 2e-11 |JM-1| <= 1e-08 contraction 4e-04 | all conditions measured: 4e-16 10 s
+2 x 2 x 23 x 45 PROVEN equations 1803 unknowns 2116 start 0 |F| <= 2e-11 |JM-1| <= 2e-08 contraction 6e-04 | all conditions measured: 7e-16 13 s
+2 x 2 x 24 x 47 PROVEN equations 1965 unknowns 2304 start 0 |F| <= 2e-11 |JM-1| <= 2e-08 contraction 7e-04 | all conditions measured: 7e-16 15 s
+2 x 2 x 25 x 49 PROVEN equations 2134 unknowns 2500 start 0 |F| <= 2e-11 |JM-1| <= 2e-08 contraction 1e-03 | all conditions measured: 9e-16 23 s
+
+ok   Theorem 3 (g): 2 x 2 x m x (2m-1), m = 26, 27, 28, 29                   139 s
+2 x 2 x 26 x 51 PROVEN equations 2310 unknowns 2704 start 0 |F| <= 2e-11 |JM-1| <= 3e-08 contraction 1e-03 | all conditions measured: 7e-16 25 s
+2 x 2 x 27 x 53 PROVEN equations 2493 unknowns 2916 start 0 |F| <= 2e-11 |JM-1| <= 3e-08 contraction 2e-03 | all conditions measured: 2e-14 31 s
+2 x 2 x 28 x 55 PROVEN equations 2683 unknowns 3136 start 0 |F| <= 2e-11 |JM-1| <= 4e-08 contraction 2e-03 | all conditions measured: 1e-14 32 s
+2 x 2 x 29 x 57 PROVEN equations 2880 unknowns 3364 start 0 |F| <= 2e-11 |JM-1| <= 5e-08 contraction 3e-03 | all conditions measured: 1e-15 51 s
+
+ok   Theorem 3 (g): 2 x 2 x m x (2m-1), m = 30, 31, 32                       199 s
+2 x 2 x 30 x 59 PROVEN equations 3084 unknowns 3600 start 0 |F| <= 3e-11 |JM-1| <= 6e-08 contraction 4e-03 | all conditions measured: 1e-15 48 s
+2 x 2 x 31 x 61 PROVEN equations 3295 unknowns 3844 start 0 |F| <= 3e-11 |JM-1| <= 6e-08 contraction 4e-03 | all conditions measured: 1e-15 65 s
+2 x 2 x 32 x 63 PROVEN equations 3513 unknowns 4096 start 0 |F| <= 3e-11 |JM-1| <= 8e-08 contraction 6e-03 | all conditions measured: 1e-15 85 s
+
+ok   Theorem 3 (g): 2 x 2 x m x (2m-1), m = 33, 34                           179 s
+2 x 2 x 33 x 65 PROVEN equations 3738 unknowns 4356 start 0 |F| <= 3e-11 |JM-1| <= 9e-08 contraction 7e-03 | all conditions measured: 1e-15 84 s
+2 x 2 x 34 x 67 PROVEN equations 3970 unknowns 4624 start 0 |F| <= 3e-11 |JM-1| <= 1e-07 contraction 8e-03 | all conditions measured: 1e-15 95 s
+
+ok   Theorem 3 (g): 2 x 2 x m x (2m-1), m = 35, 36                           274 s
+2 x 2 x 35 x 69 PROVEN equations 4209 unknowns 4900 start 0 |F| <= 3e-11 |JM-1| <= 1e-07 contraction 1e-02 | all conditions measured: 9e-16 137 s
+2 x 2 x 36 x 71 PROVEN equations 4455 unknowns 5184 start 0 |F| <= 4e-11 |JM-1| <= 1e-07 contraction 1e-02 | all conditions measured: 1e-15 137 s
+
+ok   Theorem 3 (g): 2 x 2 x m x (2m-1), m = 37, 38                           676 s
+2 x 2 x 37 x 73 PROVEN equations 4708 unknowns 5476 start 0 |F| <= 4e-11 |JM-1| <= 1e-07 contraction 1e-02 | all conditions measured: 9e-16 575 s
+2 x 2 x 38 x 75 PROVEN equations 4968 unknowns 5776 start 0 |F| <= 4e-11 |JM-1| <= 2e-07 contraction 2e-02 | all conditions measured: 1e-15 100 s
+
+ok   Theorem 3 (g): 2 x 2 x m x (2m-1), m = 39, 40                           445 s
+2 x 2 x 39 x 77 PROVEN equations 5235 unknowns 6084 start 0 |F| <= 4e-11 |JM-1| <= 2e-07 contraction 2e-02 | all conditions measured: 8e-16 193 s
+2 x 2 x 40 x 79 PROVEN equations 5509 unknowns 6400 start 0 |F| <= 4e-11 |JM-1| <= 2e-07 contraction 2e-02 | all conditions measured: 1e-15 251 s
+
+ok   Theorem 3 (g): 2 x 2 x 6 x 9, 6 x 10 and 9 x 15, with slack               4 s
+2 x 2 x 6 x 9 PROVEN (3 spins with 4 levels) equations 120 dependent 5 start 0 | contraction 2.9e-04, |y* - y0| <= 2e-08 | slack: smallest singular value 3.32e-03, error <= 5e-07 | all conditions measured: 9e-11 0 s
+2 x 2 x 6 x 10 PROVEN (2 spins with 6 levels) equations 120 dependent 2 start 0 | contraction 9.8e-04, |y* - y0| <= 4e-08 | slack: smallest singular value 4.31e-04, error <= 4e-07 | all conditions measured: 2e-10 0 s
+2 x 2 x 9 x 15 PROVEN (3 spins with 6 levels) equations 270 dependent 5 start 0 | contraction 8.4e-03, |y* - y0| <= 1e-07 | slack: smallest singular value 3.65e-04, error <= 2e-06 | all conditions measured: 2e-10 3 s
+
+ok     the same for m = 5 ... 12 with a second program, integers only         36 s
+2 x 2 x 5 x 9 PROVEN conditions 128 unknowns 180 start 39 smallest singular value 1.2e-01 |F0| 1.0e-08 |JM-1| 1.2e-07 |M| 17 contraction 1.0e-03 3 s
+2 x 2 x 6 x 11 PROVEN conditions 185 unknowns 264 start 0 smallest singular value 8.3e-02 |F0| 1.3e-08 |JM-1| 1.7e-07 |M| 22 contraction 2.9e-03 0 s
+2 x 2 x 7 x 13 PROVEN conditions 253 unknowns 364 start 0 smallest singular value 7.9e-02 |F0| 1.4e-08 |JM-1| 2.2e-07 |M| 25 contraction 5.0e-03 0 s
+2 x 2 x 8 x 15 PROVEN conditions 332 unknowns 480 start 0 smallest singular value 6.4e-02 |F0| 1.6e-08 |JM-1| 2.9e-07 |M| 31 contraction 1.0e-02 0 s
+2 x 2 x 9 x 17 PROVEN conditions 422 unknowns 612 start 0 smallest singular value 8.5e-02 |F0| 1.7e-08 |JM-1| 3.7e-07 |M| 33 contraction 1.5e-02 1 s
+2 x 2 x 10 x 19 PROVEN conditions 523 unknowns 760 start 0 smallest singular value 6.1e-02 |F0| 2.1e-08 |JM-1| 4.5e-07 |M| 41 contraction 3.3e-02 6 s
+2 x 2 x 11 x 21 PROVEN conditions 635 unknowns 924 start 0 smallest singular value 5.6e-02 |F0| 2.3e-08 |JM-1| 5.4e-07 |M| 46 contraction 5.1e-02 11 s
+2 x 2 x 12 x 23 PROVEN conditions 758 unknowns 1104 start 0 smallest singular value 5.2e-02 |F0| 2.5e-08 |JM-1| 6.5e-07 |M| 53 contraction 8.6e-02 14 s
+
+ok   code 7-11-16                                                            282 s
+2 7 11 16 PROVEN tries 0, 0 s + 281 s conditions 1696 unknowns 4928 smallest singular value 7.9e-02 contraction 5.8e-02
+
+ok   code 8-9-17                                                             381 s
+2 8 9 17 PROVEN tries 0, 0 s + 380 s conditions 1728 unknowns 4896 smallest singular value 7.6e-02 contraction 6.0e-02
+
+ok   code 7-11-15                                                            198 s
+2 7 11 15 PROVEN tries 0, 0 s + 197 s conditions 1572 unknowns 4620 smallest singular value 8.7e-02 contraction 4.8e-02
+
+ok   code 7-9-16                                                             299 s
+2 7 9 16 PROVEN tries 0, 0 s + 298 s conditions 1536 unknowns 4032 smallest singular value 8.0e-02 contraction 4.9e-02
+
+ok   code 7-9-15                                                             124 s
+2 7 9 15 PROVEN tries 0, 0 s + 124 s conditions 1412 unknowns 3780 smallest singular value 8.9e-02 contraction 4.0e-02
+
+ok   code 6-11-14                                                            123 s
+2 6 11 14 PROVEN tries 0, 0 s + 123 s conditions 1404 unknowns 3696 smallest singular value 9.4e-02 contraction 3.9e-02
+
+ok   code 7-9-14                                                              96 s
+2 7 9 14 PROVEN tries 0, 0 s + 96 s conditions 1296 unknowns 3528 smallest singular value 9.6e-02 contraction 3.2e-02
+
+ok   code 6-11-13                                                             91 s
+2 6 11 13 PROVEN tries 0, 0 s + 91 s conditions 1296 unknowns 3432 smallest singular value 9.9e-02 contraction 3.3e-02
+
+ok   code 7-8-15                                                             114 s
+2 7 8 15 PROVEN tries 0, 0 s + 114 s conditions 1344 unknowns 3360 smallest singular value 8.6e-02 contraction 3.6e-02
+
+ok   code 7-9-13                                                              75 s
+2 7 9 13 PROVEN tries 0, 0 s + 74 s conditions 1188 unknowns 3276 smallest singular value 1.1e-01 contraction 2.6e-02
+
+ok   code 6-9-14                                                              73 s
+2 6 9 14 PROVEN tries 0, 0 s + 73 s conditions 1244 unknowns 3024 smallest singular value 9.3e-02 contraction 3.2e-02
+
+ok   code 7-8-13                                                              55 s
+2 7 8 13 PROVEN tries 0, 0 s + 55 s conditions 1120 unknowns 2912 smallest singular value 1.1e-01 contraction 2.3e-02
+
+ok   code 6-9-13                                                              55 s
+2 6 9 13 PROVEN tries 0, 0 s + 55 s conditions 1136 unknowns 2808 smallest singular value 1.0e-01 contraction 2.5e-02
+
+ok   code 5-11-12                                                             71 s
+2 5 11 12 PROVEN tries 0, 0 s + 70 s conditions 1152 unknowns 2640 smallest singular value 1.1e-01 contraction 2.8e-02
+
+ok   code 5-10-11                                                             26 s
+2 5 10 11 PROVEN tries 0, 0 s + 26 s conditions 976 unknowns 2200 smallest singular value 1.2e-01 contraction 1.9e-02
+
+ok   code 6-7-13                                                              28 s
+2 6 7 13 PROVEN tries 0, 0 s + 28 s conditions 1008 unknowns 2184 smallest singular value 1.0e-01 contraction 2.1e-02
+
+ok   code 4-11-12                                                             31 s
+2 4 11 12 PROVEN tries 0, 0 s + 31 s conditions 1116 unknowns 2112 smallest singular value 8.7e-02 contraction 3.4e-02
+
+ok   code 5-9-11                                                              18 s
+2 5 9 11 PROVEN tries 0, 0 s + 18 s conditions 900 unknowns 1980 smallest singular value 1.2e-01 contraction 1.7e-02
+
+ok   code 6-7-11                                                              14 s
+2 6 7 11 PROVEN tries 0, 0 s + 14 s conditions 816 unknowns 1848 smallest singular value 1.3e-01 contraction 1.3e-02
+
+ok   code 5-9-10                                                              13 s
+2 5 9 10 PROVEN tries 0, 0 s + 13 s conditions 816 unknowns 1800 smallest singular value 1.3e-01 contraction 1.3e-02
+
+ok   code 4-10-11                                                             17 s
+2 4 10 11 PROVEN tries 0, 0 s + 17 s conditions 940 unknowns 1760 smallest singular value 9.8e-02 contraction 2.2e-02
+
+ok   code 5-8-11                                                              15 s
+2 5 8 11 PROVEN tries 0, 0 s + 15 s conditions 832 unknowns 1760 smallest singular value 1.2e-01 contraction 1.4e-02
+
+ok   code 5-7-12                                                              11 s
+2 5 7 12 PROVEN tries 0, 0 s + 11 s conditions 864 unknowns 1680 smallest singular value 1.0e-01 contraction 1.8e-02
+
+ok   code 6-7-10                                                              10 s
+2 6 7 10 PROVEN tries 0, 0 s + 10 s conditions 732 unknowns 1680 smallest singular value 1.4e-01 contraction 9.2e-03
+
+ok   code 3-11-12                                                             22 s
+2 3 11 12 PROVEN tries 0, 0 s + 22 s conditions 1088 unknowns 1584 smallest singular value 5.4e-02 contraction 7.0e-02
+
+ok   code 4-9-11                                                              10 s
+2 4 9 11 PROVEN tries 0, 0 s + 10 s conditions 864 unknowns 1584 smallest singular value 1.0e-01 contraction 1.9e-02
+
+ok   code 5-7-11                                                               9 s
+2 5 7 11 PROVEN tries 0, 0 s + 9 s conditions 772 unknowns 1540 smallest singular value 1.1e-01 contraction 1.3e-02
+
+ok   code 6-7-9                                                                6 s
+2 6 7 9 PROVEN tries 0, 0 s + 6 s conditions 656 unknowns 1512 smallest singular value 1.7e-01 contraction 6.6e-03
+
+ok   code 4-9-10                                                               9 s
+2 4 9 10 PROVEN tries 0, 0 s + 9 s conditions 780 unknowns 1440 smallest singular value 1.1e-01 contraction 1.4e-02
+
+ok   code 5-8-9                                                                5 s
+2 5 8 9 PROVEN tries 0, 0 s + 5 s conditions 672 unknowns 1440 smallest singular value 1.5e-01 contraction 8.5e-03
+
+ok   code 4-8-11                                                               8 s
+2 4 8 11 PROVEN tries 0, 0 s + 8 s conditions 796 unknowns 1408 smallest singular value 9.3e-02 contraction 1.6e-02
+
+ok   code 5-7-10                                                               5 s
+2 5 7 10 PROVEN tries 0, 0 s + 5 s conditions 688 unknowns 1400 smallest singular value 1.4e-01 contraction 9.5e-03
+
+ok   code 4-7-12                                                               9 s
+2 4 7 12 PROVEN tries 0, 0 s + 8 s conditions 828 unknowns 1344 smallest singular value 6.4e-02 contraction 2.9e-02
+
+ok   code 3-10-11                                                              9 s
+2 3 10 11 PROVEN tries 0, 0 s + 9 s conditions 912 unknowns 1320 smallest singular value 6.0e-02 contraction 4.9e-02
+
+ok   code 5-6-11                                                               6 s
+2 5 6 11 PROVEN tries 0, 0 s + 6 s conditions 720 unknowns 1320 smallest singular value 1.1e-01 contraction 1.3e-02
+
+ok   code 5-7-9                                                                4 s
+2 5 7 9 PROVEN tries 0, 0 s + 4 s conditions 612 unknowns 1260 smallest singular value 1.6e-01 contraction 7.4e-03
+
+ok   code 4-7-11                                                               6 s
+2 4 7 11 PROVEN tries 0, 0 s + 5 s conditions 736 unknowns 1232 smallest singular value 9.5e-02 contraction 1.8e-02
+
+ok   code 3-9-11                                                               8 s
+2 3 9 11 PROVEN tries 0, 0 s + 8 s conditions 836 unknowns 1188 smallest singular value 4.1e-02 contraction 5.0e-02
+
+ok   code 4-8-9                                                                4 s
+2 4 8 9 PROVEN tries 0, 0 s + 4 s conditions 636 unknowns 1152 smallest singular value 1.2e-01 contraction 9.8e-03
+
+ok   code 4-7-10                                                               4 s
+2 4 7 10 PROVEN tries 0, 0 s + 4 s conditions 652 unknowns 1120 smallest singular value 9.9e-02 contraction 1.1e-02
+
+ok   code 5-7-8                                                                2 s
+2 5 7 8 PROVEN tries 0, 0 s + 2 s conditions 544 unknowns 1120 smallest singular value 1.7e-01 contraction 5.3e-03
+
+ok   code 3-9-10                                                               5 s
+2 3 9 10 PROVEN tries 0, 0 s + 5 s conditions 752 unknowns 1080 smallest singular value 6.6e-02 contraction 3.4e-02
+
+ok   code 5-6-9                                                                3 s
+2 5 6 9 PROVEN tries 0, 0 s + 2 s conditions 560 unknowns 1080 smallest singular value 1.4e-01 contraction 6.3e-03
+
+ok   code 4-7-9                                                                2 s
+2 4 7 9 PROVEN tries 0, 0 s + 2 s conditions 576 unknowns 1008 smallest singular value 1.2e-01 contraction 8.0e-03
+
+ok   code 4-7-8                                                                2 s
+2 4 7 8 PROVEN tries 0, 0 s + 2 s conditions 508 unknowns 896 smallest singular value 1.5e-01 contraction 6.3e-03
+
+ok   code 3-8-9                                                                3 s
+2 3 8 9 PROVEN tries 0, 0 s + 3 s conditions 608 unknowns 864 smallest singular value 6.0e-02 contraction 2.3e-02
+
+ok   code 4-6-9                                                                2 s
+2 4 6 9 PROVEN tries 0, 0 s + 2 s conditions 524 unknowns 864 smallest singular value 1.1e-01 contraction 8.1e-03
+
+ok   code 3-7-8                                                                1 s
+2 3 7 8 PROVEN tries 0, 0 s + 1 s conditions 480 unknowns 672 smallest singular value 6.4e-02 contraction 1.4e-02
+
+ok   code 4-5-8                                                                1 s
+2 4 5 8 PROVEN tries 0, 0 s + 1 s conditions 412 unknowns 640 smallest singular value 1.1e-01 contraction 5.6e-03
+
+ok   Proposition 21: two and three copies, every step in exact algebra         9 s
+ok   sum rho = 1, all rho > 0, T_zz = 0, (C), exact for m = 3..43 (rational functions of bounded degree, so for every m)
+ok   one of the two is a perfect square, exact
+ok   the other = 1 + T R^2 - (1+S)^2, and R = G C + r0, 1 + S = E - 2 T h C, exact
+ok   sum G = (3m+2)/4, sum H = -m/2, G0 = 21/16 (odd), sum H/a^2 = 0 (even), H < 0 beyond a = 1, exact
+ok   odd: P = 9 (m^2 - T) q / (1024 m^2 (m-1)^2 (m+1)^2 (m+3)^2)
+ok   odd: q falls on [0, m^2] and q(m^2) > 0 for m >= 3
+ok   even: P = 9 T (m^2 - T) c / (...)^2, c a cubic in T
+ok   even: c > 0 on [2, m^2] for m >= 6 (T = (2 + m^2 y)/(1+y), all coefficients positive)
+ok   the smallest value on the line
+ok   T >= m^2: the bounds for A and B, for every m >= 41
+ok   m = 3 ... 40 directly: f has the sign of T (real zeros counted exactly)
+ok   m = 3: T (4 - T)^2 f = (73 T^2 - 306 T + 441) / 16
+
+ok     the zones at the edge, m = 3 ... 3000 (measured)                        1 s
+even 0<T<1: G1^2 - 2 H1 - H1^2                       smallest 4.64160 at m = 4
+even 1<T<2: G1 - H1 - X(2) - Z(2)                    smallest 1.53571 at m = 4
+even H1 > 0                                          smallest 0.00075 at m = 3000
+even T<0: one change of sign (1 = yes)               smallest 1.00000 at m = 4
+even T<0: sum of D_a                                 smallest 3.31055 at m = 4
+even T>m^2: Gamma^2 - 2 S* - S*^2/m^2, over m^2      smallest 0.01945 at m = 4
+odd  T<0: one change of sign (1 = yes)               smallest 1.00000 at m = 3
+odd  T<0: sum of D_a                                 smallest 1.13672 at m = 3
+odd  T>m^2: Gamma^2 - 2 S* - S*^2/m^2, over m^2      smallest 0.15028 at m = 3
+m 4 G1 2.2812 H1 0.25000 (m H1 1.0000)
+m 6 G1 2.3728 H1 0.21652 (m H1 1.2991)
+m 8 G1 2.4221 H1 0.18464 (m H1 1.4771)
+m 40 G1 2.5732 H1 0.05128 (m H1 2.0512)
+m 42 G1 2.5755 H1 0.04905 (m H1 2.0599)
+m 3000 G1 2.6243 H1 0.00075 (m H1 2.2471)
+
+ok     states straight from the formula, m = 3 ... 10 (measured)               0 s
+m   3  the m-1 equations hold up to 7e-11  tr_B J 2e-10  tr_C Jz 2e-16   2x2x6x10: worst of AB, AC, AD 4e-11  2x2x9x15: worst of AB, AC, AD 4e-11
+m   4  the m-1 equations hold up to 3e-11  tr_B J 7e-11  tr_C Jz 9e-16   2x2x8x14: worst of AB, AC, AD 1e-11  2x2x12x21: worst of AB, AC, AD 1e-11
+m   5  the m-1 equations hold up to 9e-11  tr_B J 2e-10  tr_C Jz 1e-15   2x2x10x18: worst of AB, AC, AD 2e-11  2x2x15x27: worst of AB, AC, AD 2e-11
+m   6  the m-1 equations hold up to 3e-11  tr_B J 4e-11  tr_C Jz 5e-15   2x2x12x22: worst of AB, AC, AD 4e-12  2x2x18x33: worst of AB, AC, AD 4e-12
+m   7  the m-1 equations hold up to 4e-11  tr_B J 7e-11  tr_C Jz 8e-15   2x2x14x26: worst of AB, AC, AD 6e-12  2x2x21x39: worst of AB, AC, AD 6e-12
+m   8  the m-1 equations hold up to 4e-11  tr_B J 1e-10  tr_C Jz 3e-15   2x2x16x30: worst of AB, AC, AD 7e-12  2x2x24x45: worst of AB, AC, AD 7e-12
+m   9  the m-1 equations hold up to 5e-11  tr_B J 9e-11  tr_C Jz 1e-14   2x2x18x34: worst of AB, AC, AD 5e-12  2x2x27x51: worst of AB, AC, AD 5e-12
+m  10  the m-1 equations hold up to 5e-11  tr_B J 9e-11  tr_C Jz 2e-14   2x2x20x38: worst of AB, AC, AD 5e-12  2x2x30x57: worst of AB, AC, AD 5e-12
+
+ok   Section 3: what the linear program sees, in fractions                     4 s
+size            smallest weight   smallest shadow   verdict
+2x2x2x2                   0              -1/2      impossible, seen at ABCD
+2x2x2x3                   0              -1/6      impossible, seen at ABCD
+2x2x3x3                   0              -1/6      impossible, seen at ABCD
+2x2x2x5                   0                 0      test says maybe
+2x2x2x6                   0                 0      test says maybe
+2x2x3x9                   0                 0      test says maybe
+2x2x2x7                   0                 0      test says maybe
+2x2x3x10                  0                 0      test says maybe
+2x2x3x11                  0                 0      test says maybe
+2x2x3x5                   0                 0      test says maybe
+2x2x3x7                   0                 0      test says maybe
+2x2x2x4                   0                 0      test says maybe
+2x2x3x4                   0                 0      test says maybe
+all sizes 2 x b x c x d with b <= 8, c <= 12, d <= 2bc that the test rules out: [(2, 2, 2), (2, 2, 3), (2, 3, 3)]
+seven qubits: weight, shadow = (Fraction(0, 1), Fraction(0, 1)) (known: the test says maybe, still impossible)
+a few others with a negative number: [((2, 2, 2, 2), '-1/2'), ((2, 2, 2, 3), '-1/6'), ((2, 2, 3, 3), '-1/6')]
+
+ok     why 2235 is a hole: the spin 2 from random starts (measured)            9 s
+5 levels, twelve random starts:
+  start  0: balanced to 7e-16, packs off by 5e-16  needed 3/16, nearest there 0.2083
+  start  1: balanced to 1e-15, packs off by 6e-16  needed 3/16, nearest there 0.2083
+  start  2: balanced to 4e-16, packs off by 5e-16  needed 3/16, nearest there 0.2083
+  start  3: balanced to 7e-16, packs off by 4e-16  needed 3/16, nearest there 0.2083
+  start  4: balanced to 7e-16, packs off by 6e-16  needed 3/16, nearest there 0.2083
+  start  5: balanced to 1e-15, packs off by 5e-16  needed 3/16, nearest there 0.2083
+  start  6: balanced to 9e-16, packs off by 5e-16  needed 3/16, nearest there 0.2083
+  start  7: balanced to 6e-16, packs off by 7e-16  needed 3/16, nearest there 0.2083
+  start  8: balanced to 8e-16, packs off by 7e-16  needed 3/16, nearest there 0.2083
+  start  9: balanced to 1e-15, packs off by 4e-16  needed 3/16, nearest there 0.2083
+  start 10: balanced to 1e-15, packs off by 6e-16  needed 3/16, nearest there 0.2083
+  start 11: balanced to 7e-16, packs off by 5e-16  needed 3/16, nearest there 0.2083
+8 levels, three random starts (there the shadow may have freedom):
+  balanced to 3e-15, needed 0.0000, how often there: 0
+  balanced to 4e-15, needed 0.0000, how often there: 0
+  balanced to 5e-15, needed 0.0000, how often there: 0
+two qubits, c to 199: allowed exactly when d is 2c plus or minus a divisor of 2c: True []
+and then the mirror 4c - d is at least c: True
+(2, 2, 2, 4) perfect to 0e+00
+(2, 2, 3, 4) perfect to 2e-16
+(2, 2, 3, 6) perfect to 2e-16
+(2, 2, 3, 8) perfect to 1e-16
+
+ok   Proposition 10, only one way: Mara's program                              1 s
+300 frame reconstructions and 300 complements passed, max deviation 7.035717057462848e-13
+
+ok     Lucy's test of it (measured)                                            9 s
+2x2x3x4: 60 states from random starts, same shape every time, off by at most 7e-14
+2x2x4x4: 60 states from random starts, same shape every time, off by at most 1e-14
+2x2x2x4: first number between 1.521 and 1.996, so many different ones
+2x2x3x8: 12 states, the same shape behind them, off by at most 2e-13
+2x2x4x12: 12 states, the same shape behind them, off by at most 2e-15
+one rotation carries 0.25: smallest remainder found 0.00000, Mara says 0.00000
+one rotation carries 0.30: smallest remainder found 0.11547, Mara says 0.11547
+one rotation carries 0.40: smallest remainder found 0.34641, Mara says 0.34641
+one rotation carries 0.60: smallest remainder found 0.80829, Mara says 0.80829
+one rotation carries 0.80: smallest remainder found 1.27017, Mara says 1.27017
+failed starts {(2, 2, 4, 4): 2, (2, 2, 4, 12): 1}
+
+ok   Proposition 13: 2235 stays 3/10 away, exact (Claude, short proof)         7 s
+   0 s  (1) dimension of the space of functions, from characters: 199
+   6 s  (2) 76 families of operators W, all their rules hold; rank of the products at the 200 points: 199
+   6 s  (3) the identity holds at these points, exactly
+   6 s  (4) the matrices S, of sizes 4 3 7 4 5 3 6 4 4 3 5 2, are positive definite  (140 numbers)
+   6 s  (5) the splitting with the symmetry of a cube is unitary and has D = 3/10
+   6 s  PROVEN: D >= 3/10 for every splitting of the spin 5/2 on C^2 x C^3, and 3/10 is reached.
+
+ok     the same with five copies (Claude)                                     76 s
+   0 s  (1) independent functions, from characters: 1124
+   1 s      matrices S_J of sizes [15, 19, 20, 19, 14, 6, 4] with 846 numbers; coefficients of the polynomials y_a up to 121
+  66 s  (2) rank of even functions at the 593 points: 593, of odd ones: 531, together 1124
+  76 s  (3) 554 equations solved exactly; common denominator with about 1585 digits
+  76 s      the other 39 equations hold, exactly
+  76 s      every S_J is positive definite: least eigenvalue above 1.2e-04, largest entry 90, largest correction 4.6e-10
+  76 s      D at the splitting with the symmetry of a cube: 3/10
+  76 s  PROVEN: D >= 3/10 for every splitting of the spin 5/2 on C^2 x C^3, and 3/10 is reached.
+
+ok     Lucy: the dimension 199 counted her own way, the matrices S positive    1 s
+(1) my count of the dimension: 199   (rational irreps used: 37, with both invariants: 16)
+(4) my exact LDL of the 12 matrices S: all pivots positive: True, smallest pivot 0.000685
+
+ok   Theorem 3 (b), b = 10 ... 14 again, by Claude from the text              12 s
+72 kinds of pieces; largest 12
+  edge 2d         1  4.5.10
+  halves          1  6.7.8
+  two copies      6  4.6.8 4.6.10 5.6.8 5.6.10 5.6.12 6.7.12
+  two equal      24  4.4.5 4.4.6 4.4.7 4.5.5 4.6.6 4.7.7 5.5.5 5.5.6 5.5.7 5.5.8 5.5.9 5.5.10 5.5.11 5.5.12 5.6.6 5.7.7 6.6.6 6.6.7 6.6.8 6.6.9 6.6.10 6.6.11 6.6.12 6.7.7
+  whole numbers  20  4.5.6 4.5.7 4.5.8 4.5.9 4.6.7 4.6.9 4.7.8 4.7.9 4.7.10 5.6.7 5.6.9 5.6.11 5.7.8 5.7.9 5.7.10 5.7.11 5.7.12 6.7.9 6.7.10 6.7.11
+101110 sizes: always an n, always pieces from the list, 72 kinds really occur; the weights are positive, the least one is 0.246/n
+
+ok   Proposition 21: every line, by Claude (with the corrected constant)      14 s
+odd m
+  G_a = G(a^2), H_a = -2 a^2 h(a^2) with G of degree 2 and h of degree 1; G_0 = 21/16                          ok
+  all rho > 0 (g falls in |nu| and g(m) > 0), sum rho = 1, 2 <u|M|u> = Tr M                                    ok
+  G_a > 0; H_a < 0 (h falls and is > 0 at a = m-1); gamma = (3m+2)/4; sum H_a = -m/2                           ok
+  0 < T < m^2: G^2 - 4 T h^2 - (G E + 2 T h r)^2 = 9 (m^2 - T) p / (1024 m^2 (m-1)^2 (m+1)^2 (m+3)^2)          ok
+     p falls on [0, m^2] and p(m^2) = 128 m^5 + 1856 m^4 + 1280 m^3 - 18624 m^2 + 4704 m + 7056 > 0            ok
+  T >= m^2: S* <= m (1 + ln(2m)/4)                                                                             ok
+     gamma^2 - 2 S* - S*^2/m^2 > 0, because 1 + ln(2m)/4 <= m/8 from m = 41 on                                 ok
+  T < 0: D_a convex in a^2, > 0 at a = 0, < 0 at a = m-1; sum D_a = 47 m/64 - 273/256 > 0                      ok
+even m
+  all rho > 0, sum rho = 1, 2 <u|M|u> = Tr M                                                                   ok
+  gamma = (3m+2)/4, sum H_a = -m/2, sum H_a/a^2 = 0 (that is m Phi(0) = -1), H_a < 0 for a > 1                 ok
+  9/4 <= G_1 <= 21/8, 0 < H_1 <= 1/4, all G_a <= 3 (G is convex: a = 3 and a = m-1)                            ok
+  2 <= T < m^2: positive factor * T (m^2 - T) * cubic in T; with T = (2+m^2 y)/(1+y) all coefficients in y and m-6 are positive ok
+  0 < T < 1: G_1^2 - 2 H_1 - H_1^2 >= 81/16 - 1/2 - 1/16 > 0                                                   ok
+  1 < T <= 2: sum over odd a >= 3 of 1/(a^2-2) < 0.28 (draft 11; 0.27 in draft 10 was wrong)                   ok
+     with 0.28 instead: true, and 3 * 0.28 + (9/7)(1/4) = 1.161 <= 6/5, so the conclusion stays                ok
+  T >= m^2: S* <= m (1 + ln(2m)/4)                                                                             ok
+  T < 0: D_a convex in a^2, > 0 at a = 0 and 3, < 0 at a = m-1; sum over a >= 3 at least 23 m/8 - 10 > 0       ok
+  f = 1 + T R^2 - (1+S)^2 is the left side of (15), and its sign is right: 48 values in fractions, m = 41, ..., 78 ok
+18 of 18 lines hold
+
+ok   How far away 2235 is: lower bounds from two copies (measured)             1 s
+0 s
+2 copies: 30 samples, dimension 4 (singular values 1e-01 and then 3e-15), D is linear up to 7e-14
+   D >= -22.500072 for every U   (the relaxation itself lies at -22.500000)
+0 s
+
+ok     three copies (measured)                                                 2 s
+1 s
+3 copies: 60 samples, dimension 13 (singular values 4e-02 and then 4e-15), D is linear up to 9e-14
+   D >= -9.806164 for every U   (the relaxation itself lies at -9.806109)
+1 s
+
+ok     four copies (measured)                                                 15 s
+12 s
+4 copies: 260 samples, dimension 117 (singular values 5e-03 and then 6e-14), D is linear up to 3e-13
+   D >= -0.988859 for every U   (the relaxation itself lies at -0.988802)
+15 s
+
+ok     m = 41 ... 700 in double precision with error bounds                   44 s
+41..700: 660 sizes, 660 proven, not proven []; worst contraction 8.7e-02, 44 s
+
+ok     every 40th size up to 5001                                            294 s
+701..5001: 108 sizes, 108 proven, not proven []; worst contraction 6.0e-06, 294 s
+
+ok     the whole splitting for m = 1001 (measured)                            13 s
+m 1001: p = (0.9600834570, -0.8699782660) sums 2e-15 9e-16 | sum rho - 1 2e-16, 2<M> - tr M 0e+00 | max ||P|-1| 6.4e-11, max ||Q|-1| 6.5e-11 | tr_C J+: 1.2e-09, 2.7e-09 (size 1494, 1494)  2 s
+   the splitting itself: U unitary 8e-15, tr_B J 2.1e-09, tr_C J 1.3e-07 13 s
+
+ok     the vector for m = 5002 (measured)                                     21 s
+m 5002: p = (0.5693023996, -0.5419586534) sums 7e-16 3e-15 | sum rho - 1 2e-16, 2<M> - tr M 9e-13 | max ||P|-1| 2.5e-09, max ||Q|-1| 2.5e-09 | tr_C J+: 4.2e-08, 2.4e-08 (size 7495, 7494)  21 s

@@ -1,0 +1,1 @@
+2 4 6 11 found after 1, 0 s, DEPENDENT: 6 of 684 equations, next 5.4e-02

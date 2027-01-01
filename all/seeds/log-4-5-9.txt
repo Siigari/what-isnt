@@ -1,0 +1,1 @@
+2 4 5 9 found after 1, 0 s, DEPENDENT: 3 of 480 equations, next 5.4e-02

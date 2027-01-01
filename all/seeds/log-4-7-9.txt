@@ -1,0 +1,1 @@
+2 4 7 9 PROVEN tries 1, 0 s + 2 s conditions 576 unknowns 1008 smallest singular value 1.2e-01 contraction 8.0e-03

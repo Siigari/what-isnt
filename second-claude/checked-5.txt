@@ -1,0 +1,49 @@
+What the programs of this parcel printed on December 31, 2026 (Python 3.13.18, numpy 2.5.3, scipy 1.18.1)
+
+> python frames.py 3000
+3000 lists of weights; largest error for each f: {2: '1e-15', 4: '3e-15', 5: '3e-15', 6: '4e-15', 7: '6e-15', 8: '4e-15', 9: '5e-15', 11: '7e-15'}
+
+> python design.py 12 24 72
+12037 sizes right | 0 wrong [] [18 s]
+
+> python strip.py cells 12 16 34
+6310 sizes with bc-2d >= c and 850 with bc-2d < c | wrong: 0 [] [29 s]
+
+> python strip.py states 80 3
+80 states measured, largest deviation 2e-15: 2x13x31x188 2x13x24x152 2x15x33x217 2x16x16x126 2x15x23x167 2x13x19x120 2x16x33x247 2x15x19x131 2x17x21x174 2x15x15x108 2x12x17x98 2x16x17x124 2x12x20x116 2x16x28x220 2x15x27x199 2x16x30x215 2x14x17x103 2x13x28x161 2x14x27x183 2x14x27x179 2x15x33x226 2x16x34x252 2x16x23x172 2x17x17x136 2x16x21x158 2x16x34x257 2x12x34x191 2x13x33x208 2x16x24x178 2x12x14x78 2x17x32x243 2x14x16x103 2x13x13x76 2x15x28x186 2x12x31x175 2x12x24x140 2x14x31x195 2x16x23x163 2x14x14x86 2x12x31x173 2x12x18x97 2x14x33x207 2x13x14x83 2x14x25x155 2x15x27x190 2x16x28x217 2x16x33x235 2x16x32x233 2x15x22x153 2x15x23x166 2x14x31x197 2x12x25x144 2x14x14x91 2x16x34x259 2x13x14x88 2x17x27x217 2x14x25x171 2x17x25x203 2x12x30x152 2x17x17x139 2x14x34x219 2x14x32x212 2x14x19x120 2x13x23x138 2x16x24x178 2x15x18x118 2x16x20x150 2x16x23x170 2x13x23x132 2x17x30x246 2x17x20x154 2x16x26x193 2x17x24x195 2x13x15x88 2x17x23x191 2x15x23x157 2x12x13x74 2x13x23x145 2x13x21x126 2x17x19x154 [2 s]
+
+> python strip.py count 15 40 100
+allowed sizes with c <= d and 2d < bc: 1522273 | open in draft 5: 237158 (15.6 %) | open now: 6627 (0.44 %) | for one pair b < c on average 126 before and 3.5 now [4 s]
+
+> python checks.py c
+Theorem 3 (c) as printed in draft 5: 8788 sizes, wrong: 0
+all ok
+
+> python checks.py qubits
+Section 8: partial traces of J at most 9e-15; 35 states, largest e of all seven parts 3e-08
+all ok
+
+> python checks.py gap
+3 x 5: smallest max(e_B, e_C) found 0.069354, bound 0.069350; smallest sum of the spreads found 0.28768, bound 0.28768
+5 x 3: smallest max(e_B, e_C) found 0.069354, bound 0.069350; smallest sum of the spreads found 0.28768, bound 0.28768
+5 x 7: smallest max(e_B, e_C) found 0.029014, bound 0.029013; smallest sum of the spreads found 0.11778, bound 0.11778
+5 x 8: smallest max(e_B, e_C) found 0.060029, bound 0.060023; smallest sum of the spreads found 0.28768, bound 0.28768
+7 x 5: smallest max(e_B, e_C) found 0.029014, bound 0.029013; smallest sum of the spreads found 0.11778, bound 0.11778
+7 x 9: smallest max(e_B, e_C) found 0.016005, bound 0.016005; smallest sum of the spreads found 0.06454, bound 0.06454
+7 x 10: smallest max(e_B, e_C) found 0.029014, bound 0.029013; smallest sum of the spreads found 0.11778, bound 0.11778
+8 x 13: smallest max(e_B, e_C) found 0.064498, bound 0.064493; smallest sum of the spreads found 0.28768, bound 0.28768
+9 x 5: smallest max(e_B, e_C) found 0.069354, bound 0.069350; smallest sum of the spreads found 0.28768, bound 0.28768
+9 x 14: smallest max(e_B, e_C) found 0.047802, bound 0.047796; smallest sum of the spreads found 0.28768, bound 0.28768
+10 x 13: smallest max(e_B, e_C) found 0.015757, bound 0.015756; smallest sum of the spreads found 0.06454, bound 0.06454
+12 x 7: smallest max(e_B, e_C) found 0.071798, bound 0.071797; smallest sum of the spreads found 0.28768, bound 0.28768
+2x2x10x12: largest e of all parts 0.06935035, formula 0.06935035
+2x2x14x20: largest e of all parts 0.02901331, formula 0.02901331
+2x2x18x28: largest e of all parts 0.01600464, formula 0.01600464
+all ok
+
+> python checks.py three
+3 x 5 x 13, perfect part: none, smallest value of the largest ratio found 1.01390, paper 1.01386
+3 x 5 x 13, perfect part: A, smallest value of the largest ratio found 1.01982, paper 1.0198
+3 x 5 x 13, perfect part: B, smallest value of the largest ratio found 1.02058, paper 1.0205
+3 x 5 x 13, perfect part: C, smallest value of the largest ratio found 1.02244, paper 1.0225
+all ok

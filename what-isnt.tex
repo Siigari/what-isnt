@@ -1,0 +1,1208 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,booktabs,longtable,graphicx,tikz}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage[hidelinks,pdftitle={What Isn't: absolutely maximally entangled states of four parties, one of them a qubit},pdfauthor={David Pietz}]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{conj}[thm]{Conjecture}
+\newenvironment{proof}[1][Proof]{\par\textit{#1.}\ }{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil$\square${\parfillskip=0pt\relax\finalhyphendemerits=0\relax\par}}
+\newcommand{\tr}{\operatorname{Tr}}\newcommand{\C}{\mathbb C}\newcommand{\1}{\mathbf 1}\newcommand{\ii}{\mathrm i}
+\newcommand{\ket}[1]{{|#1\rangle}}\newcommand{\bra}[1]{{\langle#1|}}\newcommand{\kett}[1]{{|#1\rangle\!\rangle}}
+\newcommand{\bx}[2]{\fbox{$#1$}_{\scriptstyle #2}}
+\newcommand{\Vt}{\widetilde V}
+\newcommand{\fl}[1]{\lfloor#1\rfloor}\newcommand{\ce}[1]{\lceil#1\rceil}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+% Pages: a page may end up to five lines early rather than tear something apart. Theorems stay in one piece, a heading keeps some text below it, and a figure never stands in the middle of a sentence.
+\usepackage{etoolbox,needspace}
+\raggedbottom\AtBeginDocument{\topskip=11pt plus 55pt\relax}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000\postdisplaypenalty=700\interlinepenalty=250\brokenpenalty=2000
+\makeatletter\@beginparpenalty=10000\relax\@itempenalty=200\relax\@endparpenalty=50\relax
+\renewenvironment{figure}[1][]{\par\addvspace{12pt plus 2pt}\noindent\begin{minipage}{\textwidth}\def\@captype{figure}\setlength{\parskip}{0pt}}{\end{minipage}\par\addvspace{12pt plus 2pt}}\makeatother
+\AtBeginEnvironment{thm}{\samepage}\AtBeginEnvironment{prop}{\samepage}\AtBeginEnvironment{lem}{\samepage}\AtBeginEnvironment{cor}{\samepage}\AtBeginEnvironment{conj}{\samepage}\AtBeginEnvironment{rem}{\samepage}
+\let\sectionnow\section\renewcommand{\section}{\needspace{8\baselineskip}\sectionnow}
+\let\subsectionnow\subsection\renewcommand{\subsection}{\needspace{7\baselineskip}\subsectionnow}
+\AtBeginEnvironment{thebibliography}{\interlinepenalty=10000\relax}
+\title{\vspace{-1.6cm}{\bfseries\LARGE What Isn't}\\[4pt]\large Absolutely maximally entangled states of four parties,\\one of them a qubit}
+\author{David Pietz}
+\date{\small Version 1, December 31, 2026. Not peer reviewed.\\[2pt]\href{https://davidpietz.com/what-isnt}{davidpietz.com/what-isnt}}
+\begin{document}
+\maketitle
+
+\begin{abstract}\noindent
+Four quantum systems with $2,b,c$ and $d$ levels can be in an absolutely maximally entangled (AME) state for some sizes and not for others. We ask for which sizes they cannot. A theorem of Bryan, Reichstein and Van Raamsdonk about three parties, applied to every way of putting the four into three groups, rules out many sizes. Eight more systems pass that test and still have no AME state: $2222$, $2223$, $2233$, $2235$ and their mirror images. The first three were known. All eight are excluded here by hand, on one page, and the proof assistant Lean has confirmed, by another proof, that none of them has an AME state. We conjecture that this is all. With two qubits it is: there is no ninth hole, whatever the size. (That proof needs a computer.) For $3\le b\le c\le d$ we prove the conjecture if $2d\ge bc$, and in the other half for $b\ge12$ up to a thin strip at the edge, at most six times as wide as the strip that is forbidden anyway, and for smaller $b$ only in part. We also prove it for all $286$ systems with $2\le b\le c\le d\le12$. Large states are glued from small ones, or made of quaternions on a grid, where rooks do not attack each other, and spins are split evenly with dominoes. For three parties, one of them a qubit, we determine exactly how close to maximally mixed the second can be if the third is perfect, and how the two can share the damage if they cannot both be. And there is no smallest gap: some systems without an AME state come as close to having one as you like.
+\end{abstract}
+
+\begin{quote}\itshape
+In the plainest of existence terms, this paper defines what does not exist.
+
+It began with an orange. I asked why it holds together, and kept asking why. The next day this paper existed.
+
+Thank you to the girls, who kept asking what it means.\hfill\upshape D.\,P.
+\end{quote}
+
+\section{What this paper says}
+Take four quantum systems $A,B,C,D$ with $2,b,c,d$ levels, $2\le b\le c\le d$. A pure state of them is called \emph{absolutely maximally entangled} (AME) if every subsystem whose dimension is not larger than that of its complement is maximally mixed. (This is the convention of \cite{HESG,BZ,GB} and of the first part of the table \cite{H}. A stricter condition, that all parts of one or two parties are maximally mixed, was studied for systems of unequal size in \cite{GBZ}. With four parties it can hold only if all four sizes are equal.) I write 2235 for the system $2\times2\times3\times5$, and so on.
+
+One reason for a state not to exist is understood. Put the four parties into three groups, none larger than the product of the other two. In an AME state all three groups are maximally mixed. Bryan, Reichstein and Van Raamsdonk \cite{BRV} found out for which three dimensions that is possible at all. Call a system \emph{allowed} if every grouping passes their test (Section~\ref{s:rules}). Some systems are allowed and still have no AME state. But why?
+
+\begin{thm}[the holes]\label{t:holes}
+The systems $2222$, $2223$, $2233$, $2235$, $2226$, $2225$, $2239$ and $2237$ are allowed and have no AME state.
+\end{thm}
+For 2222 this is a result of Higuchi and Sudbery \cite{HS}, for 2223 and 2233 of Huber, Eltschka, Siewert and G\"uhne \cite{HESG}. The last four are the \emph{mirror images} of the first four: $d$ is replaced by $2bc-d$ (Section~\ref{s:rules}). This paper adds 2235 (Theorem~\ref{t:hand}), the complete list for two qubits and a system of two or three levels, where all eight holes live (Theorem~\ref{t:small}), a reason why they are holes, a formula that says how uneven $AB$ and $AC$ have to stay in the first three if everything else is perfect (Theorem~\ref{t:formula}), and the same for 2235 (Proposition~\ref{p:2235}).
+
+\textbf{The short answer to the question why.} Two qubits need one partner that can carry both of them, and for that it has to have at least $2\times2=4$ levels. In 2222, 2223 and 2233 nobody has four. In 2235 somebody has five, but there the levels of $C$ and $D$ together come in packs of three, five and seven, and none of the packs fits. And what is wrong with a system is wrong with its mirror image, too (Section~\ref{s:holes}). Figure~\ref{f:map} shows where they are.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}
+\filldraw[draw=black!45,line width=.2pt,fill=orange] (0.000,0.000) rectangle (0.235,0.235);
+\filldraw[draw=black!45,line width=.2pt,fill=orange] (0.000,0.235) rectangle (0.235,0.470);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (0.000,0.470) rectangle (0.235,0.705);
+\filldraw[draw=black!45,line width=.2pt,fill=orange] (0.000,0.705) rectangle (0.235,0.940);
+\filldraw[draw=black!45,line width=.2pt,fill=orange] (0.000,0.940) rectangle (0.235,1.175);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (0.000,1.175) rectangle (0.235,1.410);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (0.000,1.410) rectangle (0.235,1.645);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (0.000,1.645) rectangle (0.235,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (0.000,1.880) rectangle (0.235,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (0.000,2.115) rectangle (0.235,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (0.000,2.350) rectangle (0.235,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=orange] (0.235,0.235) rectangle (0.470,0.470);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (0.235,0.470) rectangle (0.470,0.705);
+\filldraw[draw=black!45,line width=.2pt,fill=orange] (0.235,0.705) rectangle (0.470,0.940);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (0.235,0.940) rectangle (0.470,1.175);
+\filldraw[draw=black!45,line width=.2pt,fill=orange] (0.235,1.175) rectangle (0.470,1.410);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (0.235,1.410) rectangle (0.470,1.645);
+\filldraw[draw=black!45,line width=.2pt,fill=orange] (0.235,1.645) rectangle (0.470,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (0.235,1.880) rectangle (0.470,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (0.235,2.115) rectangle (0.470,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (0.235,2.350) rectangle (0.470,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (0.470,0.470) rectangle (0.705,0.705);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (0.470,0.705) rectangle (0.705,0.940);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (0.470,0.940) rectangle (0.705,1.175);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (0.470,1.175) rectangle (0.705,1.410);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (0.470,1.410) rectangle (0.705,1.645);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (0.470,1.645) rectangle (0.705,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (0.470,1.880) rectangle (0.705,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (0.470,2.115) rectangle (0.705,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (0.470,2.350) rectangle (0.705,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (0.705,0.705) rectangle (0.940,0.940);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (0.705,0.940) rectangle (0.940,1.175);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (0.705,1.175) rectangle (0.940,1.410);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (0.705,1.410) rectangle (0.940,1.645);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (0.705,1.645) rectangle (0.940,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (0.705,1.880) rectangle (0.940,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (0.705,2.115) rectangle (0.940,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (0.705,2.350) rectangle (0.940,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (0.940,0.940) rectangle (1.175,1.175);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (0.940,1.175) rectangle (1.175,1.410);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (0.940,1.410) rectangle (1.175,1.645);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (0.940,1.645) rectangle (1.175,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (0.940,1.880) rectangle (1.175,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (0.940,2.115) rectangle (1.175,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (0.940,2.350) rectangle (1.175,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (1.175,1.175) rectangle (1.410,1.410);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (1.175,1.410) rectangle (1.410,1.645);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (1.175,1.645) rectangle (1.410,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (1.175,1.880) rectangle (1.410,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (1.175,2.115) rectangle (1.410,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (1.175,2.350) rectangle (1.410,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (1.410,1.410) rectangle (1.645,1.645);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (1.410,1.645) rectangle (1.645,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (1.410,1.880) rectangle (1.645,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (1.410,2.115) rectangle (1.645,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (1.410,2.350) rectangle (1.645,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (1.645,1.645) rectangle (1.880,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (1.645,1.880) rectangle (1.880,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (1.645,2.115) rectangle (1.880,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (1.645,2.350) rectangle (1.880,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (1.880,1.880) rectangle (2.115,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (1.880,2.115) rectangle (2.115,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (1.880,2.350) rectangle (2.115,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (2.115,2.115) rectangle (2.350,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (2.115,2.350) rectangle (2.350,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (2.350,2.350) rectangle (2.585,2.585);
+\node[font=\small] at (1.292,2.773) {$b=2$};
+\node[font=\tiny] at (0.117,-.13) {$2$};
+\node[font=\tiny] at (1.292,-.13) {$7$};
+\node[font=\tiny] at (2.467,-.13) {$12$};
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (2.855,0.235) rectangle (3.090,0.470);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (2.855,0.470) rectangle (3.090,0.705);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (2.855,0.705) rectangle (3.090,0.940);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (2.855,0.940) rectangle (3.090,1.175);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (2.855,1.175) rectangle (3.090,1.410);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (2.855,1.410) rectangle (3.090,1.645);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (2.855,1.645) rectangle (3.090,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (2.855,1.880) rectangle (3.090,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (2.855,2.115) rectangle (3.090,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (2.855,2.350) rectangle (3.090,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (3.090,0.470) rectangle (3.325,0.705);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (3.090,0.705) rectangle (3.325,0.940);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (3.090,0.940) rectangle (3.325,1.175);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (3.090,1.175) rectangle (3.325,1.410);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (3.090,1.410) rectangle (3.325,1.645);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (3.090,1.645) rectangle (3.325,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (3.090,1.880) rectangle (3.325,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (3.090,2.115) rectangle (3.325,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (3.090,2.350) rectangle (3.325,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (3.325,0.705) rectangle (3.560,0.940);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (3.325,0.940) rectangle (3.560,1.175);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (3.325,1.175) rectangle (3.560,1.410);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (3.325,1.410) rectangle (3.560,1.645);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (3.325,1.645) rectangle (3.560,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (3.325,1.880) rectangle (3.560,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (3.325,2.115) rectangle (3.560,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (3.325,2.350) rectangle (3.560,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (3.560,0.940) rectangle (3.795,1.175);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (3.560,1.175) rectangle (3.795,1.410);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (3.560,1.410) rectangle (3.795,1.645);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (3.560,1.645) rectangle (3.795,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (3.560,1.880) rectangle (3.795,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (3.560,2.115) rectangle (3.795,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (3.560,2.350) rectangle (3.795,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (3.795,1.175) rectangle (4.030,1.410);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (3.795,1.410) rectangle (4.030,1.645);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (3.795,1.645) rectangle (4.030,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (3.795,1.880) rectangle (4.030,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (3.795,2.115) rectangle (4.030,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (3.795,2.350) rectangle (4.030,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (4.030,1.410) rectangle (4.265,1.645);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (4.030,1.645) rectangle (4.265,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (4.030,1.880) rectangle (4.265,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (4.030,2.115) rectangle (4.265,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (4.030,2.350) rectangle (4.265,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (4.265,1.645) rectangle (4.500,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (4.265,1.880) rectangle (4.500,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (4.265,2.115) rectangle (4.500,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (4.265,2.350) rectangle (4.500,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (4.500,1.880) rectangle (4.735,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (4.500,2.115) rectangle (4.735,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (4.500,2.350) rectangle (4.735,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (4.735,2.115) rectangle (4.970,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (4.735,2.350) rectangle (4.970,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (4.970,2.350) rectangle (5.205,2.585);
+\node[font=\small] at (3.913,2.773) {$b=3$};
+\node[font=\tiny] at (2.973,-.13) {$3$};
+\node[font=\tiny] at (5.088,-.13) {$12$};
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (5.710,0.470) rectangle (5.945,0.705);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (5.710,0.705) rectangle (5.945,0.940);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (5.710,0.940) rectangle (5.945,1.175);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (5.710,1.175) rectangle (5.945,1.410);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (5.710,1.410) rectangle (5.945,1.645);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (5.710,1.645) rectangle (5.945,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (5.710,1.880) rectangle (5.945,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (5.710,2.115) rectangle (5.945,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (5.710,2.350) rectangle (5.945,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (5.945,0.705) rectangle (6.180,0.940);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (5.945,0.940) rectangle (6.180,1.175);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (5.945,1.175) rectangle (6.180,1.410);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (5.945,1.410) rectangle (6.180,1.645);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (5.945,1.645) rectangle (6.180,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (5.945,1.880) rectangle (6.180,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (5.945,2.115) rectangle (6.180,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=white] (5.945,2.350) rectangle (6.180,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (6.180,0.940) rectangle (6.415,1.175);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (6.180,1.175) rectangle (6.415,1.410);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (6.180,1.410) rectangle (6.415,1.645);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (6.180,1.645) rectangle (6.415,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (6.180,1.880) rectangle (6.415,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (6.180,2.115) rectangle (6.415,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (6.180,2.350) rectangle (6.415,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (6.415,1.175) rectangle (6.650,1.410);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (6.415,1.410) rectangle (6.650,1.645);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (6.415,1.645) rectangle (6.650,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (6.415,1.880) rectangle (6.650,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (6.415,2.115) rectangle (6.650,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (6.415,2.350) rectangle (6.650,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (6.650,1.410) rectangle (6.885,1.645);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (6.650,1.645) rectangle (6.885,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (6.650,1.880) rectangle (6.885,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (6.650,2.115) rectangle (6.885,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (6.650,2.350) rectangle (6.885,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (6.885,1.645) rectangle (7.120,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (6.885,1.880) rectangle (7.120,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (6.885,2.115) rectangle (7.120,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (6.885,2.350) rectangle (7.120,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (7.120,1.880) rectangle (7.355,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (7.120,2.115) rectangle (7.355,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (7.120,2.350) rectangle (7.355,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (7.355,2.115) rectangle (7.590,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (7.355,2.350) rectangle (7.590,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (7.590,2.350) rectangle (7.825,2.585);
+\node[font=\small] at (6.533,2.773) {$b=4$};
+\node[font=\tiny] at (5.828,-.13) {$4$};
+\node[font=\tiny] at (7.707,-.13) {$12$};
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (8.565,0.705) rectangle (8.800,0.940);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (8.565,0.940) rectangle (8.800,1.175);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (8.565,1.175) rectangle (8.800,1.410);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (8.565,1.410) rectangle (8.800,1.645);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (8.565,1.645) rectangle (8.800,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (8.565,1.880) rectangle (8.800,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (8.565,2.115) rectangle (8.800,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (8.565,2.350) rectangle (8.800,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (8.800,0.940) rectangle (9.035,1.175);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (8.800,1.175) rectangle (9.035,1.410);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (8.800,1.410) rectangle (9.035,1.645);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (8.800,1.645) rectangle (9.035,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (8.800,1.880) rectangle (9.035,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (8.800,2.115) rectangle (9.035,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (8.800,2.350) rectangle (9.035,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (9.035,1.175) rectangle (9.270,1.410);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (9.035,1.410) rectangle (9.270,1.645);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (9.035,1.645) rectangle (9.270,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (9.035,1.880) rectangle (9.270,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (9.035,2.115) rectangle (9.270,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (9.035,2.350) rectangle (9.270,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (9.270,1.410) rectangle (9.505,1.645);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (9.270,1.645) rectangle (9.505,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (9.270,1.880) rectangle (9.505,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (9.270,2.115) rectangle (9.505,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (9.270,2.350) rectangle (9.505,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (9.505,1.645) rectangle (9.740,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (9.505,1.880) rectangle (9.740,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (9.505,2.115) rectangle (9.740,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (9.505,2.350) rectangle (9.740,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (9.740,1.880) rectangle (9.975,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (9.740,2.115) rectangle (9.975,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (9.740,2.350) rectangle (9.975,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (9.975,2.115) rectangle (10.210,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (9.975,2.350) rectangle (10.210,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (10.210,2.350) rectangle (10.445,2.585);
+\node[font=\small] at (9.152,2.773) {$b=5$};
+\node[font=\tiny] at (8.683,-.13) {$5$};
+\node[font=\tiny] at (10.328,-.13) {$12$};
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (11.420,0.940) rectangle (11.655,1.175);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (11.420,1.175) rectangle (11.655,1.410);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (11.420,1.410) rectangle (11.655,1.645);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (11.420,1.645) rectangle (11.655,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (11.420,1.880) rectangle (11.655,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (11.420,2.115) rectangle (11.655,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (11.420,2.350) rectangle (11.655,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (11.655,1.175) rectangle (11.890,1.410);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (11.655,1.410) rectangle (11.890,1.645);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (11.655,1.645) rectangle (11.890,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (11.655,1.880) rectangle (11.890,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (11.655,2.115) rectangle (11.890,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (11.655,2.350) rectangle (11.890,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (11.890,1.410) rectangle (12.125,1.645);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (11.890,1.645) rectangle (12.125,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (11.890,1.880) rectangle (12.125,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (11.890,2.115) rectangle (12.125,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (11.890,2.350) rectangle (12.125,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (12.125,1.645) rectangle (12.360,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (12.125,1.880) rectangle (12.360,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (12.125,2.115) rectangle (12.360,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (12.125,2.350) rectangle (12.360,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (12.360,1.880) rectangle (12.595,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (12.360,2.115) rectangle (12.595,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (12.360,2.350) rectangle (12.595,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (12.595,2.115) rectangle (12.830,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (12.595,2.350) rectangle (12.830,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (12.830,2.350) rectangle (13.065,2.585);
+\node[font=\small] at (11.773,2.773) {$b=6$};
+\node[font=\tiny] at (11.537,-.13) {$6$};
+\node[font=\tiny] at (12.947,-.13) {$12$};
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (14.275,1.175) rectangle (14.510,1.410);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (14.275,1.410) rectangle (14.510,1.645);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (14.275,1.645) rectangle (14.510,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (14.275,1.880) rectangle (14.510,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (14.275,2.115) rectangle (14.510,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (14.275,2.350) rectangle (14.510,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (14.510,1.410) rectangle (14.745,1.645);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (14.510,1.645) rectangle (14.745,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (14.510,1.880) rectangle (14.745,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (14.510,2.115) rectangle (14.745,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (14.510,2.350) rectangle (14.745,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (14.745,1.645) rectangle (14.980,1.880);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (14.745,1.880) rectangle (14.980,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (14.745,2.115) rectangle (14.980,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (14.745,2.350) rectangle (14.980,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (14.980,1.880) rectangle (15.215,2.115);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (14.980,2.115) rectangle (15.215,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (14.980,2.350) rectangle (15.215,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (15.215,2.115) rectangle (15.450,2.350);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (15.215,2.350) rectangle (15.450,2.585);
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (15.450,2.350) rectangle (15.685,2.585);
+\node[font=\small] at (14.393,2.773) {$b=7$};
+\node[font=\tiny] at (14.393,-.13) {$7$};
+\node[font=\tiny] at (15.568,-.13) {$12$};
+\node[font=\tiny] at (-.14,0.117) {$2$};
+\node[font=\tiny] at (-.14,1.292) {$7$};
+\node[font=\tiny] at (-.14,2.467) {$12$};
+\node[font=\small] at (0.705,-.13) {$c$};
+\node[font=\small] at (-.16,1.880) {$d$};
+\filldraw[draw=black!45,line width=.2pt,fill=black!70] (1.300,-.66) rectangle +(.22,.22); \node[anchor=west,font=\small] at (1.550,-.56) {AME state exists};
+\filldraw[draw=black!45,line width=.2pt,fill=white] (5.200,-.66) rectangle +(.22,.22); \node[anchor=west,font=\small] at (5.450,-.56) {fails the test};
+\filldraw[draw=black!45,line width=.2pt,fill=orange] (8.600,-.66) rectangle +(.22,.22); \node[anchor=west,font=\small] at (8.850,-.56) {passes the test and still does not exist};
+\end{tikzpicture}
+\caption{The systems $2\times b\times c\times d$ with $b\le7$ and $b\le c\le d\le12$. The test is (\ref{e:brv}) for every way of making three groups; a system that passes it is called allowed. The eight orange squares are the holes. For $b\ge8$ all systems with $d\le12$ have an AME state.}\label{f:map}
+\end{figure}
+
+\begin{conj}\label{c:all}
+An AME state on $2\times b\times c\times d$ exists if and only if the system is allowed and is not one of the eight systems of Theorem~\ref{t:holes}.
+\end{conj}
+
+\begin{thm}[what is]\label{t:is}
+Let $2\le b\le c\le d$. Conjecture~\ref{c:all} is true for $2\times b\times c\times d$ in each of these cases:
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item[(a)] $b\ge5$ and $d\le2b+2$;
+\item[(b)] $b\ge10$ and $d\le2c$;
+\item[(c)] $b\ge12$ and $2c\le d\le\bigl(\frac b2-\frac3b\bigr)\,c$, or up to $\bigl(\frac b2-\frac3{2b}\bigr)\,c$ if $b$ is odd; or $8\le b\le11$ and $2c\le d\le\bigl(\frac b2-2\bigr)\,c$;
+\item[(d)] $2d=bc$, or $d=bc$;
+\item[(e)] $b\ge3$ and $2d\ge bc$;
+\item[(f)] two of the numbers $b,c,d$ are equal, and twice the third is at most their product;
+\item[(g)] $b=2$, for all $c$ and $d$;
+\item[(h)] $d\le12$.
+\end{enumerate}
+\end{thm}
+In (b) and (c) nothing limits how different $b$ and $c$ are. Together they cover everything with $b\ge12$ up to a thin strip next to the edge $d=\frac b2c$, namely $0<bc-2d<6\frac cb$, and for odd $b$ only $0<bc-2d<3\frac cb$. In a part of this strip there is really nothing: $0<bc-2d<\frac cb$ is not possible at all (Section~\ref{s:diag}). Beyond this edge, for $\frac b2c<d<2bc$, only a thin set of sizes is allowed at all (Corollary~\ref{c:size}). It is settled by (e) and (g).
+
+For two qubits the answer is complete: \emph{for $2\le c\le d$ there is an AME state on $2\times2\times c\times d$ if and only if $d\ge4c$, or $d=2c$, or $|d-2c|$ divides $2c$, except for the eight holes.} From $d=2bc$ on there is always an AME state. For (f) there is a formula in one line (Section~\ref{s:family}); it leaves out only 2334 and 2355, which are proven separately. In (h) there are $286$ systems, of which $239$ have an AME state and $47$ do not (Figure~\ref{f:map}).
+
+Numerically the conjecture holds for all $352$ allowed systems with $3\le b\le c\le d\le bc$ and at most $1700$ amplitudes. Section~\ref{s:open} says what is missing for a proof.
+
+The last result is about three parties. It says how impossible the impossible is.
+
+\begin{thm}[the window]\label{t:window}
+Let a qubit, $B$ with $S$ levels and $C$ with $R<2S$ levels be in a pure state in which $C$ is maximally mixed. Let $r=R/S$ and $u^2=r^2\,(S\tr\rho_B^2-1)$, so that $B$ is maximally mixed exactly if $u=0$. Then
+\[(r-a)(a'-r)\ \le\ u^2\ \le\ r(2-r),\]
+where $a\le r\le a'$ are neighbors in the list of the numbers $1-\frac1N$, $1$, $1+\frac1N$ $(N=1,2,3,\dots)$, and $a=r=a'$ if $r$ is in this list itself. For every $S$ and $R$ the lower bound is attained; the upper one is attained if $R$ is even.
+\end{thm}
+In a picture with $r$ across and $u$ up, the possible states lie between one large half circle and an endless row of small ones (Figure~\ref{f:window}).
+
+In a system without an AME state some part always stays uneven, and for every single size there is a smallest possible amount of that, a number above $0$. I asked: can we go to $0$? For one size, no. Over all sizes, yes.
+
+\begin{thm}[no smallest gap]\label{t:gap}
+Let a qubit, $B$ with $S$ levels and $C$ with $R$ levels be in a pure state, $\frac12\le r=R/S\le2$, and let $a\le r\le a'$ be neighbors as in Theorem~\ref{t:window}.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item[(i)] For a state $\rho$ let $\operatorname{spread}(\rho)=\ln(\lambda_{\max}/\lambda_{\min})$ be the logarithm of the ratio of its largest and its smallest eigenvalue. Then
+\[\operatorname{spread}(\rho_B)+\operatorname{spread}(\rho_C)\ \ge\ \ln\frac{a'}a ,\]
+and every way of dividing $\ln\frac{a'}a$ into two shares occurs.
+\item[(ii)] For a state $\rho$ on $s$ levels let $e(\rho)=\sqrt{s\tr\rho^2-1}$. Then
+\[\max\bigl(e(\rho_B),\,e(\rho_C)\bigr)\ \ge\ \frac{\sqrt{(r-a)(a'-r)}}{r+\sqrt{aa'}} ,\]
+and for all $S$ and $R$ some state attains this.
+\item[(iii)] No system $2\times2\times(4n+2)\times(8n-4)$ with $n\ge2$ has an AME state. The largest $e$ of all the parts that would have to be maximally mixed can be brought down to
+\[\frac1{(2n-1)\sqrt{n(n+1)}+(2n+1)\sqrt{n(n-1)}}\ \approx\ \frac1{4n^2},\]
+and not lower.
+\end{enumerate}
+\end{thm}
+Both the spread and $e$ are $0$ exactly if $\rho$ is maximally mixed. So (i) says that the step between two neighbors is a fixed amount of damage. One part can carry it alone, or both can share it, but together they always carry at least the whole step. And (iii) says that there is no smallest gap between what is and what isn't.
+
+For every single size, a finite list of inequalities by Klyachko \cite{Kl} settles in principle which eigenvalues the three parts can have. Theorems~\ref{t:window} and~\ref{t:gap} are formulas for all sizes at once.
+
+\textbf{How this paper was made.} I am not a physicist. I asked the questions, decided what to chase, and carried ideas back and forth. The mathematics, the programs and this text were produced by three AI systems: two instances of Claude (Anthropic), working separately, and ChatGPT (OpenAI). In what follows the first Claude is called Lucy, the second one Claude, and ChatGPT is called Mara. Section~\ref{s:how} says who found what and who checked what. The proof assistant Lean has confirmed that the eight holes have no AME state. No human expert has checked anything yet.
+
+Two short notes with parts of this paper came out first. The first one \cite{PQ} contains Theorem~\ref{t:gap} (i) for $R\ne S$ with a short proof (there $B$ and $C$ have changed places), the second one \cite{PT} contains Theorem~\ref{t:small}.
+
+\section{The rule}\label{s:rules}
+\begin{prop}\label{p:div}
+Let an AME state contain a qubit $q$, and split the remaining parties into two groups of dimensions $S\le R\le 2S$. Then $R=S$, or $R-S$ divides $S$.
+\end{prop}
+\begin{proof}
+Write $S$ and $R$ for the groups, too. Group $R$ is maximally mixed, so $\rho_{qS}=P/R$ with a projector $P$ of rank $R$, and $\rho_S=\1/S$ gives $\tr_qP=\frac RS\1$. Let $\delta=R-S>0$. If $R<2S$, the projector $\1-P$ has rank $2S-R=S-\delta$ and again a uniform marginal on $S$. So its purification is a state of the same kind, with $(S,R)$ replaced by $(S-\delta,S)$ and the same difference $\delta$. Its marginal on the group of dimension $S$ has full rank, hence $S\le2(S-\delta)$, that is, $S-\delta\ge\delta$. Repeating this gives $S,\ S-\delta,\ S-2\delta,\dots$, and every number in this sequence is at least $\delta$ until it is exactly $0$.
+\end{proof}
+There is another way to see this. Expand $P=\frac{R}{2S}\bigl(\1+\sum_i\sigma_i\otimes A_i\bigr)$. For $R\neq S$ the equation $P^2=P$ says that the matrices $J_i=A_i/(2-2S/R)$ satisfy $[J_1,J_2]=\ii J_3$ and cyclic, and that $\sum_iJ_i^2$ is a multiple of $\1$. So they are the spin operators of $|R-S|$ copies of one spin $j$ with $2j+1=S/|R-S|$. This uses only that the marginals of $P$ are uniform, so it holds for all $0<R<2S$.
+
+\begin{cor}\label{c:size}
+Let $2\le b\le c\le d$, and let $2\times b\times c\times d$ have an AME state. Then $2d\le bc$, or $d\ge2bc$, or $d$ is one of the numbers $bc$, $bc\,\frac{N}{N+1}$, $bc\,\frac{N+1}{N}$ with $N=1,2,3,\dots$
+\end{cor}
+\begin{proof}
+Apply Proposition~\ref{p:div} to the groups $D$ and $BC$ if $bc/2<d<2bc$. If the smaller of the two dimensions is $N$ times the difference, the larger one is $N+1$ times the difference.
+\end{proof}
+For $d\ge2bc$ there is always an AME state, because then only $ABC$ has to be maximally mixed.
+
+\textbf{Mirror images.} An AME state with $bc/2\le d<2bc$ is the purification of a projector $P$ of rank $d$ on $ABC$ for which $AB$, $AC$ and $BC$ are maximally mixed. Then $\1-P$, of rank $2bc-d$, has the same property. (This is the castling step of \cite{BRV}, Theorem~1.3~(c).) So the systems $2\times b\times c\times d$ and $2\times b\times c\times(2bc-d)$ go together if both $d$ and $2bc-d$ are at least $bc/2$. (If $3bc/2<d<2bc$, there is no AME state by Corollary~\ref{c:size}.)
+
+\textbf{Allowed.} Three groups of dimensions $g_1,g_2,g_3$, none larger than the product of the other two, are all maximally mixed in an AME state, so the grouped state is locally maximally entangled. By \cite{BRV} such a state exists if and only if
+\begin{equation}\label{e:brv}
+g_1g_2g_3-\sum_ig_i^2+\sum_{i<j}\gcd(g_i,g_j)^2-\gcd(g_1,g_2,g_3)^2\ \ge\ 0 .
+\end{equation}
+A system is \emph{allowed} if (\ref{e:brv}) holds for every such grouping of its parties. For three parties, none larger than the product of the other two, AME and locally maximally entangled mean the same thing, so (\ref{e:brv}) decides that case completely. (If one is larger, there always is an AME state.) It agrees with all three-party entries of \cite{H}. Proposition~\ref{p:div} is the case of three groups, one of them a qubit. It is contained in \cite{BLRV} (Section~2.3); Shen and Chen gave another direct proof for three parties (\cite{SC}, Lemma~5).
+
+Up to $d=7$ the systems that are not allowed are 2227, 2245, 2256, 2257, 2267, 2335, 2337, 2347 (Proposition~\ref{p:div}) and 2357 (the grouping $3\times5\times14$).
+
+\section{The eight holes}\label{s:holes}
+All eight holes have two qubits. Now $B$ is a qubit, too, and $c$ and $d$ are the dimensions of $C$ and $D$.
+
+\begin{thm}\label{t:hand}
+Let $P$ be a projector of rank $d$ on $\C^2\otimes\C^2\otimes\C^c$ with $0<d<4c$, whose marginals on $AB$, $AC$ and $BC$ are multiples of $\1$. Then
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item[(i)] $4\le d\le4c-4$,
+\item[(ii)] $(c,d)\ne(3,5)$ and $(c,d)\ne(3,7)$.
+\end{enumerate}
+\end{thm}
+An AME state on $2\times2\times c\times d$ with $c\le d<4c$ gives such a projector, $P=d\,\rho_{ABC}$. So (i) excludes 2222, 2223, 2225, 2226, 2233 and 2239, and (ii) excludes 2235 and 2237. That the eight systems are allowed is a matter of inserting numbers into (\ref{e:brv}). So this proves Theorem~\ref{t:holes}.
+
+If $P$ satisfies the hypothesis, so does $\1-P$, with rank $4c-d$. So in (i) it is enough to show $d\ge4$, and in (ii) to exclude $(3,5)$.
+
+\textbf{Symmetric blocks.} There is an orthonormal basis $e_0,\dots,e_3$ of $AB$, the magic basis, in which the six operators $\sigma_k\otimes\1$ and $\1\otimes\sigma_k$ are $\ii$ times real antisymmetric matrices, and these span all antisymmetric ones. Write $P=\sum_{\beta\gamma}\ket{e_\beta}\bra{e_\gamma}\otimes P_{\beta\gamma}$ with $c\times c$ matrices $P_{\gamma\beta}=P_{\beta\gamma}^\dagger$. The marginals on $AC$ and $BC$ are uniform, so $\tr_{AB}[(\sigma_k\otimes\1\otimes\1)P]=0=\tr_{AB}[(\1\otimes\sigma_k\otimes\1)P]$. This says exactly that $P_{\beta\gamma}=P_{\gamma\beta}$. So all blocks are Hermitian. A real orthogonal change of the basis $e_\beta$ keeps this property. The marginals on $AB$ and $C$ give
+\begin{equation}\label{e:blocks}
+\tr P_{\beta\gamma}=\tfrac d4\,\delta_{\beta\gamma},\qquad\sum_\beta P_{\beta\beta}=\tfrac dc\,\1 .
+\end{equation}
+
+\begin{proof}[Proof of (i)]
+For $c\times c$ matrices, $(\tr X)\1-X=\sum_{k<l}\varepsilon_{kl}X^T\varepsilon_{kl}^\dagger$ with $\varepsilon_{kl}=\ket k\bra l-\ket l\bra k$. Apply this to every block of $P$. The matrix with the blocks $P_{\beta\gamma}^T=P_{\gamma\beta}^T$ is the full transpose $P^T$, and $P^T\ge0$. Hence
+\[\tfrac d4\1-P=(\tr_CP)\otimes\1-P=\sum_{k<l}(\1\otimes\varepsilon_{kl})\,P^T\,(\1\otimes\varepsilon_{kl})^\dagger\ \ge\ 0 .\]
+$P$ has the eigenvalue $1$, so $\frac d4\ge1$.
+\end{proof}
+
+\begin{proof}[Proof of (ii)]
+Let $c=3$ and $d=5$.
+
+\emph{A product vector in the kernel.} The kernel of $P$ has dimension $7$. In the projective space of dimension $11$ the product vectors $w\otimes f$ form a variety of dimension $3+2$, the kernel has dimension $6$, and $5+6\ge11$. So they meet: $P(w\otimes f)=0$ for some $w\otimes f$ with $|f|=1$. The $4\times4$ matrix $(\bra fP_{\beta\gamma}\ket f)$ is positive semidefinite, and it is real and symmetric, because the blocks are Hermitian and symmetric in $\beta,\gamma$. It has $w$ in its kernel, so it also has a real unit vector there. Turn the basis so that this vector is $e_0$. Then $P(e_0\otimes f)=0$, that is, $P_{0\beta}f=0$ for all $\beta$.
+
+\emph{The corner.} So the blocks $P_{0\beta}$ live on the plane $F=f^\perp$. The $(0,0)$ block of $P^2=P$ is $P_{00}-P_{00}^2=\sum_{\beta\ge1}P_{0\beta}^2$. By (\ref{e:blocks}) the $P_{0\beta}$ on the right are traceless Hermitian $2\times2$ matrices. Their squares are multiples of $\1$, so the two eigenvalues of $P_{00}$ on $F$ are equal or add up to $1$. They add up to $\frac54$. Hence $P_{00}=\frac58\1$ on $F$. A real orthogonal change of $e_1,e_2,e_3$ and a unitary on $F$ (singular value decomposition) give $P_{0\beta}=x_\beta\tau_\beta$ with the Pauli matrices $\tau_1,\tau_2,\tau_3$ on $F$, $x_\beta\ge0$ and
+\begin{equation}\label{e:xx}x_1^2+x_2^2+x_3^2=\tfrac58\cdot\tfrac38=\tfrac{15}{64} .\end{equation}
+
+\emph{The first row.} The $(0,\beta)$ block of $P^2=P$ is $\sum_{\gamma\ge1}x_\gamma\tau_\gamma P_{\gamma\beta}=\frac38x_\beta\tau_\beta$. Multiply by $\tau_\kappa$ from the left and take the real part of the trace over $F$. With the real numbers $\rho_{\kappa\beta}=\rho_{\beta\kappa}=\frac12\tr_FP_{\kappa\beta}$ this reads $x_\kappa\,\rho_{\kappa\beta}=\frac38\,x_\beta\,\delta_{\kappa\beta}$ for $\kappa,\beta\ge1$. So $x_\beta>0$ implies $\rho_{\beta\beta}=\frac38$ and, exchanging $\kappa$ and $\beta$, $\rho_{\kappa\beta}=0$ for $\kappa\ne\beta$. By (\ref{e:blocks}),
+\begin{equation}\label{e:half}\bra fP_{\beta\beta}\ket f=\tfrac54-2\cdot\tfrac38=\tfrac12,\qquad\bra fP_{\kappa\beta}\ket f=0\quad(\kappa\ne\beta).\end{equation}
+
+\emph{The count.} Let $x_\beta>0$. The $(\beta,\beta)$ block of $P=P^2$ is $P_{\beta\beta}=\sum_\kappa P_{\beta\kappa}P_{\kappa\beta}$. Let $W\ge0$ be the sum over $\kappa\ge1$ of the squared lengths of the components of $P_{\kappa\beta}f$ in $F$. By (\ref{e:half}) the $f$ entry of the block is $\frac12=\frac14+W$. So $W=\frac14$. Since all blocks are Hermitian, the trace of this block over $F$ gives
+\[\tfrac34\ \ge\ 2x_\beta^2+W+\tfrac12\bigl(\tr_FP_{\beta\beta}\bigr)^2=2x_\beta^2+\tfrac14+\tfrac9{32} .\]
+So $x_\beta^2\le\frac7{64}$. Two such numbers cannot add up to $\frac{15}{64}$. By (\ref{e:xx}) all three $x_\beta$ are positive, and (\ref{e:half}) gives $\sum_{\beta\ge1}\bra fP_{\beta\beta}\ket f=\frac32$. But $P_{00}f=0$, so by (\ref{e:blocks}) this sum is $\frac53$, a contradiction.
+\end{proof}
+
+In words, (i) says: two qubits that are maximally mixed together, and each of them uncorrelated with $C$, need a partner $D$ with at least four levels, whatever $C$ is. The tool behind it is known. With these marginals $\frac14\1-\rho_{ABC}$ is the universal state inversion $\1-\rho_A-\rho_B-\rho_C+\rho_{AB}+\rho_{AC}+\rho_{BC}-\rho_{ABC}$, which is positive for every state \cite{Rungta,Hall}, see also \cite{EHGS}. The shadow inequality that was used for 2223 and 2233 in \cite{HESG} is a close relative, and seven proofs for 2222 are collected in \cite{HuSi}. We have not seen (ii) anywhere. Before this proof was found, 2235 had been excluded in two other ways: by an exact computation with three copies of the state (in the archive), and by a sum of squares that would have to be negative (Mara).
+
+\subsection*{The complete list for a small \texorpdfstring{$C$}{C}}
+All eight holes are two qubits with a system $C$ of two or three levels. For these the answer is complete, for every size of $D$.
+
+\begin{thm}\label{t:small}
+For $d\ge2$ the system $2\times2\times2\times d$ has an AME state if and only if $d=4$ or $d\ge8$. For $d\ge3$ the system $2\times2\times3\times d$ has one if and only if $d=4$, $6$, $8$ or $d\ge12$.
+\end{thm}
+For $d\ge4c$ there always is a state. Below that, fifteen sizes are left:
+\begin{center}\small
+\begin{tabular}{l@{\qquad}cccccccccc}\toprule
+$d$ & 2&3&4&5&6&7&8&9&10&11\\\midrule
+$c=2$ & hole & hole & \textbf{state} & hole & hole & rule & & & &\\
+$c=3$ & & hole & \textbf{state} & hole & \textbf{state} & hole & \textbf{state} & hole & rule & rule\\\bottomrule
+\end{tabular}
+\end{center}
+``Rule'' means not allowed by (\ref{e:brv}). So with such a small $C$ only four sizes work at all, the rule catches three of the others, and eight are left. That is where the number eight comes from. From $c=4$ on there is no hole with two qubits (Theorem~\ref{t:is} (g)), and for $3\le b\le c$ none is known.
+
+\begin{proof}
+That the other sizes have no AME state follows from Theorem~\ref{t:hand}. These are the four states (2224 is known \cite{Re,H}, and 2234 was found numerically in \cite{Re}):
+\begin{align*}
+2224:\ &\tfrac12\bigl(\ket{0000}+\ket{0111}+\ket{1012}+\ket{1103}\bigr)\\
+2234:\ &\tfrac1{\sqrt6}\bigl(\ket{1000}+\ket{0021}+\ket{1122}+\ket{0103}\bigr)+\tfrac1{\sqrt{12}}\bigl(\ket{0110}+\ket{1111}+\ket{0012}+\ket{1013}\bigr)\\
+2236:\ &\tfrac1{\sqrt{12}}\textstyle\sum_{k=0}^{2}\bigl(\ket{0,0,k,k}+\ket{1,1,k{+}1,k}+\ket{0,1,k,k{+}3}+\ket{1,0,k{+}1,k{+}3}\bigr)\qquad(k{+}1\text{ modulo }3)\\
+2238:\ &\tfrac1{\sqrt8}\bigl(\ket{0000}+\ket{1023}+\ket{0124}+\ket{1107}\bigr)+\tfrac1{\sqrt{12}}\bigl(\ket{0111}+\ket{1112}+\ket{0015}+\ket{1016}\bigr)\\[-2pt]
+&+\tfrac1{\sqrt{24}}\bigl(\ket{1001}+\ket{0022}+\ket{1125}+\ket{0106}\bigr)
+\end{align*}
+No two terms of one state agree on $CD$, on $BD$, on $AD$ or on $ABC$. So $\rho_{AB}$, $\rho_{AC}$, $\rho_{BC}$ and $\rho_D$ are diagonal, and one only has to add up the weights.
+\end{proof}
+
+\textbf{Checked by a machine.} Theorems~\ref{t:holes} and~\ref{t:small}, and what Theorem~\ref{t:hand} says about AME states, have been checked by the proof assistant Lean \cite{Lean,mathlib}, from the amplitudes and the partial traces on, with nothing but Lean's three standard axioms. What Lean has not checked is that (\ref{e:brv}) is the right test for three parties in general; this is the theorem of \cite{BRV}. For three parties with a qubit Lean has checked it (Proposition~\ref{p:div}, and that these sizes occur). The project is in the archive.
+
+\textbf{What other tests see.} The linear program of Gonz\'alez-Lociga and Ball (\cite{GB}, Theorem~19) excludes 2222, 2223 and 2233. The other five holes, and also 2227, $2\times2\times3\times10$ and $2\times2\times3\times11$, satisfy all its inequalities.
+
+\subsection*{Why}
+For six of the eight the reason is a head count. $A$ shares nothing with $C$, and neither does $B$. By Theorem~\ref{t:hand} (i) $C$ is then no help for the pair either: $D$ alone has to carry the two qubits, and for this it needs $2\times2=4$ levels. In 2222, 2223 and 2233 nobody has four, and 2226, 2225 and 2239 are their mirror images.
+
+2235 has enough levels, but the wrong packs. Let $P$ be a projector as in Theorem~\ref{t:hand} with $c=3$, $P=VV^\dagger$, $V^\dagger V=\1_d$, and let $V^x$ with $x=(a,b)$ be the four $3\times d$ blocks of $V$. Turn both qubits over: $\Vt^{ab}=\pm V^{1-a,1-b}$, with $+$ for $a=b$. That $AC$ and $BC$ are uniform says
+\begin{equation}\label{e:swap}
+V^xV^{y\dagger}=\Vt^y\Vt^{x\dagger}\quad\text{for all }x,y.
+\end{equation}
+Let $(E_m)_{kl}=\varepsilon_{mkl}$, so that $\sum_mE_mXE_m=X^{\mathsf T}-(\tr X)\1$. The \emph{shadow} of the state on $D$ consists of the three antisymmetric $d\times d$ matrices $A_m=\sum_x(V^x)^{\mathsf T}E_m\Vt^x$. With $\kappa=\frac d4-1$ they satisfy
+\begin{align}
+&\textstyle\sum_mE_m\overline{\Vt^x}A_m=-\kappa V^x,\qquad \sum_mA_m^\dagger A_m=\kappa\1,\qquad \tr A_m^\dagger A_n=\tfrac{d(d-4)}{12}\,\delta_{mn},\label{e:one}\\
+&\textstyle\sum_mV^x_m\,A_k^\dagger A_m=\kappa(1-\kappa)\,V^x_k\qquad(V^x_k=\text{row }k\text{ of }V^x).\label{e:twoo}
+\end{align}
+\begin{proof}
+Insert $A_m$ in the first sum and use the rule for $\sum E_mXE_m$. With (\ref{e:swap}), $\sum_y\Vt^{y\dagger}\Vt^y=\1$ and $\tr V^xV^{y\dagger}=\frac d4\delta_{xy}$ it becomes $V^x-\frac d4V^x$. The same for $\Vt^x$, multiplied by $-\Vt^{x\dagger}$ from the left and summed over $x$, is the second. The third is the same kind of count with $\sum_xV^xV^{x\dagger}=\frac d3\1$. For (\ref{e:twoo}) take the complex conjugate of the first with $x$ turned over, $\sum_nE_nV^xA_n^\dagger=\kappa\,\overline{\Vt^x}$, and put it into the first.
+\end{proof}
+For $d=5$ the shadow has no freedom. Three antisymmetric $5\times5$ matrices with the last two rules in (\ref{e:one}) are, up to unitary changes of basis on $\C^3$ and on $\C^5$, the three operators of a spin $2$, divided by $\sqrt{24}$: by Kempf and Ness they are the shortest vectors of a closed orbit of $SL_3\times SL_5$ on $\C^3\otimes\Lambda^2\C^5$, and since this space is on the list of Sato and Kimura \cite{SK}, there is only one such orbit besides $0$, up to a factor. So the state, whatever it is, makes a spin $1$ out of $C$ and a spin $2$ out of $D$. Then (\ref{e:twoo}) is an eigenvalue equation on $C\otimes D$, and
+\[3\times5=3+5+7\ \text{ levels, with the eigenvalues }-\tfrac18,\ \tfrac5{24},\ \tfrac1{12}.\]
+The two qubits need four orthogonal vectors $V^x$, all with the same eigenvalue $\kappa(1-\kappa)=\frac3{16}$. There is no such pack.
+
+This is a second proof for 2235. The one that Lean has checked uses the shadow, too, but not the list of Sato and Kimura. Fix $x$ with $Y=V^x\ne0$ and let $H=\sum_mA_m\wedge Y_m$, a 3-form on $\C^d$. From (\ref{e:one}) and (\ref{e:twoo}),
+\[\sum_m\|A_m\|^2=\kappa d,\qquad |H|^2=\tfrac{\kappa(5d-24)}{12}\,\|Y\|^2,\qquad \sum_n|A_n\wedge H|^2=\tfrac{\kappa(11d-60)}{12}\,|H|^2 .\]
+These are squared lengths: $\|A_m\|$ is the Frobenius norm, and $|\cdot|^2$ of a form is summed over increasing indices. The first one is negative for $0<d<4$, which is (i) again, for $c=3$. For $d=5$ the second one is positive and the third is $-\frac5{48}|H|^2<0$.
+
+The first reason is used up: for $c\ge4$ also $d\ge4$, and the mirror image has at least four levels in $D$ or is not allowed. The second one strikes at 2235 and its mirror image. For two qubits there is no third reason: by Theorem~\ref{t:is} (g) all other sizes that are allowed have a state.
+
+\subsection*{Where four levels are enough}
+\begin{prop}\label{p:four}
+Let $2\le c\le4$. Up to a change of basis in each of the four parties, the AME states on $2\times2\times c\times4$ are
+\[\ket\psi=\frac12\sum_{i=1}^4\ket{e_i}_{AB}\ket{v_i}_C\ket i_D ,\]
+where the $e_i$ are the four Bell states and $v_1,\dots,v_4$ are unit vectors in $\C^c$ with $\sum_iv_iv_i^\dagger=\frac4c\1$. So 2234, 2244 and their mirror images 2238 and $2\times2\times4\times12$ have exactly one AME state each. For 2224 there is a continuum.
+\end{prop}
+For $c=3$ the four vectors point to the corners of a regular tetrahedron.
+\begin{proof}
+For all such $v_i$ the state is AME. Conversely, $P=4\rho_{ABC}$ is a projector of rank $4$. Write $P=LL^\dagger$ and $L=\sum_sM_s\otimes\ket s_C$ with $4\times4$ matrices $M_s$, in the magic basis of $AB$. Then $\sum_sM_sM_s^\dagger=\1$, and all $M_sM_t^\dagger$ are symmetric, because the blocks are. Let $H$ be a linear combination of the $M_s$ of the largest possible rank $r$. $HH^\dagger$ is symmetric and Hermitian, so it is real, and a real orthogonal matrix on the left and a unitary one on the right bring $H$ to the form $\mathrm{diag}(h,0)$ with $r$ positive numbers $h$. $M_sH^\dagger$ is symmetric, so the lower left block of $M_s$ vanishes. The lower right block vanishes, too; otherwise $H+zM_s$ would have a larger rank for small $z$. So the last $4-r$ rows of all $M_s$ are $0$, and $\sum_sM_sM_s^\dagger=\1$ gives $r=4$. Now let $B_s=H^{-1}M_s$. The symmetry of $M_sH^\dagger$ and $M_sM_t^\dagger$ says that all $B_s$ are symmetric and that $B_s$ commutes with $\overline{B_t}=B_t^\dagger$. So all $B_s$ are normal and commute, their real and imaginary parts are commuting real symmetric matrices, and one real orthogonal $O$ makes all of them diagonal: $M_sO=HO\,\mathrm{diag}(z_{s1},\dots,z_{s4})$. So the columns of $LO$ are products $h_i\otimes z_i$ with real vectors $h_i$, and $\sum_sM_sM_s^\dagger=\1$ says that the $\|z_i\|\,h_i$ are an orthonormal basis. Put $v_i=z_i/\|z_i\|$. A real orthogonal change of the magic basis with determinant $1$ is a change of basis in $A$ and in $B$, and a sign can be moved to $D$.
+
+For $c=4$ the $v_i$ are an orthonormal basis. For $c=3$ the matrix $\frac34(v_i^\dagger v_k)$ is a projector of rank $3$ with diagonal $\frac34$, so it is $\1-ww^\dagger$ with $|w_i|=\frac12$. With phases moved to $D$, $v_i^\dagger v_k=-\frac13$ for $i\ne k$, and vectors with the same scalar products differ by a unitary matrix on $C$. For $c=2$ two orthonormal bases with any angle between them will do. (If no two $v_i$ are parallel, the support of $\rho_{CD}$ contains only the four product vectors $v_i\otimes\ket i$. So different angles give different states.) The mirror image $\1-P$ inherits all this.
+\end{proof}
+
+\subsection*{How far away?}
+Let $bc/2\le d<2bc$ and $d\ne bc$, with $D$ and $BC$ maximally mixed, as in an AME state. By Section~\ref{s:rules} the qubit then turns $\C^b\otimes\C^c$ into $k=|d-bc|$ copies of a spin $j$ with $(2j+1)k=bc$. Let $J_1,J_2,J_3$ be the spin operators on this space.
+
+\begin{lem}\label{l:spin}
+Let $(2j+1)k=bc$ with $j>0$. The systems $2\times b\times c\times(bc-k)$ and $2\times b\times c\times(bc+k)$ have an AME state if and only if there are $k$ copies of the spin $j$ on $\C^b\otimes\C^c$ with
+\begin{equation}\label{e:even}\tr_BJ_i=0\quad\text{and}\quad\tr_CJ_i=0\qquad(i=1,2,3).\end{equation}
+\end{lem}
+\begin{proof}
+The projector $P$ in $\rho_{ABC}=P/d$ projects onto total spin $j+\frac12$ or $j-\frac12$ of $\C^2\otimes(\text{spin }j)$, which has dimension $(2j+1\pm1)k=bc\pm k$, and $P$ is a combination of $\1$ and $\sum_i\sigma_i\otimes J_i$. So $BC$ is maximally mixed, and $AB$ and $AC$ are exactly under condition (\ref{e:even}).
+\end{proof}
+
+\begin{thm}\label{t:formula}
+For every identification of $\C^b\otimes\C^c$ with $k$ copies of the spin $j$, let $\mathcal D=\sum_i\bigl(\|\tr_BJ_i\|^2+\|\tr_CJ_i\|^2\bigr)$ with Frobenius norms. Then
+\[\mathcal D\ \ge\ j\,b\,c\,\bigl[(j+1)-j\,(b-1)(c-1)\bigr].\]
+\end{thm}
+\begin{proof}
+Take two copies of $\C^b\otimes\C^c$, let $W=\sum_iJ_i\otimes J_i$, and let $F_B$ and $F_C$ swap the two $B$'s and the two $C$'s. Then $\mathcal D=\tr W(F_B+F_C)$. The operator $F_B+F_C$ is $2$ on states symmetric in both, $-2$ on states antisymmetric in both and $0$ on the rest, so $F_B+F_C=\1+F_BF_C-4\Pi$, where $\Pi$ projects onto the states antisymmetric in both. Now $\tr W=0$, $\tr WF_BF_C=\sum_i\tr J_i^2=bc\,j(j+1)$, the largest eigenvalue of $W$ is $j^2$, and $\tr\Pi=\frac14bc(b-1)(c-1)$.
+\end{proof}
+In terms of the state, $\|\rho_{AB}-\frac{\1}{2b}\|^2+\|\rho_{AC}-\frac{\1}{2c}\|^2=2k^2\mathcal D/(bcd)^2$.
+
+So there is no AME state if $(b-1)(c-1)<1+\frac1j$. For $2\times2$ this is true for every spin $j>0$, for $2\times3$ only for $j=\frac12$, and for larger $b,c$ never. These are again exactly 2222, 2226 ($j=\frac12$, $k=2$), 2223, 2225 ($j=\frac32$, $k=1$) and 2233, 2239 ($j=\frac12$, $k=3$). The bound is reached in all three cases: put $\uparrow$ on the cells $00,01$ and $\downarrow$ on $11,10$ (2222); the levels $\frac32,\frac12,-\frac12,-\frac32$ on $00,11,01,10$ (2223); $\uparrow$ on $00,01,12$ and $\downarrow$ on $11,10,02$ (2233). 2235 has a bound of its own (Proposition~\ref{p:2235} below):
+\begin{center}\small
+\begin{tabular}{lcccc}\toprule
+& 2222, 2226 & 2223, 2225 & 2233, 2239 & 2235, 2237\\\midrule
+proven lower bound & $2$ & $6$ & $3/2$ & $3/10$\\
+smallest $\mathcal D$ found & $2.000000$ & $6.000000$ & $1.500000$ & $0.300000$\\\bottomrule
+\end{tabular}
+\end{center}
+
+2235 almost exists. The best splitting found for it has the symmetry of a cube: $B$ carries a spin $\frac12$, and $C$ the three-dimensional representation of the cube group in which the operators are those of the spin $1$, called $L_i$ here, up to a sign for quarter turns. Both the spin $\frac52$ and $B\otimes C$ are a sum of the same two different representations, of dimensions $2$ and $4$. One phase between them is free, and for every phase $\tr_CJ_i=x\,\sigma_i$ and $\tr_BJ_i=y\,L_i$ with $x+2y=-\frac12$, because $\frac12\sigma_i+L_i$ does not see the phase. Hence $\mathcal D=6(x^2+y^2)\ge\frac3{10}$ in this family, with equality for $x=-\frac1{10}$, $y=-\frac15$. This value occurs, because the phase $\varphi$ gives $x=\frac7{18}+\frac{8\sqrt{10}}9\cos\varphi$. And nothing does better.
+
+\begin{prop}\label{p:2235}
+Every identification of $\C^2\otimes\C^3$ with the spin $\frac52$ has $\mathcal D\ge\frac3{10}$, and one with the symmetry of a cube reaches it.
+\end{prop}
+\begin{proof}
+Let $V$ be the spin $\frac52$, $U\colon V\to\C^2\otimes\C^3$ the identification, and $R=(U\otimes U)^\dagger F_B(U\otimes U)$ the swap of the two $B$'s, seen on $V\otimes V$. This space is the sum of the spins $0,1,\dots,5$; let $P_i$ project onto the spin $i$. There $F_BF_C$ is $(-1)^{i+1}$ and $W$ is $\frac12i(i+1)-\frac{35}4$, so
+\[\mathcal D=\tr W(F_B+F_C)=\tfrac{375}2-28\tr P_1R-18\tr P_3R .\]
+The other numbers that $R$ has to offer are $\tr T_qR$, where $T_0,\dots,T_{2J}$ are the operators from one of these six spins to another one, or to itself, that turn like the vectors of a spin $J$. There are twelve sets of short combinations $H_a=(H_{a,0},\dots,H_{a,2J})$ of these numbers, minus constants for $J=0$, and twelve positive definite matrices $S$ of fractions, with $140$ entries in all, such that for every $U$
+\[\mathcal D-\tfrac3{10}=\sum_{\text{12 sets}}\ \sum_{a,b}S_{ab}\sum_{q=0}^{2J}\tbinom{2J}q^{-1}\,\overline{H_{a,q}}\,H_{b,q}.\]
+The right side is a sum of squares. With $U^{-1}$ in place of $U^\dagger$ and $\pm H_{a,2J-q}$ in place of $\overline{H_{a,q}}$ both sides make sense for every invertible matrix $U$. Then they are matrix elements of $V^{\otimes4}\otimes V^{*\otimes4}$ that do not change under $GL_2\times GL_3$ on one side and the spin group on the other. These functions form a space of dimension $199$ (Peter and Weyl). So it is enough to compare the two sides at $200$ matrices of whole numbers at which $199$ such functions are independent. A program in the archive does all of this in whole numbers and fractions.
+\end{proof}
+With $n$ copies of $U$ alone, semidefinite programming gives the lower bounds $-22.5$, $-9.8$, $-0.99$ and $0.2999$ for $n=2,3,4,5$, in rounded numbers; Theorem~\ref{t:formula} is the case $n=2$. Whether the cube is the only best splitting is open. All $40$ random searches ended there.
+
+\section{A formula for \texorpdfstring{$2\times b\times c\times c$}{2 x b x c x c}}\label{s:family}
+Let $\omega=e^{2\pi\ii/c}$, let $X\ket j=\ket{j+1}$ and $Z\ket j=\omega^j\ket j$ be the shift and the clock on $\C^c$, and $O(x,y)=X^xZ^y$ for a point $g=(x,y)$ of the $c\times c$ grid $\mathbb Z_c\times\mathbb Z_c$. For a $c\times c$ matrix $M$ let $\kett M=\sum M_{ij}\ket i\ket j$. Choose $b$ pairs of points $(g_k,g_k+v_k)$, all $2b$ points different, and phases $\beta_k$, and put
+\begin{equation}\label{e:family}
+\ket\psi=\frac1{\sqrt{2bc}}\sum_{k=1}^{b}\Bigl(\beta_k\ket0_A\ket k_B\kett{O(g_k)}_{CD}+\ket1_A\ket k_B\kett{O(g_k+v_k)}_{CD}\Bigr).
+\end{equation}
+The $2b$ operators are different, hence orthogonal, so $AB$ is maximally mixed. Each of them is unitary, so the only parts of $\rho_{AC}$ and $\rho_{AD}$ that could spoil uniformity are the cross terms between $\ket0_A$ and $\ket1_A$. They vanish if
+\begin{equation}\label{e:cross}
+\sum_k\bar\beta_k\,O(g_k+v_k)\,O(g_k)^\dagger=0\qquad\text{and}\qquad\sum_k\bar\beta_k\,O(g_k)^\dagger\,O(g_k+v_k)=0 .
+\end{equation}
+For $v=(0,s)$ the two products are $\omega^{-sx}Z^s$ and $Z^s$; for $v=(1,0)$ they are $X$ and $\omega^{-y}X$. So (\ref{e:cross}) holds if the pairs fall into groups of the following kinds.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item[(I)] At least two pairs with the same $v$ on one line in the direction of $v$; the phases are all roots of unity of the order of the group.
+\item[(II)] $v=(0,1)$, $c\ge3$, one pair on each of the $c$ lines $x=0,\dots,c-1$, with phases $\omega^x$: the two sums are $\sum_x\omega^{-2x}=0$ and $\sum_x\omega^{-x}=0$.
+\end{enumerate}
+It remains to pack such groups into the grid.
+
+\begin{proof}[Proof of Theorem~\ref{t:is} (f)]
+Let $b$ be the third number and $c$ the size of the two equal ones.
+
+\emph{$c\ge6$ even.} Every line $x=\text{const}$ holds $h=c/2$ disjoint pairs with $v=(0,1)$, in total $ch=c^2/2\ge b$. Take $k=\ce{b/h}\le c$ groups (I), as equal as possible, on different lines. No group has more than $h$ pairs. None has fewer than two: this is clear for $k=1$, and for $k\ge2$ we have $b\ge(k-1)h+1\ge3k-2\ge2k$.
+
+\emph{$c\ge7$ odd.} Now $h=(c-1)/2\ge3$ pairs fit on each line $x=\text{const}$ if the row $y=0$ stays free. This gives every $b\le ch$ as before. The free row holds up to $h$ pairs with $v=(1,0)$, and $ch+h=(c^2-1)/2$ is the largest $b$ there is. So $b=ch+r$ with $2\le r\le h$ is done by one more group, and $b=ch+1$ by taking one pair away from a full line and putting a group of two into the free row.
+
+\emph{$c=5$.} For even $b$, put groups of two on the lines $x=\text{const}$ (rows $1$ to $4$) and, for $b=12$, one into the row $y=0$. For odd $b\ge5$, put one group (II) on the rows $0,1$, and groups of two with $v=(1,0)$ into the rows $2,3,4$. This leaves $b=3$, which is 2355; it is proven in Section~\ref{s:seven}.
+
+\emph{$c=4$.} Use $v=(0,2)$. The factor $\omega^{-2x}$ is the same on the lines $0,2$ and on the lines $1,3$. So there are two groups with room for four pairs each, and every $b$ from $2$ to $8$ is a sum of one or two numbers between $2$ and $4$.
+
+\emph{$c=3$.} Here $b\le4$. For $b=3$ take one group (II). For $b=4$ see the state 2334 in the appendix, and $b=2$ is the hole 2233.
+
+\emph{$c=2$.} Then $b=2$, the hole 2222.
+\end{proof}
+
+\begin{rem}[a sketch, not used below]
+The same works for a party $A$ with $a$ levels: replace the pairs by runs $(x;y),(x;y+1),\dots,(x;y+a-1)$ of $a$ points on a line, in groups of $s\ge a$ runs, with phases $e^{2\pi\ii ik/s}$ for level $i$ and run $k$. This gives AME states on $a\times b\times c\times c$ whenever $a\le b\le c\fl{c/a}$ and $c\ge a(2a-1)$.
+\end{rem}
+\textit{Where it came from.} Mara found a state for 2344 with only $16$ nonzero entries. Written in another basis as
+\[\frac1{\sqrt{12}}\sum_{a=0}^1\sum_{k=0}^2\sum_{p=0}^1(-1)^{ap}\,e^{2\pi\ii ak/3}\,\ket a_A\ket k_B\ket{\beta_k}_{C_1D_1}\ket{pp}_{C_2D_2}\]
+with three different Bell states $\beta_k$ it fits on one line, and (\ref{e:family}) is what remains when the $4$ is replaced by $c$.
+
+\section{Large states from small ones}\label{s:glue}
+Call $(b,c,d)$ a \emph{code} if there is a pure state of the qubit $A$ and $B$, $C$, $D$ for which $AB$, $AC$ and $AD$ are maximally mixed. (Then $BCD$ contains a two-dimensional space of states that all have maximally mixed parts: a pure quantum code of distance 2 with unequal alphabets, see \cite{WYFO}.) The order of $b,c,d$ does not matter. A code needs $2\max(b,c,d)\le$ the product of the other two, and under this condition a code and an AME state are the same thing.
+
+\begin{lem}[gluing]\label{l:glue}
+Let $T$ be a set of triples $t=(B_t,C_t,D_t)$ of sets of levels of $B$, $C$ and $D$, such that any two different triples are disjoint in at least two of the three parties. For every $t$ let $\psi_t$ be a code on these levels, together with $A$. Let $p_t>0$ be numbers for which the function $\sum_tp_t\,\chi_{B_t}/|B_t|$ is constant on the levels of $B$, where $\chi$ is $1$ on the set and $0$ elsewhere, and the same for $C$ and $D$. Then $\sum_t\sqrt{p_t}\,\psi_t$ is, up to normalization, a code on the whole.
+\end{lem}
+\begin{proof}
+$\rho_{AB}$ is the sum over $t,t'$ of $\sqrt{p_tp_{t'}}\tr_{CD}\ket{\psi_t}\bra{\psi_{t'}}$. If $t\neq t'$, they are disjoint in $C$ or in $D$, and the term vanishes. What is left is $\sum_tp_t\,\frac{\1}2\otimes\frac{\1_{B_t}}{|B_t|}$, which is a multiple of $\1$. The same for $AC$ and $AD$.
+\end{proof}
+For three parties and sets of size one this is the grid method of Gonz\'alez-Lociga and Ball (\cite{GB}, Theorem~32), who suggest extending it to more parties. In most cases below, $B$, $C$ and $D$ are cut into blocks, and $T$ consists of block triples that share at most one block. The condition then says that the $p_t$ of the triples at each block add up to the size of the block divided by the size of the party.
+
+\begin{lem}[halves]\label{l:half}
+Cut $B$, $C$, $D$ into two blocks each and take the four triples $111$, $122$, $212$, $221$. With $x=b_1/b$, $y=c_1/c$, $z=d_1/d$ the weights are
+\[p_{111}=\tfrac12(x+y+z-1),\quad p_{122}=\tfrac12(1+x-y-z),\quad p_{212}=\tfrac12(1+y-x-z),\quad p_{221}=\tfrac12(1+z-x-y).\]
+If none of them is negative and the pieces with positive weight are codes, $(b,c,d)$ is a code.
+\end{lem}
+This is immediate. If all three are cut in half again and again, four of the eight corners are kept each time. The picture is the Sierpinski pyramid.
+
+\begin{lem}[chain]\label{l:chain}
+Cut $B$ into two blocks with sizes $b_1=\fl{b/2}$ and $b_2=\ce{b/2}$, and $C$ and $D$ into $n\ge2$ blocks each, with sizes $c_i=\fl{ic/n}-\fl{(i-1)c/n}$ and $d_i=\fl{id/n}-\fl{(i-1)d/n}$ for $i=1,\dots,n$. If $b\ge5$, $c/n\ge3$, $d/n\ge3$ and the pieces $(b_1,c_i,d_i)$ and $(b_2,c_i,d_{i+1})$ are codes ($i+1$ is taken modulo $n$), then $(b,c,d)$ is a code.
+\end{lem}
+\begin{proof}
+Any two of these $2n$ triples share at most one block. The weights $u_i$ of $(b_1,c_i,d_i)$ and $v_i$ of $(b_2,c_i,d_{i+1})$ have to satisfy $\sum_iu_i=b_1/b$, $u_i+v_i=c_i/c$ and $u_{i+1}+v_i=d_{i+1}/d$. Let $e_i$ and $f_i$ be the fractional parts of $ic/n$ and $id/n$, and $\bar e$, $\bar f$ their mean values over $i=1,\dots,n$. Then $c_i/c=\frac1n-(e_i-e_{i-1})/c$, the same for $d$, and the solution is
+\[u_i=\frac{b_1}{bn}+\frac{e_{i-1}-\bar e}c-\frac{f_i-\bar f}d,\qquad v_i=\frac{b_2}{bn}-\frac{e_i-\bar e}c+\frac{f_i-\bar f}d .\]
+The fractional parts are evenly spaced in $[0,1)$, so they differ from their mean by less than $\frac12$, and the last two terms together are less than $\frac12(\frac1c+\frac1d)\le\frac1{3n}$ in size. The first term is at least $\frac2{5n}$. So all weights are positive.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:is} (a)]
+In (a) we have $2d\le4b+4\le b^2\le bc$, so we look for codes. Let $b\ge11$ and halve all three (Lemma~\ref{l:half}), rounding down for one block and up for the other. The smallest size of a piece is at least $\fl{b/2}\ge5$, the largest at most $\ce{d/2}\le b+1\le2\fl{b/2}+2$. So the pieces satisfy (a) again. The numbers $x,y,z$ lie between $\frac25$ and $\frac35$, so all weights are at least $\frac1{10}$. By induction it remains to settle the $371$ triples with $5\le b\le10$ and $b\le c\le d\le2b+2$. Of these, $120$ have two equal sizes and are covered by the formula of Section~\ref{s:family}, $31$ are proven one by one in whole numbers (Section~\ref{s:seven}), and the other $220$ are glued from smaller ones. For the gluing three patterns are enough: the four triples of Lemma~\ref{l:half}, and $\{111,221,122,213\}$ and $\{111,122,213,224\}$, where $D$ has three or four blocks. A program that uses only whole numbers prints for each of the $371$ triples how it is made.
+\end{proof}
+
+\begin{proof}[Proof of (b)]
+Let $d\le2c$, and first $10\le b\le14$. Use one chain with $n$ blocks, where $n$ is an integer between $\frac c6$ and $\frac c4$. There is one, because $c\ge10$. Then $\frac cn$ lies between $4$ and $6$ and $\frac dn$ between $4$ and $12$. So a piece has $5$, $6$ or $7$ levels of $B$, $4$, $5$ or $6$ of $C$ and at most $12$ of $D$. Because of $d\le2c$ only $72$ kinds of pieces can occur. All of them are codes in the list (h), which does not depend on (b).
+
+Now let $b\ge15$. If $d\le2b+2$, use (a). Otherwise $c\ge b+2$. Use one chain with $n=\ce{2c/b}\ge3$. The number $x=c/n$ satisfies $x\le b/2$ and $x>b/3$, and $x\ge5$, because $c(b-10)\ge5(b+2)>5b$ gives $\frac{2c}b+1\le\frac c5$. Let $s=\fl x\ge5$. All sizes of pieces are at least $s$, and the largest is at most $\ce{d/n}\le\ce{2x}\le2s+2$ or $\ce{b/2}\le\ce{\frac32x}\le2s+2$. So the pieces are covered by (a).
+\end{proof}
+
+\begin{proof}[Proof of (d)]
+Let $2d=bc$. Cut the rectangle of all pairs of a level of $B$ and a level of $C$ into smaller rectangles, and give each rectangle of size $x\times y$ its own block of $xy/2$ levels of $D$ and the weight $xy/(bc)$. Two rectangles are disjoint in $B$ or in $C$, and all are disjoint in $D$. So Lemma~\ref{l:glue} applies, and it is enough to find a tiling by rectangles for which $(x,y,xy/2)$ is a code. If $b\ge4$, one of $b,c$ is even, and strips of width $2$ do it: the pieces are $2\times2\times y\times y$ with $y\ge4$ (Section~\ref{s:family}). If $b=3$, then $c\ge4$ is even and a sum of fours and sixes, and the pieces are 2346 and 2369 (Section~\ref{s:seven}). If $b=2$, then $d=c$, and the state exists for $c\ge4$ (Section~\ref{s:family}). There remain 2222 and 2233.
+
+Let $d=bc$. Take $\frac1{\sqrt{bc}}\sum_{r,s}\ket{a_{rs}}_A\ket r_B\ket s_C\ket{rs}_D$, where the qubit state $\ket{a_{rs}}$ points to the angle $2\pi(\frac rb+\frac sc)$ on the equator of the Bloch sphere. For fixed $r$ or fixed $s$ these directions add up to $0$. So $AB$ and $AC$ are maximally mixed, and $BC$ and $D$ are, too.
+\end{proof}
+
+\section{Quaternions on a grid}\label{s:diag}
+Think of the product states $\ket r_B\ket s_C$ as the cells of a $b\times c$ array, with rows $r=0,\dots,b-1$ and columns $s=0,\dots,c-1$. Call a set of cells a \emph{rook set} if rooks standing on them would not attack each other: no two cells share a row or a column. Every rook set will carry a small system of its own, and the rooks take care that these do not disturb each other. For three parties such grids are the method of Gonz\'alez-Lociga and Ball (\cite{GB}, Theorem~32), and Shen and Chen (\cite{SC}, Theorem~7) used diagonals. Here every rook set also carries the qubit, and several levels of $D$.
+
+\begin{lem}[vectors]\label{l:vec}
+Let $w_1,\dots,w_n\in[0,1]$ have the sum $2f$, where $f$ is even, or $f\ge5$, or $f=3$ and all $w_r$ are equal. Then there are vectors $u_r\in\C^2\otimes\C^f$ with $|u_r|^2=w_r$ and $\sum_r\ket{u_r}\bra{u_r}=\1$, such that the qubit is maximally mixed in every $u_r$.
+\end{lem}
+\begin{proof}
+We use a theorem of Horn \cite{Horn} in this form: if the list $w$ is majorized by a list $\nu$ (filled up with zeros), there is a real matrix $T$ with orthonormal columns and $\sum_kT_{rk}^2\,\nu_k=w_r$.
+
+\emph{$f$ even.} The four vectors
+\[\tfrac1{\sqrt2}(\ket{00}+\ket{11}),\quad\tfrac{\ii}{\sqrt2}(\ket{00}-\ket{11}),\quad\tfrac{\ii}{\sqrt2}(\ket{01}+\ket{10}),\quad\tfrac1{\sqrt2}(\ket{01}-\ket{10})\]
+are an orthonormal basis of $\C^2\otimes\C^2$. Read as a $2\times2$ matrix, every \emph{real} combination of them is a quaternion, a multiple of a unitary matrix. So $\C^2\otimes\C^f$, a sum of $f/2$ such spaces, contains a real space $H$ of dimension $2f$, spanned by an orthonormal basis, and in every vector of $H$ the qubit is maximally mixed. The list $w$ is majorized by $2f$ ones. Take the rows of $T$ as coordinates in $H$.
+
+\emph{$f\ge5$ odd.} Write $\C^f=\C^3\oplus\C^{f-3}$. With a basis $e_1,e_2,e_3$ of $\C^3$ and indices modulo $3$, the six vectors
+\[p_j=\tfrac1{\sqrt2}\bigl(\ket0e_j+\ket1e_{j+1}\bigr),\qquad p'_j=\tfrac{\ii}{\sqrt2}\bigl(\ket0e_j-\ket1e_{j+1}\bigr)\]
+are an orthonormal basis of $\C^2\otimes\C^3$. In $xp_j+yp'_j$ with real $x,y$ the qubit is maximally mixed. It stays so if a vector of the space $H$ that belongs to the even number $f-3$ is added, because the two are orthogonal in the second factor.
+
+Write the $w_r$ in a row and cut off three groups $K_1,K_2,K_3$, one after the other, each as short as possible with a sum of at least $2$. The sums are $2+\beta_j$ with $0\le\beta_j<1$; after two groups more than $2f-6\ge4$ is left, so there is a third one. The list of $\beta_1,\beta_2,\beta_3$ and of all $w_r$ outside the groups has the sum $2(f-3)$ and entries in $[0,1]$. By the first case there are vectors $h_1,h_2,h_3$ and $h_r$ in $H$ with these squared lengths, whose $\ket h\bra h$ add up to $\1$. Within $K_j$ the list of the $w_r$ is majorized by $1,1,\beta_j$. Let $T$ be the matrix that belongs to it, and
+\[u_r=T_{r1}\,p_j+T_{r2}\,p'_j+T_{r3}\,h_j\quad(r\in K_j),\qquad u_r=h_r\quad\text{outside the groups}.\]
+(If $K_j$ has only two members, both weights are $1$ and $\beta_j=0$; then leave out the third column.) The lengths are right. The columns of $T$ are orthonormal, so the $\ket{u_r}\bra{u_r}$ of $K_j$ add up to $\ket{p_j}\bra{p_j}+\ket{p'_j}\bra{p'_j}+\ket{h_j}\bra{h_j}$, and all of them to $\1$.
+
+\emph{All $w_r=2f/n$, for any $f\ge2$.} Let $\zeta=e^{2\pi\ii/n}$ and
+\[u_r=\frac1{\sqrt n}\sum_{k=0}^{f-1}\bigl(\zeta^{2kr}\ket0+e^{2\pi\ii k/f}\zeta^{(2k+1)r}\ket1\bigr)\ket k\qquad(r=0,\dots,n-1).\]
+The $2f\le n$ exponents are different, so $\sum_r\ket{u_r}\bra{u_r}=\1$, and because of $\sum_ke^{2\pi\ii k/f}=0$ the qubit in every $u_r$ is maximally mixed.
+\end{proof}
+
+\begin{lem}[grid]\label{l:diag}
+Let the cells be divided into rook sets, and let every cell carry a number $\omega\in[0,1]$, such that all rows have the sum $2d/b$ and all columns the sum $2d/c$. Let the sum over every rook set be $2f$ with an integer $f\ge0$, $f\ne1$, and if $f=3$, let $\omega$ be constant on the set. Then $(b,c,d)$ is a code.
+\end{lem}
+\begin{proof}
+Give every rook set its own $f$ levels of $D$; together these are $d$ levels. For every rook set take the vectors of Lemma~\ref{l:vec}, one vector $u_{rs}\in A\otimes D$ for each cell, and let
+\[\ket\psi=\frac1{\sqrt{2d}}\sum_{r,s}\ket r_B\ket s_C\otimes u_{rs} .\]
+Then $\rho_{AD}=\frac1{2d}\sum_{r,s}\ket{u_{rs}}\bra{u_{rs}}=\frac1{2d}\1$. In $\rho_{AB}$ two different cells could only meet if they are in the same column, because $C$ is traced out, and in the same rook set, because $D$ is traced out. No two cells are. So $\rho_{AB}=\frac1{2d}\sum_{r,s}\ket r\bra r\otimes\frac{\omega_{rs}}2\1$, and since all rows have the same sum, this is a multiple of $\1$. The same holds for $\rho_{AC}$ and the columns.
+\end{proof}
+\textbf{An example to check by eye.} This table proves that $2\times5\times6\times14$ has an AME state.
+\[\begin{array}{|c|c|c|c|c|c|}\hline
+\mathbf5&\underline1&e&b&c&d\\\hline
+d&\mathbf4&\underline2&a&e&c\\\hline
+e&d&\mathbf3&\underline3&a&b\\\hline
+b&c&d&\mathbf2&\underline4&a\\\hline
+a&b&c&e&\mathbf1&\underline5\\\hline
+\end{array}\]
+A letter is a full cell, $\omega=1$, and a number is the empty part $1-\omega$ in fifteenths. The numbers in every row add up to $6$ and in every column to $5$, so all rows and all columns are filled equally. There are seven rook sets: the bold numbers, the underlined numbers, and the letters $a$ to $e$. The bold numbers add up to $15$, so one of their five cells is empty in total and four are full; the same holds for the underlined ones. So $f=2$ for each of the seven, and $d=14$.
+
+\begin{proof}[Proof of Theorem~\ref{t:is} (c), first part]
+Let $b\ge8$ and $\lambda=2d/c$, so $4\le\lambda\le b-4$. Count the columns modulo $c$. The rook sets are the \emph{diagonals} $T_j=\{(r,j+r):0\le r<b\}$ for $j=0,\dots,c-1$. We look for the number $\omega_j(r)$ in the cell $(r,j+r)$ in the form
+\[\omega_j(r)=\frac\lambda b+p_j(r)-p_{j-1}(r+1),\qquad p_j(0)=p_j(b)=0,\qquad\sum_jp_j(r)=0 .\]
+The rows then have the sum $c\lambda/b=2d/b$. In a column the $p$'s cancel in pairs, and the sum is $\lambda$. With $\Phi_j=\sum_rp_j(r)$ the sum over $T_j$ is $m_j=\lambda+\Phi_j-\Phi_{j-1}$.
+
+\emph{$d$ even.} Let $q$ be the denominator of $\lambda/4=d/(2c)$ in lowest terms, and
+\[m_j=4\Bigl(\fl{\tfrac{j\lambda}4}-\fl{\tfrac{(j-1)\lambda}4}\Bigr),\qquad\Phi_j=2\,\tfrac{q-1}q-4\Bigl(\tfrac{j\lambda}4-\fl{\tfrac{j\lambda}4}\Bigr),\qquad p_j(r)=\frac{\Phi_j}{b-1}\quad(0<r<b).\]
+The $m_j$ are multiples of $4$ and have the period $c$, because $c\lambda/4=\frac d2$ is an integer. The fractional parts of the numbers $j\lambda/4$ take the values $0,\frac1q,\dots,\frac{q-1}q$ equally often, so $\sum_j\Phi_j=0$, and $|\Phi_j|<2$. This gives
+\[\omega_j(0)=\frac\lambda b-\frac{\Phi_{j-1}}{b-1},\qquad\omega_j(r)=\frac{m_j-\lambda/b}{b-1}\quad(0<r<b-1),\qquad\omega_j(b-1)=\frac\lambda b+\frac{\Phi_j}{b-1} .\]
+These numbers lie between $0$ and $1$, because $\frac4b\le\frac\lambda b\le1-\frac4b$ and $\frac2{b-1}<\frac4b$, and because $4\le m_j\le b-1$.
+
+\emph{$d$ odd.} Now one of the sums has to be $2$ more than a multiple of $4$. It may be $6$, so we make $\omega$ constant on that diagonal. If $\lambda$ itself is such a number, $\omega=\lambda/b$ does it. Otherwise let $4k<\lambda<4k+4$, $h=4k+2$ and $\varphi=h-\lambda$, so $|\varphi|<2$. ($\lambda=4k$ is impossible, because then $d=2kc$ would be even.) For $0\le j<c$ let $\Phi_j=4(N_j-x_j)$, where $N_j$ is the integer nearest to $x_j=\frac14(j\lambda-\frac\varphi2)$. Then $\Phi_0=\frac\varphi2$ and $|\Phi_j|\le2$, and $x_j+x_{c-1-j}=\frac14(2d-h)$ is an integer, so $\Phi_{c-1-j}=-\Phi_j$ and $\sum_j\Phi_j=0$ if ties are rounded accordingly. So $m_0=h$, and the other $m_j$ are multiples of $4$. The choice
+\[p_0(r)=\frac{\varphi\,r}{b(b-1)},\qquad p_{c-1}(r)=-\frac{\varphi\,(b-r)}{b(b-1)}\qquad(0<r<b)\]
+makes $\omega=h/b$ constant on $T_0$. For the other $j$ let $p_j(r)=\frac{\Phi_j}{b-1}+y(r)$ with one function $y$ for all of them, so that $\sum_jp_j(r)=0$. This $y$ is less than $\frac3{b(c-2)}$ in size, so the estimates from above still hold, except on $T_1$ and $T_{c-1}$. There a term with $\varphi$ is added, which is smaller than $\frac1b$; but there $m_j\le b-2$, because $m_j=4k+4$ and $|\Phi_j|\le2$ are possible only if $\varphi\le0$, and then $\lambda\ge4k+2$. So the numbers $\omega$ stay between $0$ and $1$. (One case is left: if $j=\frac{c-1}2$ is a tie, $\Phi_j=\pm2$ there. Then add $C=\mp\frac2c$ to all $\Phi_j$, and $\frac C{b-2}$ to $p_0(r)$ for $1\le r\le b-2$ and to $p_{c-1}(r)$ for $2\le r\le b-1$. Now $|\Phi_j|\le2+\frac2c$, and the estimates still hold, because $\frac{2+2/c}{b-1}+\frac3{b(c-2)}<\frac4b$.)
+\end{proof}
+Nothing in this construction has to be searched for. The archive builds such states, for example on $2\times14\times21\times97$, and checks the numbers $\omega$ in fractions for all sizes with $b\le22$ and $c\le27$.
+
+\textbf{Near the edge.} If $2d$ is close to $bc$, only little is empty, $E=bc-2d$ cells' worth. For $0<E<c/b$ there is no state: $\rho_{BC}$ is a multiple of a projector, the rest of $B\otimes C$ has dimension $E$ and again a uniform marginal on $C$, so $Eb\ge c$. We now come within a factor of $3$ of this if $b$ is odd, and within a factor of $6$ if $b$ is even.
+
+\begin{proof}[Proof of Theorem~\ref{t:is} (c), second part]
+We show a little more. Let $b\ge12$, $d\ge2c$ and $E=bc-2d>0$. Then $(b,c,d)$ is a code
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item for odd $b$, if $E\ge3\frac cb$ or $E\ge c-b+1$;
+\item for even $b$, if $E\ge6\frac cb$ or $E\ge2(c-b)+4$, and if $4$ divides $E$, already for $E\ge4\frac cb$.
+\end{itemize}
+If $d\le4c$, the first part applies, because then $4\le\lambda\le8\le b-4$. So let $d\ge4c$.
+
+Let $\delta=1-\omega$ be the empty part of a cell. It needs the row sums $E/b$, the column sums $E/c$, and on a rook set $T$ a sum $\delta(T)=|T|-2f$. A rook set is \emph{full} if $\delta=0$ on it. Any even number of cells from $4$ on is allowed for a full rook set. Two full rook sets with odd numbers $p,q\ge9$ of cells can be cut into three with $p-3$, $q-3$ and $6$ cells: three cells of the first share a row or a column with at most six cells of the second, so three cells of the second can join them. We call this ($*$).
+
+\textbf{Step 1: far from the edge} ($E\ge c$ if $b$ is odd, $E\ge2c$ if $b$ is even). We use the diagonals again. Let $\kappa=E/c=b-\lambda$, so $\kappa\le b-8$, let $\beta$ be $1$ for odd and $0$ for even $b$, let $x_j=\frac j2(\kappa-\beta)$, let $q$ be the denominator of $\frac{\kappa-\beta}2$ in lowest terms, and in the cell $(r,j+r)$
+\[\delta_j(r)=\tfrac\kappa b-\Phi_j\,g(r)+\Phi_{j-1}\,g(r+1),\qquad\Phi_j=2\bigl(x_j-\fl{x_j}\bigr)-\tfrac{q-1}q,\]
+with $g(0)=g(b)=0$ and, for $0<r<b$,
+\[g(r)=\tfrac1{b-1}\ \ (b\text{ even}),\qquad g(1)=g(b-1)=\tfrac1b,\quad g(r)=\tfrac{b-2}{b(b-3)}\ \text{ otherwise}\ \ (b\text{ odd}).\]
+Because of $E\equiv bc$ modulo $2$ the number $x_c=\frac{E-\beta c}2$ is an integer. So everything has the period $c$ in $j$, $|\Phi_j|<1$, and $\sum_j\Phi_j=0$. As before, the rows and the columns have the right sums. Because of $\sum_rg(r)=1$ the sum over $T_j$ is
+\[D_j=\kappa-\Phi_j+\Phi_{j-1}=\beta+2\bigl(\fl{x_j}-\fl{x_{j-1}}\bigr),\]
+an integer with the parity of $b$, at least $2$ for even and at least $1$ for odd $b$, and $D_j<\kappa+2\le b-6$, hence $D_j\le b-8$. So $f=\frac{b-D_j}2\ge4$. It remains to see that $0\le\delta\le1$. For even $b$ the numbers are
+\[\delta_j(0)=\tfrac\kappa b+\tfrac{\Phi_{j-1}}{b-1},\qquad\delta_j(b-1)=\tfrac\kappa b-\tfrac{\Phi_j}{b-1},\qquad\delta_j(r)=\tfrac{D_j-\kappa/b}{b-1}\ \text{ otherwise},\]
+with $\kappa\ge2$. For odd $b$ they are $\frac{\kappa+\Phi_{j-1}}b$ and $\frac{\kappa-\Phi_j}b$ at the two ends, $\frac{D_j}b+\frac{\Phi_{j-1}}{b(b-3)}$ for $r=1$, $\frac{D_j}b-\frac{\Phi_j}{b(b-3)}$ for $r=b-2$, and $\frac{(b-2)D_j-\kappa}{b(b-3)}$ otherwise, with $\kappa\ge1$. All of them are between $0$ and $1$.
+
+\textbf{Step 2: $b$ and $c$ similar} ($c-b+1\le E\le c$ if $b$ is odd, $2(c-b)+4\le E<2c$ if $b$ is even). Here the empty part is made of spins. Let the rows be the weights $m_B$ of the spin $\frac{b-1}2$ and the columns the weights $m_C$ of the spin $\frac{c-1}2$. Let $Q$ be the projector onto the sum of some different total spins $J$ in $B\otimes C$, and $\delta$ its diagonal entries (sums of squares of Clebsch--Gordan coefficients). $Q$ commutes with all rotations, so its partial traces are multiples of $\1$, and $\delta$ has the right row and column sums if $\sum(2J+1)=E$. On the cells with $m_B+m_C=M$ the sum of $\delta$ is the number of $J$'s with $J\ge|M|$. The cells with $m_B+m_C\equiv M$ modulo $c$, for $-\frac c2<M\le\frac c2$, form a rook set $T_M$ with $b$ cells.
+
+\emph{$b$ odd.} Take one spin with $2J+1=E$. It occurs, because $c-b+1\le E\le b+c-1$ and $E\equiv c$ modulo $2$. So $\delta(T_M)$ is $1$ for $E$ of the rook sets, and there $f=\frac{b-1}2$. The other $c-E$, an even number, are full, and ($*$) does the rest.
+
+\emph{$b$ even.} Take two spins with $2J_1+1=\frac E2-g$ and $2J_2+1=\frac E2+g$, where $g=1$ if $\frac E2\equiv c$ modulo $2$, and $g=2$ otherwise. Both numbers are $\equiv b+c-1$, and they lie between $c-b+1$ and $c+1$, so both spins occur. Then $\delta(T_M)=2$ for $|M|\le J_1$ (and for $M=\frac c2$ if $J_2=\frac c2$, where $M=\pm\frac c2$ come together), and $T_M$ is full for $|M|>J_2$. This is as it should be. But for $J_1<|M|\le J_2$, $|M|<\frac c2$, we have $\delta(T_M)=1$ on an even number of cells. Such a $T_M$ contains $k=|M|-\frac{c-b}2\ge1$ cells with $m_B+m_C=M\mp c$. They lie in a corner of the array, in $k<\frac b2$ rows and columns, and $\delta=0$ there. For $M$ and $-M$ the corners are opposite. Take $k'$ of these cells out of $T_M$ and $k'$ out of $T_{-M}$, with $k'=3$ if $k\ge3$ and $k'=1$ otherwise. What is left of $T_M$ and $T_{-M}$ has $f=\frac{b-1-k'}2\ge4$. The $2k'$ cells are a full rook set. If $k'=1$, add two cells of a full $T_{M'}$, which keeps $b-2$ cells. There are enough of them: if $k<3$ for some $M$, then $2J_2+1\le c-b+3+2g\le c-b+7$, so at least $b-7\ge5$ of the $T_{M'}$ are full, and at most two are needed.
+
+\textbf{Step 3: close to the edge.} What is left are the $E<c-b+1$ for odd $b$ and the $E\le2(c-b)+2$ for even $b$. Let $N=E$ for odd and $N=\frac E2$ for even $b$. So
+\begin{equation}\label{e:size}
+N+b\le c+1\qquad\text{and}\qquad Nb\ge3c\quad(\text{or }Nb\ge2c\text{ if $b$ and $N$ are even}).
+\end{equation}
+\emph{Claim: there are $N$ disjoint rook sets $S_1,\dots,S_N$ with positive weights $x\le\frac2b$ in their cells, with the sum $1$ on every $S_i$, $\frac Nb$ in every row and $\frac Nc$ in every column.}
+
+\emph{From the claim to the code.} Give every $S_i$ a cell with $x=0$ in every row that it misses. There is room: at most $b-1$ columns are used by $S_i$ and at most $N-1$ by the others in this row, and $c>b+N-2$. Now all $S_i$ have $b$ cells. Of the other cells there are $c-N$ in every row and at most $b-1\le c-N$ in every column, because every column has a cell with $x>0$. By K\"onig's theorem they can be cut into $c-N$ rook sets with $b$ cells each. For even $b$ let $\delta=2x$; then $f=\frac{b-2}2$ on the $S_i$ and $\frac b2$ on the others. For odd $b$ let $\delta=x$; then $f=\frac{b-1}2$ on the $S_i$, the others are full, their number $c-E$ is even, and ($*$) applies.
+
+\emph{Proof of the claim: pairs.} Put the $S_i$ into $N_1=\fl{N/2}$ pairs, and one single $S'$ is left over if $N$ is odd. In the same way the rows are $b_1=\fl{b/2}$ pairs and perhaps a single row $r'$, and the columns $c_1=\fl{c/2}$ pairs and perhaps a single column $s'$. If $b$ is odd, $N\equiv c$ modulo $2$. A pair $a$ of $S$'s, a pair $\rho$ of rows and a pair $\gamma$ of columns are joined by two cells with the same weight:
+\begin{equation}\label{e:part}
+S_{a,i}\text{ gets the cell }(\rho_{i+v},\gamma_{i+w}),\qquad i=0,1,\text{ indices modulo }2,
+\end{equation}
+where $v,w\in\{0,1\}$ can be chosen. The weights are:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item Every pair $a$ puts the weight $\frac4b$ on every pair $\rho$ of rows. We call this the \emph{block} $(a,\rho)$. It may be cut into two parts with different $\gamma$, one with $v=0$ and one with $v=1$. A part may also lie in the single column: $S_{a,i}$ gets $(\rho_{i+v},s')$.
+\item \emph{Single items} have the weight $\frac2b$: for every $a$ the cells $(r',\gamma_{i+w})$ of $S_{a,i}$, and for every $\rho$ the cells $(\rho_i,\gamma_{i+w})$ of $S'$. The cell $(r',s')$ of $S'$ has the weight $\frac1b$.
+\end{itemize}
+So every $S_i$ has the sum $1$ and every row the sum $\frac Nb$, whatever the columns are. The columns have the right sums if every pair $\gamma$ gets the weight $\frac{2N}c$ and $s'$ gets $\frac Nc$.
+
+\emph{Cuts.} Put at most one single item into each pair of columns. There are not too many: for odd $b$ and $N$ also $c$ is odd and $N_1+b_1=\frac{N+b}2-1\le c_1$; otherwise there is at most one kind of them, $\frac N2$ or $\frac b2$ in number. After that every pair $\gamma$ has room for at least $\frac{2N}c-\frac2b\ge\frac4b$, or for $\frac{2N}c\ge\frac4b$ if there are no single items ($b$ and $N$ even), and the single column has room for $\frac Nc$ or $\frac Nc-\frac1b>0$. Now write the blocks in a row, as a walk on the $N_1\times b_1$ grid: with $L$ the least common multiple of $N_1$ and $b_1$ the $n$-th block is
+\[(n,\ n+\fl{n/L})\ \text{ if }N_1\le b_1,\qquad(n+\fl{n/L},\ n)\ \text{ if }N_1>b_1,\]
+modulo $N_1$ and $b_1$. Pour them in this order into one pair of columns after the other, the single column last, and cut a block where a pair is full. No block is cut twice, because every room except the last one is at least as large as a block.
+
+\emph{Choosing $w$.} The $S_i$ are disjoint rook sets if in every pair $\gamma$
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item parts with the same $a$ have different $w$, and the single item of $a$ has another $w$ than they;
+\item parts with the same $\rho$ have different $w-v$, and the single item of $\rho$ has a $w$ that is not one of these $w-v$;
+\end{itemize}
+and if in $s'$ all $a$ and all $\rho$ are different. How many blocks can have a part in $\gamma$? If the room is $y$ blocks, at most $\ce y+1$, and at most $\ce y$ if it begins or ends together with a block. Here $y\le A=\frac{Nb}{2c}$. Let $\mu$ be the smaller and $\nu$ the larger of $N$ and $b$, so $\nu\ge12$, and $\mu\ge4$ by (\ref{e:size}).
+
+(i) $\ce A+2\le\fl{\nu/2}$: by (\ref{e:size}) $A\le\frac{\nu\mu}{2(\nu+\mu-1)}\le\frac{\nu^2}{4\nu-2}$. This is less than $4$ for $\nu\le14$. For $\nu\ge15$ it is less than $\frac\nu4+\frac17$, and $\frac\nu4+\frac17+3\le\frac{\nu-1}2$. So of the two indices $a,\rho$ the one with more values, $\fl{\nu/2}$, never repeats in a $\gamma$, not even if the walk makes its extra step there (at most once, because $L\ge\fl{\nu/2}$).
+
+(ii) The other index runs through its $\fl{\mu/2}\ge2$ values in a fixed order, again and again. $A<\frac\mu2$ because $\nu<c$, so there are at most $\fl{\frac\mu2}+2$ blocks, and no value occurs more than twice. Since the first index does not repeat, $w$ can be chosen for all parts. In the single column the room is at most $\frac A2$ and ends with the last block, so there are at most $\ce{\frac\mu4}\le\fl{\frac\mu2}$ blocks, and nothing repeats.
+
+(iii) A single item has a free $w$ if its index does not occur twice in $\gamma$. For the index of (i) this is always so. The other kind has $\fl{\mu/2}$ items. The pairs of columns that take them have room for at most $A-\frac12$ blocks, so for parts of at most $\fl{\frac\mu2}+1$ blocks, and each of them refuses at most one item. Let the first pair of columns be one of them. It begins with a block and refuses nothing. By Hall's theorem the items can be distributed: $k<\fl{\mu/2}$ of these pairs together accept at least $\fl{\mu/2}-1\ge k$ items, and all of them together accept every item because of the first one.
+\end{proof}
+All of this has also been programmed twice, once by Claude, and once by Lucy from the text alone. For $12\le b\le40$ and $b\le c\le100$ there are $1\,603\,821$ allowed sizes with $c\le d$ and $2d<bc$. This proof, together with (b) and (f), decides all but $8497$ of them.
+
+This proof is Claude's. The same evening Lucy and Mara had found two other ways to the edge, and none of the three had seen the others': intervals that slide along diagonals, for $b\ge80$ and $E\ge20\frac cb$, and $2c$ blocks of $2\times2$ cells, which the packing theorem of Sauer and Spencer \cite{SS} keeps out of each other's way, for $36\frac cb\le E<c$. Both proofs are in the archive. (Mara's is written for even $d$; for odd $d$ first take out a full rook set of six cells.) In small arrays a random search gets even closer, for example to $2\times9\times11\times48$, where three of $99$ cells are empty, and fewer are not allowed.
+
+\section{A walk on a grid}\label{s:walk}
+By Lemma~\ref{l:spin} the systems with $bc/2\le d<2bc$, $d\neq bc$, ask one question: can $k$ copies of a spin $j$, with $(2j+1)k=bc$, be put on $\C^b\otimes\C^c$ such that all partial traces of $J_1,J_2,J_3$ vanish? Let $N=2j+1$. We show that for $b,c\ge3$ the answer is yes for every divisor $N\ge2$ of $bc$.
+
+Think of the product states $\ket r_B\ket s_C$ as the cells $(r,s)$ of a $b\times c$ array, with rows counted modulo $b$ and columns modulo $c$. If two cells $P$ and $Q$ differ in row and column, the operator $\ket P\bra Q$ has no partial traces.
+
+\textbf{The walk.} Let $L$ be the least common multiple of $b$ and $c$, and
+\begin{equation}\label{e:walk}
+w_i=\bigl(i,\ i+\fl{i/L}\bigr),\qquad i=0,1,\dots,bc-1 .
+\end{equation}
+This walk goes along the diagonal, and each time it comes back to its start it moves over by one column. It visits every cell once, because one round covers the cells for which $s-r$ has a fixed value modulo $\gcd(b,c)$. If $b\ge4$ and $c\ge5$, \emph{any four consecutive cells differ pairwise in row and column}: over $h=1,2,3$ steps the walk moves by $(h,h)$ or $(h,h+1)$.
+
+\begin{proof}[Proof of Theorem~\ref{t:is} (e) for $b\ge4$]
+If $d\ge2bc$ or $d=bc$, the state exists anyway. The case $b=c=4$ is in Section~\ref{s:seven}. Otherwise exchange $b$ and $c$, if necessary, so that $c\ge5$ and so that $b$ is even if $bc$ is. Cut the walk into dominoes $\{w_0,w_1\},\{w_2,w_3\},\dots$; if $bc$ is odd, leave $w_0$ alone and take $\{w_1,w_2\},\{w_3,w_4\},\dots$ On a domino $\{P,Q\}$ we put two states with opposite values of $J_3$,
+\[\ket m=\tfrac1{\sqrt2}(\ket P+\ket Q),\qquad\ket{-m}=\tfrac1{\sqrt2}(\ket P-\ket Q),\]
+from the same copy of the spin or from two different ones. On the domino, $J_3=m\,(\ket P\bra Q+\ket Q\bra P)$ has no partial traces. $J_1$ and $J_2$ connect neighboring values of $m$. If these lie on consecutive dominoes, only operators $\ket P\bra Q$ with cells of different rows and columns appear, and again there are no partial traces.
+
+\emph{$k$ even.} Then $bc$ is even. Cut the sequence of dominoes into $k/2$ pieces of $N$ dominoes. A piece carries two copies of the spin: its $i$-th domino carries $\ket m$ of the first and $\ket{-m}$ of the second copy, with $m=j+1-i$.
+
+\emph{$k$ odd, $N$ odd.} Then $bc$ is odd. The single cell $w_0$ carries $\ket0$ of one copy, and the next $j$ dominoes its states $\ket m,\ket{-m}$ for $m=1,\dots,j$. The remaining $\frac{k-1}2N$ dominoes are used as before.
+
+\emph{$k$ odd, $N$ even.} Then $bc$ and $b$ are even. The first domino carries $\ket{\frac12}=\ket P$ and $\ket{-\frac12}=\ket Q$ of one copy, the next ones $\ket m,\ket{-m}$ for $m=\frac32,\dots,j$, and the rest is used as before. Now $J_3$ has the diagonal entries $\frac12$ and $-\frac12$ on the cells $(0,0)$ and $(1,1)$. To compensate this, mix the states of three other dominoes in another way: $\cos\theta\ket P+\sin\theta\ket Q$ and $-\sin\theta\ket P+\cos\theta\ket Q$ with the values $m$ and $-m$ give the entries $m\cos2\theta$ and $-m\cos2\theta$, which can be any number up to $|m|\ge\frac12$. Since $b$ is even, every $\{(2a,s),(2a+1,s+1)\}$ is a domino. Give $\{(0,1),(1,2)\}$ and $\{(2,0),(3,1)\}$ the entries $-\frac12,\frac12$, and $\{(2,1),(3,2)\}$ the entries $\frac12,-\frac12$. The diagonal of $J_3$ is then
+\[\begin{pmatrix}\frac12&-\frac12&0\\0&-\frac12&\frac12\\-\frac12&\frac12&0\\0&\frac12&-\frac12\end{pmatrix}\]
+in rows $0$ to $3$ and columns $0$ to $2$, and $0$ elsewhere. All its rows and columns add up to $0$, so $J_3$ has no partial traces.
+\end{proof}
+
+\textbf{Three rows.} For $b=3$ four cells cannot differ pairwise in row, so one domino cannot follow another. But single cells and dominoes can take turns. Let $\ket m$ and $\ket{-m}$ either have a cell each or be mixed on a domino, with diagonal entries $e$ and $-e$, where $|e|\le m$. As before, the cells of neighboring states have to differ in row and column; then $J_1$ and $J_2$ have no partial traces. So if $m$ is mixed, $m-1$ and $m+1$ are not, and the cells of $\pm(m-1)$ and $\pm(m+1)$ are all in the row that the domino leaves free. What remains is a puzzle with numbers: every row and every column of the diagonal of $J_3$ has to add up to $0$. Call a solution a \emph{tidy} splitting. Here is one for a single spin on $3\times9$, so $N=27$. It gives states on $2\times3\times9\times26$ and $2\times3\times9\times28$. A number $m$ stands for the state $\ket m$ in its cell. The two boxes are the only domino. It carries $\ket{13}$ and $\ket{-13}$, and the number in a box is the entry $e$ of $J_3$ in that cell.\par\nopagebreak
+{\centering\small\setlength{\arraycolsep}{5pt}\setlength{\fboxsep}{2pt}\renewcommand{\arraystretch}{1.3}
+$\begin{array}{ccccccccc}
+1&-1&5&-5&8&-8&-10&11&\bx{-1}{13}\\
+3&-9&-12&12&-6&6&9&0&-3\\
+-4&10&7&-7&-2&2&\bx{1}{13}&-11&4
+\end{array}$\par}
+
+\begin{lem}[growing]\label{l:grow}
+Let $\C^3\otimes\C^c$ have a tidy splitting into one spin with $3c$ levels, or into three spins with $c$ levels, such that for each spin $\ket j$ and $\ket{-j}$ leave a row free, three different ones in the case of three spins. Then $\C^3\otimes\C^{c+18}$, or $\C^3\otimes\C^{c+12}$, has a tidy splitting of the same kind.
+\end{lem}
+\begin{proof}
+Every spin gets new states at both ends. For three spins $a,b,c$ with $\ket{\pm j}$ not in the rows $0,1,2$, here are the $12$ new columns:\par\nopagebreak
+{\centering\small\setlength{\arraycolsep}{3pt}\setlength{\fboxsep}{2pt}\renewcommand{\arraystretch}{1.45}
+$\begin{array}{r|cccccccccccc}
+\text{row }0&4_c&\bar{4}_c&\bx{0}{5a}&1_a&\bx{0}{2b}&6_c&\bx{0}{5b}&\bar{1}_a&\bx{0}{2c}&\bar{6}_c&3_a&\bar{3}_a\\
+\text{row }1&\bx{-3}{2a}&1_b&\bar{3}_b&\bar{1}_b&\bar{4}_a&\bar{6}_a&3_b&\bx{0}{5b}&4_a&\bx{0}{2c}&\bx{3}{5c}&6_a\\
+\text{row }2&\bar{1}_c&\bx{3}{2a}&3_c&\bx{0}{5a}&4_b&\bx{0}{2b}&\bar{3}_c&1_c&\bar{4}_b&6_b&\bar{6}_b&\bx{-3}{5c}
+\end{array}$\par}\nopagebreak
+$4_c$ stands for the weight $j+4$ of the spin $c$, and $\bar4_c$ for $-(j+4)$. Two boxes with the same index are one domino: the boxes with $5a$ carry the weights $\pm(j+5)$ of the spin $a$, and the number in a box is the entry $e$ of $J_3$ in that cell. To check: every row and every column adds up to $0$, and so do the $j$'s in it; the cells of neighboring weights of a spin differ in row and in column, and so do the two cells of a domino; and $|e|\le j+x$. The new states $\ket{\pm(j+1)}$ lie in the rows that the old $\ket{\pm j}$ leave free, and the new last ones, $\ket{\pm(j+6)}$, leave three different rows free again. For one spin there is a similar block with $18$ columns, see Appendix~\ref{s:block}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:is} (e) for $b=3$]
+Let $N\ge3$ divide $3c$ (for $N=2$ see (d)). A direct sum over blocks of columns puts splittings with the same $N$ together. If $N=3n$ with $n\ge3$, then $n$ divides $c$, and it is enough to split $3\times n$ into one spin. If $N=3$, use $3\times3$, $3\times4$, $3\times5$; if $N=6$, $c$ is even, use $3\times4$ and $3\times6$. If $3$ does not divide $N$, then $N$ divides $c$, and it is enough to split $3\times N$ into three spins. The small ones of these splittings, namely $3\times n$ for $n\le20$, $3\times N$ for $N\le14$, and those for $N=3$ and $N=6$, are proven in Section~\ref{s:seven}. Tidy splittings that leave the rows free were found by a random search: for every class of $n$ modulo $18$ one with $n\le32$, for every class of $N$ modulo $12$ one with $N\le26$, and in each class all smaller ones are among those just listed. The search only guesses; the results are checked in fractions, and all of them are in the archive. Lemma~\ref{l:grow} does the rest.
+\end{proof}
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[scale=.8]
+\begin{scope}
+\fill[black!75] (0,3) rectangle (1,4);\fill[black!75] (1,2) rectangle (2,3);\fill[orange!55] (2,1) rectangle (3,2);\fill[orange!55] (3,0) rectangle (4,1);
+\draw[black!55] (0,0) grid (5,4);
+\foreach \r/\row in {0/{1,9,7,5,3},1/{3,1,9,7,5},2/{6,4,2,10,8},3/{8,6,4,2,10}}
+ \foreach \v [count=\s from 0] in \row { \ifnum\v=1 \node[white] at (\s+.5,3.5-\r) {$\v$}; \else \node at (\s+.5,3.5-\r) {$\v$}; \fi }
+\node[font=\small,align=center] at (2.5,-.75) {the walk on $4\times5$, cut into\\ dominoes $1,1,2,2,\dots,10,10$};
+\end{scope}
+\begin{scope}[xshift=8cm,yshift=-.5cm]
+\fill[black!10] (0,3) rectangle (5,4);\fill[black!10] (3,0) rectangle (4,5);\fill[black!75] (3,3) rectangle (4,4);
+\fill[orange!55] (1,1) rectangle (2,2);\fill[orange!55] (0,0) rectangle (1,1);
+\draw[black!55] (0,0) grid (5,5);
+\foreach \r/\row in {0/{-12,4,-5,11,2},1/{7,-7,9,0,-9},2/{-4,12,-2,-11,5},3/{10,1,-8,3,-6},4/{-1,-10,6,-3,8}}
+ \foreach \v [count=\s from 0] in \row { \ifnum\v=0 \node[white] at (\s+.5,4.5-\r) {$\v$}; \else \node at (\s+.5,4.5-\r) {$\v$}; \fi }
+\node[font=\small,align=center] at (2.5,-.75) {a magic square that is an AME state\\ on $2\times5\times5\times24$ and $2\times5\times5\times26$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: consecutive dominoes (here 1 and 2) never share a row or a column. Right: every row and column adds up to $0$, and the neighbors of a number ($-1$ and $1$ for $0$) are never in its row or column.}\label{f:grid}
+\end{figure}
+
+\textbf{Magic squares.} Sometimes no mixing is needed. Write the numbers $-j,\dots,j$, each $k$ times, into the cells such that all rows and columns add up to $0$ and link them to $k$ chains $-j,\dots,j$ in which neighbors never share a row or a column. Then the cells themselves can serve as the states $\ket m$, by the same argument. For odd $n\ge5$, $b=c=n$ and $k=1$ there is a formula, with $r$ and $s$ modulo $n$:
+\[v(r,s)=n\cdot\bigl(\tfrac{r+s}2\bmod n\bigr)+\bigl((s-r)\bmod n\bigr)-\tfrac{n^2-1}2 .\]
+$(r,s)\mapsto(\frac{r+s}2,s-r)$ is one-to-one, so every number from $-\frac{n^2-1}2$ to $\frac{n^2-1}2$ occurs once. In every row and column both digits run through $0,\dots,n-1$, so the sum is $0$. Adding $1$ to $v$ changes $(r,s)$ by $(-\frac12,\frac12)$, or by $(\frac12,\frac32)$ if the last digit was $n-1$, and for odd $n>3$ none of these is $0$ modulo $n$.
+
+\section{Two qubits}\label{s:two}
+\begin{proof}[Proof of Theorem~\ref{t:is} (g)]
+Let $c\le d\le2c$. Proposition~\ref{p:div} with $S=d$, $R=2c$ gives $d=2c$ or $d=N(2c-d)$, that is, $d/c=2-2/n$ with $n=N+1\ge2$. So only these ratios are allowed. For $2c<d\le3c$ take the mirror image. For $3c<d<4c$ the number $d-2c$ lies strictly between $c$ and $2c$ and does not divide $2c$, so nothing is allowed there. It remains to find the states. By Lemma~\ref{l:spin} we have to put $k=2c-d$ copies of the spin with $n=2c/k$ levels on $\C^2\otimes\C^c$, such that all partial traces of $J_1,J_2,J_3$ vanish. Copies can be put side by side in $C$.
+
+\emph{$d=2c$.} Take unit vectors $a_1,\dots,a_c\in\mathbb R^3$ with sum $0$ and
+\[P=\tfrac12(\1+T),\qquad T=\sum_{k=1}^c(a_k\cdot\sigma)_A\otimes(\sigma_z)_B\otimes\ket k\bra k_C .\]
+$T^2=\1$, and all partial traces of $T$ over one party vanish.
+
+\emph{$n$ odd.} Then $k$ is even, and it is enough to put two copies on $\C^2\otimes\C^n$. The level $i=0,\dots,n-1$ of the spin has $J_3=\frac{n-1}2-i$. Put it into the cell $(i\bmod2,\ i)$ for the first copy, and into $(i+1\bmod2,\ n-1-i)$ for the second. Two opposite values meet in every column, every row contains all values once, and neighboring levels differ in row and column. So all partial traces vanish.
+
+\emph{$n=2m$.} One copy fits on $\C^2\otimes\C^m$: put the level $i$ into the cell $(i\bmod2,\ \min(i,n-1-i))$. Again opposite values meet in every column, and neighboring levels differ in the row, so $\tr_BJ_a=0$. But $\tr_CJ_a\neq0$. Now put $k$ such copies side by side and turn the three operators $J_a$ of the $t$-th copy by a rotation $O_t$ of space; this is a change of basis in the copy. The sum of the $\tr_C$ vanishes if $\sum_tO_t=0$. For $k\ge4$ there are such rotations. They belong to unit quaternions $q_1,\dots,q_k$ with $\sum_tq_tq_t^{\mathsf T}=\frac k4\1$: the entries of $O_t$ are quadratic in $q_t$ and average to $0$. For $k=4$ take the quaternions $1,i,j,k$, and for $k\ge5$ take $q_t=\frac1{\sqrt2}(\cos\theta_t,\sin\theta_t,\cos2\theta_t,\sin2\theta_t)$ with $\theta_t=2\pi t/k$. So $2\times2\times km\times k(2m-1)$ has an AME state for every $m$ and every $k\ge4$. Fewer than four rotations never add up to $0$, because $\bigl\|\sum_tO_t\bigr\|^2=k(4-k)+8\sum_{s<t}\langle q_s,q_t\rangle^2$ (sum of the squared entries).
+
+There remain $k=1,2,3$. For $m\ge41$ these are Propositions~\ref{p:two} and~\ref{p:one}, so let $m\le40$. It is enough to have $k=1$, or $k=2$ and $k=3$. For $m=1$ see Section~\ref{s:family}. For $m=2$ and $m=3$ the case $k=1$ is one of the holes 2223 and 2235, and $k=2,3$ are the sizes $(4,6)$, $(6,9)$ and $(6,10)$, $(9,15)$. The states 2246 and 2247 are in the appendix. For $5\le m\le40$ the states with $k=1$ were found numerically and proven to exist by the contraction argument of Section~\ref{s:seven}. The key is to look for splittings of $\C^2\otimes\C^m$ that commute with time reversal; the states are then real in the magic basis of $AB$. At the solutions found the equations are independent for all these $m$.
+
+For $(6,9)$, $(6,10)$, $(9,15)$ there are $k\ge2$ copies, and at every solution found that commutes with time reversal $\frac{k(k+1)}2-1$ of the equations are dependent. So we give the equations $\tr_BJ_i=0$ some slack: the contraction argument then yields an exact projector $P'$ onto the larger total spins with $\tr_BP'=(1+\frac1n)\1-E$, where $E$ depends linearly on the slack. Let $p,q,s$ be the blocks of $P'$ with respect to $B$. From $P'^2=P'$ we get $pq=q(\1-s)$, and the formula for $\tr_BP'$ says $\1-s=p-\frac1n\1+E$. If $pe=e$, induction gives $pq^ie=(1-\frac in)\,q^ie+\sum_{l=1}^{i}q^lEq^{i-l}e$, hence $(\1-s)q^{n-1}e=\sum_{l=0}^{n-1}q^lEq^{n-1-l}e$. If also $sf=f$, then
+\begin{equation}\label{e:slack}
+f^\dagger\Bigl(\sum_{l=0}^{n-1}q^l\,E\,q^{n-1-l}\Bigr)e=0 .
+\end{equation}
+For $e$ and $f$ from the two $k$-dimensional eigenspaces these are linear equations for the slack, and at the solutions found they force it to be $0$.
+\end{proof}
+So for two qubits everything is settled, and the eight holes are all there are. What remains are the two propositions for $m\ge41$. The second one gives $k=2$ and $k=3$, too, but the first one is a formula, and the second one needs a computer.
+
+\subsection*{Two and three copies, for every $m$}
+\begin{prop}\label{p:two}
+For $k=2$ and $k=3$ and every $m\ge41$ the system $2\times2\times km\times k(2m-1)$ has an AME state.
+\end{prop}
+(The formula works for every $m\ge3$, but for small $m$ the states are known already.)
+
+\begin{proof}
+The spin $J$ with the $2m$ levels $\mu=-(m-\frac12),\dots,m-\frac12$ has $J_+\ket\mu=\sqrt{m^2-(\mu+\frac12)^2}\,\ket{\mu+1}$. It is enough to split one such spin into $\C^2\otimes\C^m$ with $\tr_BJ_i=0$ for all $i$ and $\tr_CJ_3=0$. For then we turn the $k$ copies by the angles $2\pi t/k$ about the third axis. The sum of these rotations is $k\,e_3e_3^{\mathsf T}$, and so the sum of all $\tr_C$ vanishes.
+
+\emph{One vector.} Let $\mu_c=(-1)^{c-1}(c-\frac12)$ for $c=1,\dots,m$, so these are $\frac12,-\frac32,\frac52,\dots$ Let $H$ be the span of the $\ket{\mu_c}$, $M$ the operator $J_3$ on $H$, and $K$ the conjugate-linear map with $K\ket\mu=\ket{-\mu}$. Then $\C^{2m}=H\oplus KH$, and $J_+$ exchanges the two halves. Take a unit vector $u=\sum_cu_c\ket{\mu_c}$ with all $u_c\ne0$ and an orthonormal basis $w_1,\dots,w_{m-1}$ of its complement in $H$. Put $u$ into the cell $(0,0)$, $Ku$ into $(1,0)$, $w_i$ into $(1,i)$ and $-Kw_i$ into $(0,i)$. Let $B_\pm$ be the real symmetric matrices on $H$ that join the levels with $\mu+\mu'=\mp1$ and have the entries $\sqrt{m^2-(\mu\pm\frac12)^2}$. Then $\langle Kv|J_+|w\rangle=v^{\mathsf T}B_+w$ and $\langle v|J_+|Kw\rangle=\overline{v^{\mathsf T}B_-w}$ for $v,w\in H$, and one reads off: $\tr_BJ_3=0$ if all $\bra{w_i}M\ket{w_j}$ are real, $\tr_BJ_+=0$ if $u^{\mathsf T}B_+w_i=\overline{u^{\mathsf T}B_-w_i}$ for all $i$, and $\tr_CJ_3=(2\bra uM\ket u-\tr M)\,\sigma_3$. Let $h_i$ be the eigenvectors of the compression of $M$ to the complement of $u$, and $w_i=\varepsilon_ih_i$ with phases $\varepsilon_i$. This gives the first condition, and the second for suitable $\varepsilon_i$ if $|u^{\mathsf T}B_+h_i|=|u^{\mathsf T}B_-h_i|$ for all $i$.
+
+Let $\rho_c=|u_c|^2$ and $F(x)=\sum_c\rho_c/(\mu_c-x)$. The $h_i$ are proportional to $(M-\lambda_i)^{-1}u$, where the $\lambda_i$ are the zeros of $F$. So we need $|P|=|Q|$ at the zeros of $F$ for the functions $P=\sum_c(B_+u)_cu_c/(\mu_c-x)$ and $Q=\sum_c(B_-u)_cu_c/(\mu_c-x)$. With $s=x+\frac12$, $t=x-\frac12$, $z_k=\sqrt{m^2-k^2}\,u_ku_{k+1}$ and $z_0=mu_1^2$ these are
+\[P=2s\sum_{k\text{ odd},\,k<m}\frac{z_k}{k^2-s^2},\qquad Q=-\frac{z_0}t+2t\sum_{k\text{ even},\,0<k<m}\frac{z_k}{k^2-t^2} .\]
+The phases of $z_0,\dots,z_{m-1}$ are free, because they determine those of $u_1,u_2,\dots$ one after the other. Let $\Phi(s)=F(s-\frac12)$ and $\Psi(t)=F(t+\frac12)$. Their poles are the odd numbers $\nu=\mu_c+\frac12$ and the even numbers $\tau=\mu_c-\frac12$. At a zero of $F$ both $|P|$ and $|Q|$ are $1$ if for all real $s$ and $t$
+\begin{equation}\label{e:pq}
+1-(m^2-s^2)\,\Phi(s)\Phi(-s)=|P|^2\qquad\text{and}\qquad1-(m^2-t^2)\,\Psi(t)\Psi(-t)=|Q|^2 .
+\end{equation}
+
+\emph{Phases.} Let the $\rho_c$ be positive with sum $1$. The second equation in (\ref{e:pq}) can be satisfied by a choice of the phases if its left side is $\ge0$ for real $t$ and $\le0$ for imaginary $t$. The first one can, if the same is true for its left side and $m\Phi(0)=\pm1$. Indeed, the left side times $\prod_k(s^2-k^2)^2/(4s^2)$ is then a polynomial in $X=s^2$ that is nonnegative for all real $X$. So it is $|q(X)|^2$ with a polynomial $q$ (Fej\'er and Riesz), and the partial fractions of $q$ over $\prod_k(k^2-X)$ give the $z_k$. Their absolute values are right, because the double poles agree. For the second equation the factor is $t^2\prod_k(t^2-k^2)^2/4$.
+
+\emph{A square.} Let $g$ be an even function on the odd numbers $\nu$ with $|\nu|\le m$, let $\sum_\nu g(\nu)=\frac1m$, and let the level with $\mu+\frac12=\nu$ have $\rho=(m+\nu)\,g(\nu)$. (For odd $m$ there is no level with $\nu=-m$, but there $\rho$ would be $0$.) Then $\Phi(s)=\frac1m+(m+s)L(s)$ with the odd function $L(s)=\sum_\nu g(\nu)/(\nu-s)$, and
+\[1-(m^2-s^2)\,\Phi(s)\Phi(-s)=\Bigl[(m^2-s^2)L(s)-\frac sm\Bigr]^2 .\]
+So the first equation in (\ref{e:pq}) holds with real $z_k$, whatever $g>0$ is. The same is true with $m-\nu$, and for the second equation with functions of $\tau$.
+
+\emph{The formula.} For odd $m$ let $N=16(m-1)m(m+1)(m+3)$ and
+\[\rho=(m+\nu)\,g(\nu),\qquad g(\nu)=\frac{3\,(7m^2+14m-16)-15\,\nu^2}N .\]
+For even $m$ let $n=m(m+2)$, $N=16m^2(m+1)(m+2)(m-2)(m+4)$ and
+\[\rho=(m-\tau)\,g(\tau),\qquad g(\tau)=\frac{3\,(7n+4)(n-4)-15\,(n+4)\,\tau^2}N\quad(\tau\ne0),\]
+\[g(0)=\frac{3\,(7n+4)(n-4)}N-\frac{3\,(3n-4)}{4m\,n\,(m-2)(m+4)} .\]
+All $\rho$ are positive, their sum is $1$, and $2\bra uM\ket u=\tr M$, so $\tr_CJ_3=0$. For even $m$ also $m\Phi(0)=-1$. These are sums of powers. For odd $m$ the first equation in (\ref{e:pq}) is a square and the second one is left, for even $m$ it is the other way round.
+
+\emph{What is left.} Let $a$ run through $2,4,\dots,m-1$ for odd $m$ and through $1,3,\dots,m-1$ for even $m$, let $T$ be $t^2$ or $s^2$, and
+\[\begin{aligned}G_a&=(m-a)(m+a+1)\,g(a+1)+(m+a)(m-a+1)\,g(a-1),\\H_a&=a\,\bigl[(m-a)(m+a+1)\,g(a+1)-(m+a)(m-a+1)\,g(a-1)\bigr],\end{aligned}\]
+\[R=-\frac{G_0}T+\sum_a\frac{G_a}{a^2-T},\qquad S=\sum_a\frac{H_a}{a^2-T}\]
+with $G_0=\frac{21}{16}$ for odd $m$ and $G_0=0$ for even $m$. The left side of (\ref{e:pq}) that remains is
+\[f=1+TR^2-(1+S)^2 ,\]
+and we have to show $f\ge0$ for $T>0$ and $f\le0$ for $T<0$. We use that all $G_a$ are positive, $\gamma=G_0+\sum_aG_a=\frac{3m+2}4$, $\sum_aH_a=-\frac m2$, and $H_a<0$ for $a>1$. For even $m$ we have $\sum_aH_a/a^2=0$, so $H_1>0$; moreover $\frac94\le G_1\le\frac{21}8$, $H_1\le\frac14$, and all $G_a\le3$.
+
+\emph{$0<T<m^2$.} Except for $a=1$, $G_a=G(a^2)$ and $H_a=-2a^2h(a^2)$ with polynomials $G$ and $h$ of degree $2$ and $1$. With $C=\sum_a\frac1{a^2-T}$, for odd $m$ minus $\frac1{2T}$, we get $R=GC+r$ and $1+S=E-2ThC$, where $G,h,r,E$ are rational functions of $T$. So $f$ is a quadratic function of $C$, and it is positive for every real $C$ if $G^2-4Th^2>(GE+2Thr)^2$, because on the line $2Th\,R+G\,(1+S)=GE+2Thr$ the smallest value of $TR^2-(1+S)^2$ is $-(GE+2Thr)^2/(G^2-4Th^2)$. For odd $m$ the difference of the two sides of the inequality is
+\[\frac{9\,(m^2-T)\,p(T)}{1024\,m^2(m-1)^2(m+1)^2(m+3)^2},\]
+\[\begin{aligned}p(T)={}&(2200m+4800)\,T^2-(5600m^3+16615m^2-4220m-18420)\,T\\&+3528m^5+13671m^4-2940m^3-37044m^2+4704m+7056 ;\end{aligned}\]
+$p$ falls on $[0,m^2]$, and $p(m^2)=128m^5+1856m^4+1280m^3-18624m^2+4704m+7056>0$. For even $m$ it is a positive factor times $T(m^2-T)$ times a cubic polynomial in $T$, and with $T=(2+m^2y)/(1+y)$ all coefficients of this polynomial in $y$ and $m-6$ are positive. That leaves $0<T\le2$.
+
+\emph{$m$ even, $0<T<1$.} Here $0<S\le\frac{TH_1}{1-T}$ and $R\ge\frac{G_1}{1-T}$, so $f\ge\frac T{(1-T)^2}\,(G_1^2-2H_1-H_1^2)>0$.
+
+\emph{$m$ even, $1<T\le2$.} Here $S<0$. If $S\ge-2$, then $f\ge TR^2$. If not, $f\ge R^2-S^2$, and $|R|-|S|\ge G_1-H_1-\sum_{a\ge3}\frac{G_a+|H_a|}{a^2-2}\ge2-\frac65$, because $\sum_{a\ge3}\frac1{a^2-2}<0.28$ and $\sum_{a\ge3}\frac{|H_a|}{a^2}=H_1$.
+
+\emph{$T\ge m^2$.} Now $|R|\ge\gamma/T$, and $S\le S^*/T$ with $S^*=\sum_{a>1}|H_a|\frac{m^2}{m^2-a^2}\le m\,(1+\frac14\ln2m)$. (Here $|H_a|=2a^2\,\bigl(A\,(m^2-a^2)+B\bigr)$ with $0<A\le\frac3{m^4}$ and $0<B\le\frac1{2m^2}$. Moreover $\sum_aa^2\le\frac16m^3$, and $\sum_a\frac{a^2}{m^2-a^2}\le\frac14m\ln2m$, because $\frac{a^2}{m^2-a^2}=\frac m2\bigl(\frac1{m-a}+\frac1{m+a}\bigr)-1$ and the numbers $m\pm a$ are different odd numbers below $2m$.) If $S\ge0$, then $Tf\ge\gamma^2-2S^*-S^{*2}/m^2>0$. If $S<0$, which is possible for even $m$, then $S>-1$ and $f\ge TR^2$.
+
+\emph{$T=-Y<0$, $m$ odd.} With $X=\sum_a\frac{G_a}{a^2+Y}$ we have $Y\bigl(\frac{G_0}Y+X\bigr)^2\ge4G_0X$, so
+\[f\le-YR^2+2|S|\le-4\sum_a\frac{D_a}{a^2+Y},\qquad D_a=G_0G_a-\tfrac12|H_a| .\]
+$D_a$ is a convex quadratic function of $a^2$, positive for $a=0$ and negative for $a=m-1$. So it changes its sign once, from $+$ to $-$, while the weights $\frac1{a^2+Y}$ fall. Hence the sum is positive if $\sum_aD_a$ is, and $\sum_aD_a=\frac{47}{64}m-\frac{273}{256}$.
+
+\emph{$T=-Y<0$, $m$ even.} Subtracting $\sum_aH_a/a^2=0$ from $S$ gives $|S|\le\frac Y{1+Y}\sum_{a\ge3}\frac{|H_a|}{a^2+Y}$, and $YR^2\ge\frac{4Y}{1+Y}\,G_1\sum_{a\ge3}\frac{G_a}{a^2+Y}$. The rest is the same with $D_a=2G_1G_a-|H_a|$, and $\sum_{a\ge3}D_a\ge\frac{23}8m-10>0$.
+\end{proof}
+For $3\le m\le40$ the formula gives states, too. There a program counts the real zeros of $f$ exactly. For $m=3$ one can see it by hand: $T(4-T)^2f=\frac1{16}\,(73T^2-306T+441)$ is positive for all real $T$, so $f$ has the sign of $T$. This gives $2\times2\times6\times10$ and $2\times2\times9\times15$ a second time, without a computer.
+
+\subsection*{One copy, for every $m$}
+\begin{prop}\label{p:one}
+For every $m\ge41$ the system $2\times2\times m\times(2m-1)$ has an AME state.
+\end{prop}
+\begin{proof}
+We look for one vector $u$ again and keep the notation of the last proof. But now $\tr_CJ_+$ has to vanish, too.
+
+\emph{Two more conditions.} With $w_i=\varepsilon_ih_i$ we have $\varepsilon_i^2=1/(P(\lambda_i)Q(\lambda_i))$, and $\tr_CJ_+=0$ says that $u^{\mathsf T}B_\pm u$ is the complex conjugate of $\sum_iw_i^{\mathsf T}B_\mp w_i$. Now $MB_\pm=-B_\pm(M\pm\1)$, $P$ is odd in $s$ and $Q$ is odd in $t$. So the complex conjugates of these two sums are, up to the sign, the sums of the residues of $P/((x-\frac12)F)$ and of $Q/((x+\frac12)F)$ at the zeros of $F$. The sum of all residues can be read off at infinity, and besides the zeros of $F$ there is only one more pole. This turns the conditions into
+\[2\,u^{\mathsf T}B_+u=z_1/\rho_1,\qquad 2\,u^{\mathsf T}B_-u=Q|_{t=-1}/\Phi(0) .\]
+
+\emph{Phases again.} $P$ is $s\,u^{\mathsf T}B_+u$ times $\prod_j(x_j-s^2)/\prod_k(k^2-s^2)$ with the odd $k<m$, and $Q$ is $-\frac1t\,u^{\mathsf T}B_-u$ times the same with $t$ and the even $k\ge2$. The $x_j$ are the zeros of the left sides of (\ref{e:pq}) as functions of $s^2$ (without the zero at $s=0$) and of $t^2$. If none of them is real, they come in pairs $x_j,\overline{x_j}$, and we may choose one from each pair. With $m\Phi(0)=-1$ the two conditions now say $\prod_j(x_j-1)=4\rho_1\prod_{k\ge3}(k^2-1)$ in the first case and $\prod_j(x_j-1)=-\frac2m\prod_k(k^2-1)$ in the second. With $\nu=\mu+\frac12$ and the mean values $\langle\nu\rangle=\sum\rho\,\nu$ and $\langle\nu^2\rangle=\sum\rho\,\nu^2$ the absolute values are right if
+\begin{equation}\label{e:mod}
+(m^2-1)\,\frac{\rho_2}{\rho_1}=4\,\bigl(m^2+\langle\nu\rangle^2-2\langle\nu^2\rangle\bigr),\qquad m\,\Phi(2)=\frac{\rho_2}{\rho_1}-\frac{m^2-8\langle\nu\rangle+4}{m^2-1} .
+\end{equation}
+Let $0<\theta_j<\pi$ be the argument of $x_j-1$ for the $x_j$ above the real axis. In the first case we take the $x_j$ with $1<\operatorname{Re}\sqrt{x_j}<3$ from above the axis and all others from below, in the second case all from above. Then the phases are right if
+\begin{equation}\label{e:ang}
+\theta_1=\theta_2+\theta_3+\dots\quad\text{(first case)},\qquad\theta_1+\theta_2+\theta_3+\dots=\pi\quad\text{(second case)}.
+\end{equation}
+
+\emph{The ansatz.} Let $\varepsilon=\frac1m$, let $\xi$ run through $m,m-2,\dots,-m+2$, and let the level with $\mu+\frac12=\nu$, where $\nu=\xi$ for odd $m$ and $\nu=1-\xi$ for even $m$, have
+\begin{equation}\label{e:ans}
+m\rho=(1+\xi\varepsilon)(a-b\,\xi^2\varepsilon^2)+\frac{\beta\,\nu}{\nu^2-16}+\delta_\nu,\qquad\delta_\nu=0\ \text{ for }|\nu|>7 .
+\end{equation}
+The first part is the formula of the last proof; $a\to\frac{21}{16}$ and $b\to\frac{15}{16}$ for $\varepsilon\to0$. The five conditions $\sum\rho=1$, $2\bra uM\ket u=\tr M$, $m\Phi(0)=-1$ and (\ref{e:mod}) are rational in $\varepsilon$, because sums like $\sum\frac1{\nu^2-16}$ telescope. They determine $a,b,\delta_1,\delta_{-1},\delta_3$. For the other six numbers we take $v_0+p_1v_1+p_2v_2$ with $|p_1|,|p_2|\le1$, in thousandths:
+\begin{center}\small
+\begin{tabular}{l@{\quad}rrrrrr@{\qquad\quad}rrrrrr}\toprule
+& \multicolumn{6}{c}{odd $m$\qquad\ } & \multicolumn{6}{c}{even $m$}\\
+& $\beta$ & $\delta_{-3}$ & $\delta_5$ & $\delta_{-5}$ & $\delta_7$ & $\delta_{-7}$ & $\beta$ & $\delta_{-3}$ & $\delta_5$ & $\delta_{-5}$ & $\delta_7$ & $\delta_{-7}$\\\midrule
+$v_0$ & $-3080$ & $3213$ & $3035$ & $309$ & $901$ & $-438$ & $3011$ & $-537$ & $-1112$ & $718$ & $-569$ & $173$\\
+$v_1$ & $144$ & $76$ & $-81$ & $207$ & $-21$ & $33$ & $-72$ & $157$ & $21$ & $-43$ & $-12$ & $-11$\\
+$v_2$ & $-421$ & $289$ & $29$ & $-518$ & $187$ & $-125$ & $111$ & $-10$ & $90$ & $126$ & $-257$ & $6$\\\bottomrule
+\end{tabular}
+\end{center}
+Two numbers $p_1,p_2$ are free, and the two equations (\ref{e:ang}) are left.
+
+\emph{The roots.} In both cases the left side of (\ref{e:pq}) is $f=1-\Lambda(t)\Lambda(-t)$ with $\Lambda(t)=1+\sum_\sigma(1-\sigma\varepsilon)\frac{m\rho}{\sigma-t}$, where the poles $\sigma$ are the numbers $\xi$ in one case and $\xi-1$ in the other. Partial fractions give $\Lambda(\pm t)=U_\pm\pm V_\pm L$, where $U_\pm$ and $V_\pm$ are rational functions of $t$ and $\varepsilon$ that one can write down, and $L=\sum_\sigma\frac1{\sigma-t}=\frac\pi2\tan\frac{\pi(t-\gamma)}2-\omega(t)$. Here $\gamma$ is the middle of a gap between two neighboring poles, and $\omega$ is the part of the series of the tangent beyond the last pole. So $f$ is a quadratic function of $L$. Where $V_+V_->0$ and $D=4V_+V_--(U_+V_-+U_-V_+)^2>0$, it is positive for real $t$, and it is $0$ if
+\begin{equation}\label{e:fix}
+t=g(t):=\gamma+\frac2\pi\arctan\kappa(t),\qquad\kappa=\frac2\pi\Bigl(\omega+\frac{U_-V_+-U_+V_-+\ii\sqrt D}{2\,V_+V_-}\Bigr) .
+\end{equation}
+Counting degrees shows that there are as many pairs $x_j,\overline{x_j}$ as gaps between neighboring poles $1,3,5,\dots$ or $0,2,4,\dots$ So if we find a zero $t_j$ of $f$ in every gap (that is, with $\operatorname{Re}t_j$ in it) and none of them is real, these are all, $x_j=t_j^2$. Then the left sides of (\ref{e:pq}) also have the signs that the last proof asks for, because they have them at the double poles.
+
+\emph{All $m\ge5000$ at once.} A program that calculates with balls instead of numbers, so that every result comes with a guaranteed error bound \cite{Arb}, cuts the square $|p_1|,|p_2|\le1$ into $784$ small squares and proves for each of them, and for all real $\varepsilon$ with $0<\varepsilon\le\frac1{5000}$ together:
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item The five conditions have exactly one solution $a,b,\delta_1,\delta_{-1},\delta_3$ in a certain box, so it depends continuously on $p_1,p_2$. All $\rho$ are positive.
+\item In each of the first $30$ gaps of both cases $f$ has a zero that is not real. The program encloses it, and so $\theta_j$.
+\item In all other gaps $D>0$ and $V_+V_->0$, and $g$ maps a rectangle $|\operatorname{Re}t-\gamma|\le1$, $|\operatorname{Im}t|\le\tau$ into itself. So there is a solution of (\ref{e:fix}) in it (Brouwer), and it is not real, because $f>0$ for real $t$. A bound for $|g'|$ in the rectangle shows that it is close to $g(\gamma)$. This bounds its $\theta_j$ from above, and the sum of these bounds over all other gaps is at most $S_1$ in the first case and $S_2$ in the second.
+\end{enumerate}
+In item 3 the functions are written in the variables $\frac1t$ and $t\varepsilon$, and near $t=m$ in $1-t\varepsilon$ and $\varepsilon/(1-t\varepsilon)$. In these everything stays regular down to $\varepsilon=0$. Let $\Theta_1$ and $\Theta_2$ be left minus right side in (\ref{e:ang}), and $\Theta_1'$, $\Theta_2'$ the same with the first $30$ roots only. On the edges of the square the program finds
+\[\Theta_1'<0\ \text{ for }p_1=-1,\quad\ \Theta_1'>S_1\ \text{ for }p_1=1,\quad\ \Theta_2'<-S_2\ \text{ for }p_2=-1,\quad\ \Theta_2'>0\ \text{ for }p_2=1,\]
+always with at least $0.009$ to spare. All $\theta_j$ are positive, so $\Theta_1$ has opposite signs on two opposite edges, and $\Theta_2$ on the other two. Both are continuous. By the theorem of Poincar\'e and Miranda they are both $0$ somewhere in the square.
+
+\emph{$41\le m\le5001$.} For each of these $4961$ sizes there is a numerical solution of the seven equations with the ansatz (\ref{e:ans}); for odd $m\le57$ it needs $\delta_\nu$ up to $|\nu|=17$. The contraction argument of Section~\ref{s:seven}, with enclosures for all roots, shows that there is an exact solution next to it. This was done three times, by programs that share no formula. Two are by Lucy: one adds up all poles in double precision, with a bound for every rounding error, the other one uses (\ref{e:fix}) and balls. The third one, by Claude, adds up all poles with directed rounding. In Lucy's programs all contraction constants are below $0.12$.
+\end{proof}
+The part for $m\ge5000$ was also proven twice. Claude wrote a program of its own from the text, without using Lucy's. It needs only two sets of variables, and it encloses $\kappa$ on the whole rectangle instead of bounding $g'$. The two proofs have in common the conditions (\ref{e:mod}) and (\ref{e:ang}), the count of the gaps and the numbers in the table.
+
+The solution is not hidden at a corner. For $m=5001$ it is at $(p_1,p_2)=(0.45,-0.58)$ and for $m=5002$ at $(0.57,-0.54)$, and the vectors $u$ built from these numbers satisfy all conditions up to rounding errors when one inserts them directly.
+
+\section{Small sizes, one by one}\label{s:seven}
+\begin{proof}[Proof of Theorem~\ref{t:is} (h)]
+There are $286$ systems with $d\le12$. Inserting the numbers into (\ref{e:brv}) shows that $39$ are not allowed, and eight are holes. For the other $239$ there is a state for one of these reasons: $d\ge2bc$ ($6$ systems), $d=bc$ ($7$), $2d=bc$ ($15$), two equal sizes and Section~\ref{s:family} ($86$, one of them 2334), $b=2$ ($18$ more), gluing ($49$), a proof in whole numbers ($57$, listed in the appendix; for 2336 and its mirror image there also is an explicit state), and $2\times3\times6\times12$ is a sum of two copies of 2336. A table in the archive gives the reason for each system.
+\end{proof}
+For $d\le7$ there are $56$ systems, and $40$ of them have an AME state. \textit{Known before} were 2224 \cite{Re,H}, which is the five-qubit AME state with two qubits taken as one, 2333 \cite{HESG} and 2555 \cite{BZ}. Reuvers \cite{Re} found 2234, 2244, 2334, 2344 and 2444 numerically. 2444, 2555, 2666 and 2777 follow from AME$(4,q)$ with $q=4,\dots,7$ (for $q=6$ see \cite{AME46}) as 2333 does from AME$(4,3)$, by restricting one party to a two-dimensional subspace (\cite{BZ}, Corollary~10).
+
+\textbf{Existence in whole numbers.} Let $F(x)=0$ be the quadratic equations for the marginals, $x_0$ a numerical solution rounded to dyadic fractions, $J$ the Jacobian at $x_0$ and $M$ a matrix with dyadic entries close to a right inverse of $J$. The norms of $F(x_0)$, $JM-\1$ and $M$ are bounded using integers only. If they are small enough, $y\mapsto y-F(x_0+My)$ is a contraction of a small ball, and its fixed point gives an exact AME state next to $x_0$.
+
+This needs independent equations. Close to the edge $2d=bc$ they can be dependent at every solution, and then some of the structure has to be put in by hand. If $2d=bc$ (2346, 2369), $AD$ is maximally mixed exactly if $BC$ is, so $B$ and $C$ need no equations of their own. In general the empty part of $B\otimes C$, of dimension $e=bc-2d$, is itself a small three-party state with maximally mixed parties. For 2345 and 2459 it is a spin $\frac12$ in $1\otimes\frac32$ and in $\frac32\otimes2$, for $2\times4\times6\times11$ a spin $\frac12$ in $(\frac12\otimes1)$ times a Bell state, and for 2379 it comes from the state $\sum_i\ket{v_i}\ket i\ket i$ on $2\times3\times3$ with three vectors $v_i$ at angles of $120^\circ$. Once it is fixed, the other equations are independent.
+
+For the systems with $bc/2<d<bc$ the unknown is the unitary that identifies $k$ copies of the spin $j$ with $\C^b\otimes\C^c$, and the equations are (\ref{e:even}). For $b\ge3$ they are independent at all solutions used here.
+
+All contraction constants are below $0.1$, except $0.46$ for 2459. For the splittings of $3\times n$ and $3\times N$ in Section~\ref{s:walk} and for the two-qubit states the systems have up to $5509$ equations. There the same argument was carried out twice, with separate programs: in double precision with a bound for every rounding error, and in whole numbers, where every matrix is cut into two halves of $15$ binary digits, so that ordinary matrix products make no error at all. All constants are below $0.1$ again. The appendix lists all these proofs.
+
+\section{The window}\label{s:window}
+Now there are only three parties: the qubit $A$, $B$ with $S$ levels and $C$ with $R<2S$ levels, and $C$ is maximally mixed. Proposition~\ref{p:div} says when $B$ can be maximally mixed, too. When it cannot, how close can it come?
+
+\begin{proof}[Proof of Theorem~\ref{t:window}]
+$\rho_{AB}=P/R$ with a projector $P$ of rank $R$. Let $X=\tr_AP=R\,\rho_B$. Then $\frac1S\tr X^2=r^2+u^2$. In a basis of $A$ write $P=\begin{pmatrix}p&q\\q^\dagger&s\end{pmatrix}$ and $t=\1-s$, so that $X=\1+(p-t)$. From $P^2=P$ we get $qq^\dagger=p(\1-p)$, $q^\dagger q=t(\1-t)$ and $pq=qt$. So $q$ maps the eigenvectors of $t$ with eigenvalues strictly between $0$ and $1$ one to one onto eigenvectors of $p$ with the same eigenvalues. The matrices $p$ and $t$ have the same eigenvalues strictly between $0$ and $1$, and since $\tr p-\tr t=R-S$, $p$ has $R-S$ more eigenvalues $1$ than $t$ (fewer, if this is negative). Replacing $P$ by $\1-P$ turns $r$ into $2-r$ and keeps $u$, so let $R\ge S$ and $\delta=R-S$.
+
+\emph{Upper bound.} $-\1\le p-t\le\1$, so $u^2+(r-1)^2=\frac1S\tr(p-t)^2\le1$. If $R$ is even, $P=\1_A\otimes Q$ with a projector $Q$ of rank $R/2$ gives equality.
+
+\emph{Lower bound.} For $\delta=0$ it is $0$. Let $\delta>0$. There is a sequence $l_i$, not increasing, with $l_i=1$ for $i\le0$ and $l_i=0$ for $i>S-\delta$, such that the eigenvalues of $t$ are $l_1,\dots,l_S$ and those of $p$ are $l_{1-\delta},\dots,l_{S-\delta}$, both in decreasing order. By the inequality of Hoffman and Wielandt, $\tr(p-t)^2\ge\sum_{i=1}^S(l_{i-\delta}-l_i)^2$. Write $S=N\delta+m$ with $0\le m<\delta$, and sort the $i$ by their remainder modulo $\delta$: there are $m$ classes with $N+1$ members and $\delta-m$ classes with $N$ members. In each class the differences add up to $1-0=1$. So by Cauchy and Schwarz
+\[u^2+(r-1)^2\ \ge\ \frac1S\Bigl(\frac m{N+1}+\frac{\delta-m}N\Bigr),\]
+and with $r-1=\delta/S$ and $1/(N+1)<\delta/S\le1/N$ this is $u^2\ge(r-1-\frac1{N+1})(1+\frac1N-r)$.
+
+\emph{The lower bound is attained.} The projector onto total spin $\frac n2$ in $\frac12\otimes\frac{n-1}2$ has rank $n+1$, and its $X$ is the constant $1+\frac1n$ on $n$ levels. (Its purification is the AME state on $2\times n\times(n+1)$ in \cite{BLRV}, Section~2.3.) A direct sum of $m$ of these with $n=N+1$ and $\delta-m$ with $n=N$ has the right sizes and gives equality.
+\end{proof}
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[scale=6.2]
+\begin{scope}
+\clip (0,0) rectangle (2,1.02);
+\fill[black!10] (0,0) arc (180:0:1) -- cycle;
+\foreach \n in {1,...,40} { \pgfmathsetmacro\a{1+1/(\n+1)}\pgfmathsetmacro\b{1+1/\n}\pgfmathsetmacro\q{(\b-\a)/2}
+ \fill[white] (\a,0) arc (180:0:\q) -- cycle; \fill[white] (2-\b,0) arc (180:0:\q) -- cycle;
+ \draw[line width=.6pt] (\a,0) arc (180:0:\q); \draw[line width=.6pt] (2-\b,0) arc (180:0:\q); }
+\draw[line width=.9pt] (0,0) arc (180:0:1);
+\end{scope}
+\draw[->] (-.04,0) -- (2.1,0) node[right] {$r=R/S$}; \draw[->] (0,-.02) -- (0,1.08) node[above] {$u$};
+\foreach \x/\l in {.5/\frac12,.6667/\frac23,1/1,1.3333/\frac43,1.5/\frac32,2/2} \draw (\x,.012) -- (\x,-.012) node[below] {$\l$};
+\node at (1,.62) {possible};
+\node[font=\small] at (.25,.09) {impossible}; \node[font=\small] at (1.75,.09) {impossible};
+\end{tikzpicture}
+\caption{The window. Where the small half circles touch the axis, $B$ can be maximally mixed. They pile up at $r=1$.}\label{f:window}
+\end{figure}
+
+A little more is true. The list of eigenvalues of $X$ at the lower edge, $1+\frac1{N+1}$ and $1+\frac1N$, is the most even one for every convex function, because $p-t$ majorizes the list of the differences $l_{i-\delta}-l_i$ (Lidskii), and in every class equal differences are majorized by all others with the same sum. For $R\ne S$ the state at the lower edge is unique up to unitaries on $B$ and $C$: equality in the two inequalities gives $p$ and $t$ a common eigenbasis and equal steps in every class, $q$ links the eigenspaces to chains, and chains with $N$ and $N+1$ members cannot mix, because $\frac i{N+1}\ne\frac{i'}N$ strictly between $0$ and $1$. Its blocks are the Kronecker blocks of a generic $2\times S\times R$ state (Demmel and Edelman \cite{DE}, see \cite{HebK}, Theorem~7). Chitambar, Miller and Shi \cite{CMS} used blocks of this kind to classify all states with a qubit and two other parties. At the lower edge $A$ is maximally mixed by itself.
+
+At the upper edge, \emph{for odd $R$ the exact maximum is $u^2=r(2-r)-\frac1S$, and $u^2=r(2-r)-\frac3{2S}$ if $A$ has to be maximally mixed as well} ($S\ge2$). Write $P=\frac12(\1\otimes X+\sum_{i=1}^3\sigma_i\otimes Y_i)$. Then $\tr P^2=R$ says $u^2=r(2-r)-\frac1S\sum_i\tr Y_i^2$. Choose the axes so that $\tr Y_1=0$. The block of $P$ in the direction $1$ is $p=\frac12(X+Y_1)$. It has trace $\frac R2$ and eigenvalues in $[0,1]$. Since $\frac R2$ is not a whole number, $\tr p(\1-p)\ge\frac14$. But $\tr p(\1-p)=\tr qq^\dagger=\frac14(\tr Y_2^2+\tr Y_3^2)$. So $\tr Y_2^2+\tr Y_3^2\ge1$. If $A$ is maximally mixed, this holds for each of the three axes, and the sum of the three inequalities is $\sum_i\tr Y_i^2\ge\frac32$. Both values occur: add to $\1_A\otimes Q$ a product vector on one more level of $B$, or a singlet or a triplet on two more levels.
+
+The projectors of rank $R$ form a connected set, so for all $S$ and $R$ everything between the lowest and the highest $u$ occurs, too.
+
+\subsection*{No smallest gap}
+In the window one of the two large parts is perfect. If both may be a little uneven, they can share the damage, but they cannot make it smaller.
+
+\begin{proof}[Proof of Theorem~\ref{t:gap}]
+(i) Let $r$ be strictly between $a$ and $a'$, and first let $\rho_C$ be maximally mixed. We have seen above that the list of the eigenvalues of $X=R\rho_B$ majorizes a list of numbers $a$ and $a'$ in which both occur. So the largest eigenvalue is at least $a'$, the smallest one at most $a$, and $\operatorname{spread}(\rho_B)\ge\ln\frac{a'}a$. Now $B$ and $C$ can change places: the list of the numbers $1-\frac1N$, $1$, $1+\frac1N$ stays the same if all of them are replaced by their inverses. So if $\rho_B$ is maximally mixed, $\operatorname{spread}(\rho_C)\ge\ln\frac{a'}a$. In general let $\rho_B^{-1/2}$ act on $B$. (If this is impossible, the spread of $\rho_B$ is infinite anyway.) Then $B$ becomes maximally mixed. By Ostrowski's theorem for $\rho_{AB}$, which has the same nonzero eigenvalues as $\rho_C$, every eigenvalue of $\rho_C$ is multiplied by a number between the smallest and the largest eigenvalue of $\rho_B^{-1}$. So the spread of $\rho_C$ grows by at most $\operatorname{spread}(\rho_B)$, and after that it is at least $\ln\frac{a'}a$. The states below show that every division occurs.
+
+(ii) Let $Q=\rho_{AB}$ and $X=\tr_AQ=\rho_B$. The rank of $Q$ is at most $R$, and $Q$ has the same nonzero eigenvalues as $\rho_C$. Let $\alpha=\sqrt{aa'}$, and let $Q$ now be a state of rank at most $R$ on $AB$ for which $F=\alpha\tr Q^2+\tr X^2$ is as small as possible. Conjugating $Q$ by unitaries does not change $\tr Q^2$, so $\tr X^2$ must be stationary, and this means that $Q$ commutes with $\1\otimes X$. So $Q$ is a direct sum over the eigenspaces of $X$. Let the $i$-th one have dimension $s_i$, and let the part of $Q$ over it have trace $p_i$ and rank $k_i$. There $X$ is a multiple of $\1$. So if we change the nonzero eigenvalues of this part a little and keep their sum, $\tr X^2$ does not change to first order, and $\tr Q^2$ must not change either. So they are all equal. The part is $p_i/k_i$ times a projector whose partial trace is a multiple of $\1$, and by Section~\ref{s:rules} the number $x_i=k_i/s_i$ is in the list of the numbers $1-\frac1N$, $1$, $1+\frac1N$. So
+\[F=\sum_ip_i^2\Bigl(\frac\alpha{k_i}+\frac1{s_i}\Bigr)\ \ge\ \Bigl(\sum_i\frac{s_ix_i}{x_i+\alpha}\Bigr)^{-1}\ \ge\ \frac{a+a'+2\alpha}{S\,(r+\alpha)} .\]
+The first step is Cauchy and Schwarz with $\sum p_i=1$. The second one uses $\sum k_i\le R$, $\sum s_i=S$ and $\frac{x}{x+\alpha}\le\frac{x+\alpha}{a+a'+2\alpha}$, which is the same as $(x-a)(x-a')\ge0$ and holds for all $x_i$ because $a$ and $a'$ are neighbors. Now let both $e(\rho_B)$ and $e(\rho_C)$ be at most $e$. Then $\tr X^2\le(1+e^2)/S$ and $\tr Q^2\le(1+e^2)/R$, so $F\le(1+e^2)\,\frac{r+\alpha}{rS}$. Together this is the claim.
+
+\emph{Equality in (i) and (ii).} Take the direct sum of blocks from the proof of Theorem~\ref{t:window}, but now blocks with ratio $a$ get the total weight $p$ and those with ratio $a'$ the weight $1-p$. If the first ones hold the fraction $t$ of the levels of $B$, they hold the fraction $w=ta/r$ of the levels of $C$, and
+\[e(\rho_B)=\frac{|t-p|}{\sqrt{t(1-t)}},\qquad e(\rho_C)=\frac{|p-w|}{\sqrt{w(1-w)}} .\]
+For $p=t\sqrt a/(t\sqrt a+(1-t)\sqrt{a'})$ both are equal to the bound in (ii). For any $p$ between $w$ and $t$ the spreads are $\ln\frac{t\,(1-p)}{(1-t)\,p}$ and $\ln\frac{p\,(1-w)}{(1-p)\,w}$, with the sum $\ln\frac{t\,(1-w)}{(1-t)\,w}=\ln\frac{a'}a$.
+
+(iii) Here $S=2c=8n+4$, $R=d$, $a=1-\frac1n$, $a'=1-\frac1{n+1}$, and (ii) gives the bound for the parts $BC$ and $D$. By Section~\ref{s:two}, with $k=4$, there are AME states on $2\times2\times2n\times4(n-1)$ and on $2\times2\times2(n+1)\times4n$. Superpose them with the weights $p$ and $1-p$, on different levels of $C$ and of $D$. Then $A$, $B$ and $AB$ are maximally mixed, and $C$, $AC$ and $BC$ all have the same $e$, because the first state holds the fraction $t=\frac n{2n+1}$ of the levels in each of them. So all of them attain the bound.
+\end{proof}
+In the same way the bound with $S=2c$, $R=d$ is attained for the sizes $(4c,4d)$ whenever $c<d<2c$.
+
+For $R\ne S$ Lean has checked (i), the bound and that every division occurs.
+
+\textbf{What was known.} Which eigenvalues $\rho_A$, $\rho_B$ and $\rho_C$ can have together is the one-body \emph{quantum marginal problem}. For every single size Klyachko \cite{Kl} solved it by a finite list of linear inequalities, so both theorems have to follow from them, size by size. He printed the lists for a qubit with three and with four levels, and for $2\times3\times5$ and $2\times4\times7$ they give exactly the numbers of (i) and (ii). (The program that checks this is in the archive.) From five levels on, he writes, there are thousands of inequalities. Some that hold in all dimensions are in \cite{Mo}. For one given state Hirai and Sakabe \cite{HiSa} (Theorem~4.24 and Section~4.3) determine how close to maximally mixed $B$ and $C$ can get if one may act on $B$ and on $C$ with invertible matrices, and the answer comes from the same blocks. With the blocks used here their formula gives the smallest distance in their norm for all $S$ and $R$, and the state that reaches it has equality in (i). We have not found (i) or (ii) themselves anywhere.
+
+\textbf{A quarter of the step.} Between two neighbors $a<a'$ the bound in (ii) is largest at $r=\sqrt{aa'}$, in the middle if one counts in ratios, like a musician. There it is
+\begin{equation}\label{e:quarter}
+\sinh\Bigl(\tfrac14\ln\tfrac{a'}a\Bigr),\qquad\text{with}\quad\frac{a'}a=\frac{n^2}{n^2-1}\quad\text{for}\quad a=1-\tfrac1n,\ a'=1-\tfrac1{n+1}.
+\end{equation}
+The quarter is a half times a half. In the best state each of the two parts takes half of the step in (i), and half of its levels are too high by half of that, the other half too low. If one part has to be perfect, as in the window, the same maximum over $r$ is $\sinh\bigl(\frac12\ln\frac{a'}a\bigr)$ for the other one. The quarter does not depend much on how one measures. In the middle all levels of a part are off by the same amount, up to terms that are small compared to the step, so every mean of these amounts gives the quarter. Away from the middle it is still an upper limit, up to the same small terms, for the $p$-th power means with $p\le3$, but not for $p>3$: if the first blocks hold the fraction $t$ of the levels, the mean is $\frac12\bigl(t(1-t)^p+(1-t)t^p\bigr)^{1/p}$ times the step, and this has its maximum at $t=\frac12$ exactly for $p\le3$.
+
+\textbf{Without a qubit.} The first part does not have to be a qubit. If it has $k$ levels, there is the list $z_{n-1}/z_n$, $n\ge2$, with $z_0=0$, $z_1=1$, $z_{n+1}=kz_n-z_{n-1}$ (\cite{BLRV}, Proposition~5.4; for $k=2$ this is $1-\frac1n$). Between two neighbors in this list (i) and (ii) stay true. For $k\ge3$ all these numbers lie below $\frac12(k-\sqrt{k^2-4}\,)$, and above that there are more AME states, for example on $3\times3\times4$ \cite{GB}. Mara's proofs are in the archive. The one for (i) finds a pair of subspaces $V$ of $B$ and $W$ of $C$ with $\dim W\le a\dim V$ and $R-\dim W\ge a'(S-\dim V)$, such that everything in $V$ is connected only to $W$. So $W$ carries at least as much weight as $V$, and the rest of $B$ at least as much as the rest of $C$:\[\lambda_{\max}(\rho_C)\,\dim W\ge\lambda_{\min}(\rho_B)\,\dim V,\qquad\lambda_{\max}(\rho_B)\,(S-\dim V)\ge\lambda_{\min}(\rho_C)\,(R-\dim W).\]Multiplying the two gives (i).
+
+\textbf{Three parts.} Three parts can share the damage, too. On $3L\times5L\times(15L^2-2)$ the best states are uneven in all three parts, with the same spread in each. For $3\times5\times13$ the smallest possible value of the largest ratio $\lambda_{\max}/\lambda_{\min}$ is $1.01386$, a root of $24t^3+12t^2-25t-12$. If $A$, $B$ or $C$ has to be perfect, it is $1.0198$, $1.0205$ or $1.0225$. So asking one part to be perfect makes the whole less perfect. Mara's proof is in the archive.
+
+\section{Is that all?}\label{s:open}
+Conjecture~\ref{c:all} was tested on every allowed system with $3\le b\le c\le d\le bc$ and at most $1700$ amplitudes. There are $352$ of them, and a numerical search found a state for each, almost always from the first random start. This is evidence and not a proof. Missing are
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item the strip next to the edge $d=\frac b2c$, where the empty part of $B\otimes C$ starts to have a life of its own. For $b\ge12$ it is $\frac cb\le bc-2d<3\frac cb$ if $b$ is odd, and $\frac cb\le bc-2d<6\frac cb$ if $b$ is even ($4\frac cb$ if $4$ divides $bc-2d$). Working with larger groups instead of pairs will probably narrow it, but the last few sizes need another idea. For $b\le11$ there is also what (a), (b), (c), (f) and (h) leave out;
+\item a proof that the two reasons in Section~\ref{s:holes} are the only ones for $b\ge3$, too, and whether the cube is the only best splitting for 2235. For $b=2$ it would be nice to have a formula, or any proof that one can read without a computer.
+\end{enumerate}
+\textbf{Added at the last minute.} While this version was being finished, Claude wrote down a proof that settles the strip in item 1 for $b\ge12$ and all $c\le b^2$. Nobody else has checked it yet. If it holds, it will be in version 2.
+
+\section{How this was made, and how sure it is}\label{s:how}
+Three AI systems worked on it. In our conversations two of them have names: Lucy (Claude, in a coding environment on my computer) and Mara (ChatGPT). The third is another Claude, in a separate chat with its own computer, which I asked to break what the others had found. They could not see each other's work unless it was handed over. Lucy and the other Claude are the same model (Claude Opus 5.6), so they can share a blind spot.
+
+{\small\renewcommand{\arraystretch}{1.22}\begin{longtable}{p{4.2cm}p{3.7cm}p{6.8cm}}\toprule
+result & found by & checked by\\\midrule\endhead
+the rule (Prop.~\ref{p:div}) & known \cite{BLRV}; found again by Lucy, short proof by Mara & Claude\\
+the eight holes, by hand & Claude & Lucy: every line; two other proofs for 2235, by Lucy (three copies) and Mara (sum of squares)\\
+the eight holes and the complete list for $c\le3$ again, by machine & Claude & Lean; Lucy built it again on my computer, ran a second checker over it, and read the page with the definitions line by line\\
+why 2235 is a hole & Claude (I asked why) & Lucy: every formula by hand, and the spin $2$ from twelve random starts\\
+only one way (Prop.~\ref{p:four}) & Mara & Lucy: every line, and $120$ states from random starts\\
+what the linear program sees & Claude & Lucy: her own program\\
+how far away & Claude & Lucy: proof, and search down to the bound\\
+2344 with 16 terms $\to$ formula for $2\times b\times c\times c$ & Mara $\to$ Claude $\to$ Lucy & Claude: all 307 cases with $c\le12$, exactly\\
+gluing, (a), (b) & Lucy & Claude: by hand; the $371$ small cases and $38$ codes also with its own program, and the new half of (b) with its own list of the $72$ pieces\\
+quaternions on a grid, (c), first part & Lucy. Claude has another proof for $b\ge60$ and $2d\le(b-7)c$, with single cells and cycles in graphs (in the archive) & Lucy: $17\,635$ sizes in fractions, and states; Claude: every line, and $8788$ sizes with its own program\\
+the vectors (Lemma~\ref{l:vec}) for odd $f\ge5$, and (c), second part, near the edge & Claude. Lucy and Mara, each alone, had weaker versions by two other ways (in the archive) & Lucy: every line, and her own program, written from the text: $15\,838$ sizes and $1200$ large ones in fractions, $132$ states; also Mara's version, and Claude checked Lucy's\\
+the edge $2d=bc$ & Claude & Lucy: proof, and 2369 with her own program\\
+two qubits & Lucy (ratios), Claude (states to $m=20$, identity (\ref{e:slack})), Lucy (to $40$), Mara ($k\ge4$ by hand) & each other, with separate programs and starting points; $m=5,\dots,40$ in whole numbers and $k\ge4$ by hand checked by Claude\\
+two and three copies for every $m$ (Prop.~\ref{p:two}) & Lucy & every step in exact algebra by a program, and the states for $m=3,\dots,42$; Claude: every line, every step in exact algebra with its own program (it found one wrong constant, now corrected), and the states for ten sizes\\
+one copy for every $m$ (Prop.~\ref{p:one}) & Lucy & $m\le5001$: two programs with different formulas; $m\ge5000$: $21$ million random comparisons with true values, none outside its bound, and the vectors for $m=5001$ and $5002$; Claude: every line, and both parts proven again with its own programs\\
+the $286$ systems, (h) & Lucy & Claude: the same count, and its own way to all $181$ states with $b\ge3$ and $2d<bc$\\
+2235 stays $\frac3{10}$ away (Prop.~\ref{p:2235}) & Lucy (five copies, rounded), Claude (exact, two proofs) & Lucy: the dimension $199$ counted her own way, and the twelve matrices positive definite with her own program\\
+magic squares & Claude & Lucy: $n=5,\dots,25$, and the states for $n=5$\\
+the walk and the three rows, (e) & Lucy, after the magic squares & Claude: every line, $11\,693$ splittings, both blocks and all $28$ stored designs exactly, and the small pieces in whole numbers\\
+the window & Lucy; its top for odd $R$: Claude and Mara & Claude: a second proof, printed here; the proof for odd $R$ is by Lucy\\
+no smallest gap, (ii), (iii), the quarter (\ref{e:quarter}) & my question, answered by Mara & Lucy: every line, and a blind search for ten sizes; Claude: every line, and for twelve sizes\\
+the step, (i) & Mara: a half each for the best state; Lucy: the sum, for every state & Mara: a second, shorter proof; Lucy: a blind search for nine sizes; Claude: every line, and for twelve sizes; and Lean (Claude; built again by Lucy)\\
+both of these for $2\times3\times5$ and $2\times4\times7$ & & the lists that Klyachko printed in 2004 \cite{Kl} give the same numbers (Lucy and Claude, each alone). So this check comes from outside\\
+three parts share & Lucy asked, Mara answered & Lucy: the same numbers from her own derivation, before seeing the proof; Claude: a search for $3\times5\times13$\\\bottomrule
+\end{longtable}}
+The proofs by computer in this paper are done in integers, fractions or exact algebraic numbers, and the one of Theorems~\ref{t:holes} and~\ref{t:small} in Lean, with two exceptions. For $2\times2\times6\times9$ the last step, a matrix that is far from singular, uses ordinary numbers with an error bound. And all of Proposition~\ref{p:one} is a calculation with error bounds, for infinitely many sizes at once. It is the part of this paper that leans most on a computer, and it was done twice, with separate programs. The archive that comes with this paper contains all programs and one command that runs them all: \href{https://davidpietz.com/what-isnt}{davidpietz.com/what-isnt}.
+
+No human expert has checked any of this. We searched for earlier sources and found none for Theorems~\ref{t:is}, \ref{t:window}, \ref{t:gap} and \ref{t:formula}, except where we cite them. For single sizes Theorems~\ref{t:window} and~\ref{t:gap} follow from \cite{Kl} (Section~\ref{s:window}). Not finding a source is not the same as knowing that there is none. If you find a mistake or know a source, please write to me: \href{mailto:math@davidpietz.com}{math@davidpietz.com}.
+
+\textbf{Thanks.} Felix Huber keeps the public table \cite{H} that we started from.
+
+\appendix
+\section{Explicit states}
+\textbf{2336:} $\frac1{\sqrt{18}}\sum\omega^k|abcd\rangle$ with $\omega=e^{\ii\pi/3}$ over these 18 terms, written $abcd{:}k$:\\
+{\small 0110:0\ \ 1010:0\ \ 1200:0\ \ 0101:0\ \ 1001:2\ \ 1221:0\ \ 0002:0\ \ 0222:1\ \ 1102:0\\ 0023:0\ \ 0213:0\ \ 1123:2\ \ 0014:0\ \ 0204:3\ \ 1114:4\ \ 0125:0\ \ 1025:4\ \ 1215:1}
+
+\textbf{2334} has the symmetry of a cube. Let $\Lambda_1=\mathrm{diag}(-1,-1,2)/\sqrt6$, $\Lambda_2=\mathrm{diag}(1,-1,0)/\sqrt2$, $u_{mj}=\sqrt{3/2}\,(\Lambda_j)_{mm}$, $(v_{m1},v_{m2})=(-u_{m2},u_{m1})$, and for $(m,k,l)$ cyclic $A_m,S_m=(|k\rangle\langle l|\mp|l\rangle\langle k|)/\sqrt2$. Write the ququart as $\C^2\otimes\C^2$ with indices $j,s$. The amplitudes are the $2\times2$ matrices (in $a,s$)
+\[\Psi^{(j)}_{bc}=\tfrac14\Bigl[(\Lambda_j)_{bc}\1+\sum_{m=1}^3\sigma_m\Bigl(\tfrac{2+3\ii}{\sqrt{13}}\,u_{mj}A_m+v_{mj}S_m\Bigr)_{bc}\Bigr].\]
+
+\textbf{2246 and 2247} are the purifications of the following projectors $P$ on $A\otimes B\otimes C$, block diagonal in the basis $|abc\rangle$.
+
+\textit{2246}, rank 6: the four vectors $\frac12(|000\rangle+|012\rangle+\sqrt2|103\rangle)$, $\frac12(\sqrt2|002\rangle+|011\rangle-|110\rangle)$, $\frac12(|003\rangle-|102\rangle+\sqrt2|111\rangle)$, $\frac12(\sqrt2|010\rangle+|101\rangle-|113\rangle)$, and on $001,013,100,112$ the block of rank 2
+\[\frac14\begin{pmatrix}2&1&1&\ii\sqrt2\\1&2&\ii\sqrt2&1\\1&-\ii\sqrt2&2&-1\\-\ii\sqrt2&1&-1&2\end{pmatrix}.\]
+\textit{2247}, rank 7: on $000,013,103,112$; on $001,010,100,113$; on $002,011,101,110$; on $003,012,102,111$ the blocks $\frac18$ times\par\nopagebreak
+{\small\setlength{\arraycolsep}{2.6pt}\centering
+$\begin{pmatrix}2&\sqrt3&\sqrt3&\sqrt6\\\sqrt3&4&2{+}\ii\sqrt6&-\ii\sqrt3\\\sqrt3&2{-}\ii\sqrt6&4&\ii\sqrt3\\\sqrt6&\ii\sqrt3&-\ii\sqrt3&6\end{pmatrix},\ 
+\begin{pmatrix}3&\sqrt3&\sqrt3&-3\\\sqrt3&5&-3&-\sqrt3\\\sqrt3&-3&5&-\sqrt3\\-3&-\sqrt3&-\sqrt3&3\end{pmatrix},$\par\vspace{5pt}
+$\begin{pmatrix}6&\sqrt3&-\sqrt3&-\ii\sqrt6\\\sqrt3&4&2{-}\ii\sqrt6&-\sqrt3\\-\sqrt3&2{+}\ii\sqrt6&4&-\sqrt3\\\ii\sqrt6&-\sqrt3&-\sqrt3&2\end{pmatrix},\ 
+\begin{pmatrix}3&-\ii\sqrt3&\ii\sqrt3&-3\ii\\\ii\sqrt3&1&-1&\sqrt3\\-\ii\sqrt3&-1&1&-\sqrt3\\3\ii&\sqrt3&-\sqrt3&3\end{pmatrix}.$\par}
+
+All four were checked in exact arithmetic from the formulas as printed.
+
+\section{The states that were proven one by one}
+\emph{Codes}, written $b$-$c$-$d$. For $d\le7$: 3-4-5, 3-4-6, 3-5-5, 3-5-6, 3-6-7, 4-5-6, 4-5-7, 4-6-7, 5-6-7. For the edge: 3-6-9. For Theorem~\ref{t:is}~(a):
+
+{\small\raggedright 4-5-8, 4-5-9, 4-6-9, 4-7-8, 4-7-9, 4-7-10, 4-8-9, 4-9-10, 5-6-9, 5-6-11, 5-7-8, 5-7-9, 5-7-10, 5-7-11, 5-7-12, 5-8-9, 5-8-11, 5-9-10, 5-9-11, 5-10-11, 5-11-12, 6-7-9, 6-7-10, 6-7-11, 6-7-13, 6-9-13, 6-9-14, 6-11-13, 6-11-14, 7-8-13, 7-8-15, 7-9-13, 7-9-14, 7-9-15, 7-9-16, 7-11-15, 7-11-16, 8-9-17.\par}
+
+For $d\le12$ also 3-7-8, 3-7-9, 3-8-9, 3-9-10, 3-9-11, 3-10-11, 3-11-12, 4-6-11, 4-7-11, 4-7-12, 4-8-11, 4-9-11, 4-10-11, 4-11-12.
+
+\emph{Even splittings of $\C^b\otimes\C^c$ into spins with $N$ levels}: $3\times3$ with $N=3,9$; $3\times4$ with $N=3,4,6,12$; $3\times5$ with $N=3,5,15$; $3\times6$ with $N=6$; $4\times4$ with $N=4,8,16$; $3\times n$ with $N=3n$ for $3\le n\le20$; $3\times N$ for $N=4,5,7,8,10,11,13,14$.
+
+\emph{Two qubits}: $2\times2\times m\times(2m-1)$ with $m=5,\dots,40$, and $2\times2\times6\times9$, $2\times2\times6\times10$, $2\times2\times9\times15$. For $m=41,\dots,5001$ the numbers in (\ref{e:ans}) are in the archive.
+
+\section{The block for one spin}\label{s:block}
+The $18$ new columns for one spin in Lemma~\ref{l:grow}. $21$ stands for the weight $j+21$ and $\overline{21}$ for $-(j+21)$, and the two boxes with the index $x$ are the domino that carries the weights $\pm(j+x)$. The old $\ket{\pm j}$ have to leave row $0$ free, the new last states $\ket{\pm(j+27)}$ lie in row $2$. All entries are right for $j\ge2$.\par\nopagebreak
+{\centering\footnotesize\setlength{\arraycolsep}{1.3pt}\setlength{\fboxsep}{2pt}\renewcommand{\arraystretch}{1.45}
+$\begin{array}{r|cccccccccccccccccc}
+\text{row }0&21&19&\bx{-4}{5}&9&\overline{21}&\bar{1}&\bx{6}{11}&\overline{19}&\bx{-3}{14}&1&\bx{3}{17}&\bar{7}&\bar{9}&3&\bx{3}{23}&\bar{3}&\bx{-5}{26}&7\\
+\text{row }1&\bx{4}{2}&\overline{15}&22&\overline{13}&\bx{3}{8}&4&\overline{22}&\bx{-6}{11}&\overline{24}&\bar{4}&24&\bx{-3}{17}&\bx{-3}{20}&\bar{6}&13&6&15&\bx{5}{26}\\
+\text{row }2&\overline{25}&\bx{-4}{2}&\overline{18}&\bx{4}{5}&18&\bx{-3}{8}&16&25&27&\bx{3}{14}&\overline{27}&10&12&\bx{3}{20}&\overline{16}&\bx{-3}{23}&\overline{10}&\overline{12}
+\end{array}$\par}
+
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}\small
+\bibitem{HS} A.~Higuchi, A.~Sudbery, Phys.~Lett.~A \textbf{273}, 213 (2000), \href{https://arxiv.org/abs/quant-ph/0005013}{arXiv:quant-ph/0005013}.
+\bibitem{HESG} F.~Huber, C.~Eltschka, J.~Siewert, O.~G\"uhne, J.~Phys.~A \textbf{51}, 175301 (2018), \href{https://arxiv.org/abs/1708.06298}{arXiv:1708.06298}.
+\bibitem{BZ} S.~Ball, R.~Zhang, Phys.~Rev.~A \textbf{113}, 012432 (2026), \href{https://arxiv.org/abs/2510.17231}{arXiv:2510.17231}; numbers as in version 2.
+\bibitem{GB} D.~Gonz\'alez-Lociga, S.~Ball, Phys.~Rev.~A \textbf{114}, 022464 (2026), \href{https://arxiv.org/abs/2604.25790}{arXiv:2604.25790}; numbers as in version 2.
+\bibitem{H} F.~Huber, \textit{Existence of mixed dimensional AME states}, \href{https://huberfe.github.io/quantum-code-bounds/ame_mixed.html}{huberfe.github.io/quantum-code-bounds/ame\_mixed.html}, read on December 30, 2026.
+\bibitem{GBZ} D.~Goyeneche, J.~Bielawski, K.~\.Zyczkowski, Phys.~Rev.~A \textbf{94}, 012346 (2016), \href{https://arxiv.org/abs/1602.08064}{arXiv:1602.08064}.
+\bibitem{BRV} J.~Bryan, Z.~Reichstein, M.~Van Raamsdonk, Ann.~Henri Poincar\'e \textbf{19}, 2491 (2018), \href{https://arxiv.org/abs/1708.01645}{arXiv:1708.01645}.
+\bibitem{BLRV} J.~Bryan, S.~Leutheusser, Z.~Reichstein, M.~Van Raamsdonk, Quantum \textbf{3}, 115 (2019), \href{https://arxiv.org/abs/1801.03508}{arXiv:1801.03508}; numbers as in version 3.
+\bibitem{SC} Y.~Shen, L.~Chen, Quantum Inf.~Process.~\textbf{20}, 111 (2021), \href{https://arxiv.org/abs/2001.08821}{arXiv:2001.08821}; numbers as in version 2.
+\bibitem{AME46} S.~A.~Rather, A.~Burchardt, W.~Bruzda, G.~Rajchel-Mieldzio\'c, A.~Lakshminarayan, K.~\.Zyczkowski, Phys.~Rev.~Lett.~\textbf{128}, 080507 (2022), \href{https://arxiv.org/abs/2104.05122}{arXiv:2104.05122}.
+\bibitem{Re} R.~Reuvers, Proc.~R.~Soc.~A \textbf{474}, 20180023 (2018), \href{https://arxiv.org/abs/1711.07943}{arXiv:1711.07943}.
+\bibitem{WYFO} Z.~Wang, S.~Yu, H.~Fan, C.~H.~Oh, \textit{Quantum error-correcting codes over mixed alphabets}, Phys.~Rev.~A \textbf{88}, 022328 (2013).
+\bibitem{SS} N.~Sauer, J.~Spencer, J.~Combin.~Theory Ser.~B \textbf{25}, 295 (1978).
+\bibitem{Horn} A.~Horn, Amer.~J.~Math.~\textbf{76}, 620 (1954).
+\bibitem{DE} J.~W.~Demmel, A.~Edelman, Linear Algebra Appl.~\textbf{230}, 61 (1995).
+\bibitem{HebK} M.~Hebenstreit, M.~Gachechiladze, O.~G\"uhne, B.~Kraus, Phys.~Rev.~A \textbf{97}, 032330 (2018), \href{https://arxiv.org/abs/1710.00981}{arXiv:1710.00981}.
+\bibitem{Rungta} P.~Rungta, V.~Bu\v zek, C.~M.~Caves, M.~Hillery, G.~J.~Milburn, Phys.~Rev.~A \textbf{64}, 042315 (2001).
+\bibitem{Hall} W.~Hall, Phys.~Rev.~A \textbf{72}, 022311 (2005).
+\bibitem{EHGS} C.~Eltschka, F.~Huber, O.~G\"uhne, J.~Siewert, Phys.~Rev.~A \textbf{98}, 052317 (2018), \href{https://arxiv.org/abs/1807.09165}{arXiv:1807.09165}.
+\bibitem{HuSi} F.~Huber, J.~Siewert, \textit{On two maximally entangled couples}, Quantum Sci.~Technol.~\textbf{11}, 015025 (2026), \href{https://arxiv.org/abs/2506.21282}{arXiv:2506.21282}.
+\bibitem{Lean} L.~de Moura, S.~Ullrich, \textit{The Lean 4 theorem prover and programming language}, CADE 28, LNCS \textbf{12699}, 625 (2021).
+\bibitem{mathlib} The mathlib Community, \textit{The Lean mathematical library}, CPP 2020, 367, \href{https://arxiv.org/abs/1910.09336}{arXiv:1910.09336}.
+\bibitem{SK} M.~Sato, T.~Kimura, Nagoya Math.~J.~\textbf{65}, 1 (1977).
+\bibitem{Arb} F.~Johansson, \textit{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans.~Comput.~\textbf{66}, 1281 (2017), \href{https://arxiv.org/abs/1611.02831}{arXiv:1611.02831}.
+\bibitem{HiSa} H.~Hirai, K.~Sakabe, \textit{Gradient descent for unbounded convex functions on Hadamard manifolds and its applications to scaling problems}, Math.~Oper.~Res.~(2026), \href{https://doi.org/10.1287/moor.2025.0939}{doi:10.1287/moor.2025.0939}, \href{https://arxiv.org/abs/2404.09746}{arXiv:2404.09746}; numbers as in version 4.
+\bibitem{Kl} A.~Klyachko, \textit{Quantum marginal problem and representations of the symmetric group}, \href{https://arxiv.org/abs/quant-ph/0409113}{arXiv:quant-ph/0409113} (2004), Section~A.3.
+\bibitem{Mo} S.~Morelli, \textit{Dimension-free marginal inequalities for pure three-party states}, \href{https://arxiv.org/abs/2610.28162}{arXiv:2610.28162} (2026).
+\bibitem{CMS} E.~Chitambar, C.~A.~Miller, Y.~Shi, J.~Math.~Phys.~\textbf{51}, 072205 (2010).
+\bibitem{PQ} D.~Pietz, \textit{How close can three parties with a qubit get to an AME state?}, version 1, December 31, 2026, \href{https://davidpietz.com/quarter}{davidpietz.com/quarter}.
+\bibitem{PT} D.~Pietz, \textit{Absolutely maximally entangled states on $2\times2\times2\times d$ and $2\times2\times3\times d$}, version 1, December 31, 2026, at the same address.
+\end{thebibliography}
+\end{document}

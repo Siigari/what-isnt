@@ -1,0 +1,47 @@
+even m, base
+  lambda: [2.2, 2.3] goes into [2.212870, 2.282125], derivative at most 0.01438: ok
+  y > 0: smallest y at nu = 1,-1,3,-3,5,-5,7,-7: 0.5086 1.2348 2.0846 1.8958 1.6953 0.2842 1.1136 0.8186;  the other levels: 0.2949: ok
+  -> proven (1 s)
+even m, first
+  side 1 gap  2:     270 cells, smallest Im t c = 0.3899, not done 0
+  side 1 gap  4:    5699 cells, smallest Im t c = 0.5795, not done 0
+  side 1 gap  6:     640 cells, smallest Im t c = 1.0625, not done 0
+  side 1 gap  8:     255 cells, smallest Im t c = 1.8818, not done 0
+  side 1 gap 10:      26 cells, smallest Im t c = 1.2093, not done 0
+  side 1 gap 12:      32 cells, smallest Im t c = 0.9532, not done 0
+  side 1 gap 14:      96 cells, smallest Im t c = 0.9111, not done 0
+  side 1 gap 16:     384 cells, smallest Im t c = 0.8467, not done 0
+  side 1 gap 18:     896 cells, smallest Im t c = 0.8406, not done 0
+  side 1 gap 20:    1239 cells, smallest Im t c = 0.7368, not done 0
+  side 1 gap 22:   11215 cells, smallest Im t c = 0.8122, not done 0
+  side 1 gap 24:   26672 cells, smallest Im t c = 0.7802, not done 0
+  side 1 gap 26:   36724 cells, smallest Im t c = 0.6984, not done 0
+  side 2 gap  1:     110 cells, smallest Im t c = 0.2757, not done 0
+  side 2 gap  3:     256 cells, smallest Im t c = 0.3689, not done 0
+  side 2 gap  5:    4454 cells, smallest Im t c = 0.8414, not done 0
+  side 2 gap  7:     277 cells, smallest Im t c = 1.9355, not done 0
+  side 2 gap  9:      16 cells, smallest Im t c = 1.7373, not done 0
+  side 2 gap 11:      20 cells, smallest Im t c = 1.2569, not done 0
+  side 2 gap 13:      28 cells, smallest Im t c = 1.0743, not done 0
+  side 2 gap 15:      33 cells, smallest Im t c = 0.9244, not done 0
+  side 2 gap 17:     105 cells, smallest Im t c = 0.8595, not done 0
+  side 2 gap 19:     472 cells, smallest Im t c = 0.8949, not done 0
+  side 2 gap 21:     975 cells, smallest Im t c = 0.8785, not done 0
+  side 2 gap 23:    1064 cells, smallest Im t c = 0.7812, not done 0
+  side 2 gap 25:    9635 cells, smallest Im t c = 0.8487, not done 0
+  -> proven (26 s)
+even m, far1
+  side 1 gaps from 28 on, t eps <= 0.3: 59 cells, |Im t| <= 0.0664, not done 0
+  side 2 gaps from 27 on, t eps <= 0.3: 22 cells, |Im t| <= 0.0771, not done 0
+  -> proven (1 s)
+even m, far3
+  side 1 t eps >= 0.299 up to the last gap: 14040 cells, |Im t| <= 0.0300, not done 0
+  side 2 t eps >= 0.299 up to the last gap: 715 cells, |Im t| <= 0.0300, not done 0
+  -> proven (1 s)
+even m, faces
+  p1 = -1: F1' < 0          213 cells, smallest rest 0.00206 pi, largest bound for the far gaps 0.0000 pi, not done 0   (1 s)
+  p1 =  1: F1' > S_I        415 cells, smallest rest 0.00210 pi, largest bound for the far gaps 0.0261 pi, not done 0   (2 s)
+  p2 = -1: F2' < -S_II      133 cells, smallest rest 0.00208 pi, largest bound for the far gaps 0.0219 pi, not done 0   (1 s)
+  p2 =  1: F2' > 0          923 cells, smallest rest 0.00201 pi, largest bound for the far gaps 0.0000 pi, not done 0   (1 s)
+  -> proven (3 s)
+ALL PROVEN
