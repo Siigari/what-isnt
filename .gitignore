@@ -1,3 +1,7 @@
 __pycache__/
 results-part.txt
 .lake/
+# written by the checks when they run
+all/app.tex
+knots/knots-2bcd.json
+knots/map-2bcd.json
